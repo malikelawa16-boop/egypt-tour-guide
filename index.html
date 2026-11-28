@@ -274,7 +274,7 @@ keyTitle: 'Eigener Gemini-Schlüssel (optional)',
 (function () {
   'use strict';
   const $ = id => document.getElementById(id);
-  const chat = $('chat'), input = $('input'), form = $('composer'), sendBtn = $('send');
+  const chat = $('plan-chat'), input = $('input'), form = $('composer'), sendBtn = $('send');
   const state = { lang: 'ar', history: [], image: null, busy: false, mock: false, maxText: 1000, speakingBtn: null };
 
   // ---------- i18n ----------
@@ -760,7 +760,7 @@ PHOTOS
     return '<div class="card"><h3>' + x.planTitle + '</h3><label for="p-days">' + x.days + '</label><select id="p-days">' + [1, 2, 3, 4, 5, 6, 7].map(i => '<option' + (p.days === i ? ' selected' : '') + '>' + i + '</option>').join('') + '</select>' +
       '<label for="p-city">' + x.city + '</label><select id="p-city"><option value="">' + x.anyCity + '</option>' + Object.keys(CITY).filter(c => c !== 'abu').map(c => '<option value="' + c + '"' + (p.city === c ? ' selected' : '') + '>' + esc(cname(c)) + '</option>').join('') + '</select>' +
       '<label>' + x.interests + '</label><div class="chips">' + Object.keys(x.ints).map(k => '<label class="chip"><input type="checkbox" value="' + k + '"' + (p.ints.includes(k) ? ' checked' : '') + '> ' + x.ints[k] + '</label>').join('') + '</div>' +
-      '<button type="button" class="send" data-plan>' + x.build + '</button></div><div id="chat" class="planchat">' + (chat || '<div class="bub bot">🤖 ' + x.botHi + '</div>') + '</div>';
+      '<button type="button" class="send" data-plan>' + x.build + '</button></div><div id="plan-chat" class="planchat">' + (chat || '<div class="bub bot">🤖 ' + x.botHi + '</div>') + '</div>';
   }
   function buildPlan() {
     const x = t(), days = +$('p-days').value, city = $('p-city').value, ints = [...document.querySelectorAll('.chips input:checked')].map(i => i.value);
@@ -783,7 +783,7 @@ PHOTOS
       h += '<div class="bub bot"><b>' + x.day + ' ' + (i + 1) + ' · ' + esc(cname(c)) + '</b><ul>' + row(x.morning, t1) + row(x.lunch, e) + (t2.id !== t1.id ? row(x.evening, t2) : '') + '</ul></div>';
     }
     h += '<div class="bub bot">💲 ' + x.est + ': ~' + total + ' ' + x.cur + '</div>';
-    chat = h; $('chat').innerHTML = h; $('chat').lastElementChild.scrollIntoView({ block: 'nearest' });
+    chat = h; $('plan-chat').innerHTML = h; $('plan-chat').lastElementChild.scrollIntoView({ block: 'nearest' });
   }
   function mineView() {
     const x = t();
