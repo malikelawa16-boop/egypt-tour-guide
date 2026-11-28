@@ -75,6 +75,11 @@ textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--teal);o
 .svc-body select{color:var(--ink)}
 .svc-body .send{margin-top:.7rem;width:100%}
 .ok{background:#e6f4e7;border:1px solid #a8d5ab;color:#1b5e20;border-radius:1rem;padding:.9rem;margin:.6rem 0}
+.card .pic{height:150px;border-radius:.7rem;overflow:hidden;margin-bottom:.5rem;background:linear-gradient(135deg,#e4d3b3,#f6ecd9)}.card .pic img{width:100%;height:100%;object-fit:cover;display:block}.pic.noimg img{display:none}.pic.noimg::after{content:"🏺";display:flex;height:100%;align-items:center;justify-content:center;font-size:2.5rem}
+.fbar{position:sticky;top:5.2rem;z-index:1;background:var(--sand);padding:.2rem 0 .4rem}.fbar input,.fbar select,#map-kind,.svc-body select{width:100%;border:1px solid var(--line);border-radius:.6rem;padding:.45rem;font:inherit;background:#fff;color:var(--ink)}.frow{display:flex;gap:.3rem;margin-top:.3rem}.frow select{flex:1;min-width:0;font-size:.82rem;padding:.35rem}.cnt{font-size:.78rem;opacity:.7;margin-top:.2rem}.none{text-align:center;opacity:.8;padding:1rem}.hint{font-size:.85rem;margin:.2rem 0}
+.svcmap{height:60vh;min-height:320px;border-radius:1rem;border:1px solid var(--line);margin:.5rem 0;overflow:hidden;z-index:0}.svcmap .send{margin-top:.4rem;width:auto;padding:.3rem .7rem}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}.chip{display:inline-flex!important;align-items:center;gap:.25rem;background:#fff;border:1px solid var(--line);border-radius:2rem;padding:.2rem .65rem;margin:0!important;font-weight:500!important}.chip input{width:auto!important}
+.planchat{display:flex;flex-direction:column;gap:.45rem;margin:.6rem 0}.bub{max-width:92%;border-radius:1rem;padding:.55rem .75rem;font-size:.9rem;border:1px solid var(--line)}.bub.bot{background:var(--paper);align-self:flex-start}.bub.me{background:var(--teal);color:#fff;align-self:flex-end}.bub ul{margin:.3rem 0 0;padding-inline-start:1.1rem}.bub li{margin:.3rem 0}.bub .x{margin-inline-start:.3rem}
 .svc-foot{font-size:.78rem;opacity:.75;text-align:center;margin:1rem .8rem}
 </style>
 </head>
@@ -580,73 +585,226 @@ PHOTOS
 
 </script>
 <script>
-// Services demo: front-end only, fake sample data, college project. No payments, no server calls, nothing stored.
+// Services demo: front-end only, fake sample data, college project. No payments, no server calls, nothing stored (bookings live in memory only).
 (function () {
   'use strict';
   const $ = id => document.getElementById(id);
+  const IMGB = 'https://commons.wikimedia.org/wiki/Special:FilePath/';
+  const IM = { giza:'All_Gizah_Pyramids.jpg', museum:'The_Egyptian_Museum.jpg', aswan:'Aswan_Nile_R04.jpg', hurghada:'Hurghada_snorkelling_-_Egypt_-_panoramio.jpg', karnak:'Karnak_Khonsu_Temple_R01.jpg', abu:'Templo_de_Rams\u00e9s_II,_Abu_Simbel,_Egipto,_2022-04-02,_DD_74-76_HDR.jpg', qaitbay:'QaitbeyCitadel.jpg', siwa:'Siwa_Oasis,_Sahara_Desert,_Egypt.jpg', sharm:'Ras_Mohammed_-_panoramio.jpg', dahab:'Dahab_Blue_Hole.jpg', khan:'Khan_el-Khalili_2019.jpg', koshari:'Egyptian_Koshari.jpg', ful:'Ful_medames_(arabic_meal).jpg', shawarma:'Shawarma-sandwich-01.jpg', cruise:'Flickr_-_vsbatista_-_City_of_blinding_lights.jpg', corolla:'Toyota_Corolla_(E180)_sedan_facelift_1X7A0306.jpg', fortuner:'Toyota_Fortuner_India.jpg', hiace:'Tunas_Rent_Toyota_HiAce_Commuter_(H200)_minibus_20210117.jpg' };
+  const img = k => IMGB + encodeURIComponent(IM[k]) + '?width=480';
+  const CITY = {
+    cairo: ['Cairo', 'القاهرة', 30.0444, 31.2357], giza: ['Giza', 'الجيزة', 29.9792, 31.1342], alex: ['Alexandria', 'الإسكندرية', 31.2001, 29.9187],
+    luxor: ['Luxor', 'الأقصر', 25.6872, 32.6396], aswan: ['Aswan', 'أسوان', 24.0889, 32.8998], abu: ['Abu Simbel', 'أبو سمبل', 22.3372, 31.6258],
+    hurghada: ['Hurghada', 'الغردقة', 27.2579, 33.8116], sharm: ['Sharm El-Sheikh', 'شرم الشيخ', 27.9158, 34.33], dahab: ['Dahab', 'دهب', 28.5091, 34.5135], siwa: ['Siwa', 'سيوة', 29.2032, 25.5195] };
+  const ROUTE = ['cairo', 'giza', 'alex', 'luxor', 'aswan', 'hurghada', 'sharm'];
+  let n = 0;
+  const R = (kind, city, im, rating, price, dur, tags, en, ar, den, dar, min, max) => ({ id: 'i' + (++n), kind, city, im, rating, price, dur, tags, en, ar, den, dar, min, max });
+  const D = [
+    R('tour','giza','giza',4.8,40,'6h','hist','Pyramids & Sphinx half day','الأهرامات وأبو الهول (نصف يوم)','Guided visit to the Giza plateau with photo stops.','زيارة مع مرشد لهضبة الجيزة ووقفات للتصوير.'),
+    R('tour','cairo','museum',4.7,35,'5h','hist cult','Egyptian Museum & Old Cairo','المتحف المصري والقاهرة القديمة','Mummies, treasures and the Coptic quarter.','المومياوات والكنوز وحي مصر القديمة.'),
+    R('tour','cairo','khan',4.6,20,'3h','cult food','Khan el-Khalili evening walk','جولة مسائية في خان الخليلي','Lanterns, spices and tea in the old bazaar.','فوانيس وتوابل وشاي في البازار القديم.'),
+    R('tour','cairo','cruise',4.4,28,'2h','cult food','Nile night cruise','رحلة نيلية ليلية','Dinner-time boat ride with city lights.','رحلة بالمركب وقت العشاء وأضواء المدينة.'),
+    R('tour','alex','qaitbay',4.5,30,'7h','hist','Alexandria: Qaitbay Citadel & Corniche','الإسكندرية: قلعة قايتباي والكورنيش','Day trip by the sea with a seafood stop.','رحلة يوم على البحر مع وقفة للسمك.'),
+    R('tour','luxor','karnak',4.9,45,'6h','hist','Karnak & Luxor temples','معابد الكرنك والأقصر','The biggest temple complex in Egypt, with a guide.','أكبر مجمع معابد في مصر مع مرشد.'),
+    R('tour','aswan','aswan',4.8,25,'3h','cult','Felucca sunset on the Nile','فلوكة وقت الغروب في أسوان','Sail past Elephantine Island at golden hour.','إبحار بجوار جزيرة الفنتين وقت الغروب.'),
+    R('tour','abu','abu',4.9,60,'10h','hist','Abu Simbel temples day trip','رحلة يوم لمعابد أبو سمبل','Early convoy from Aswan to Ramses II temple.','قافلة مبكرة من أسوان لمعبد رمسيس الثاني.'),
+    R('tour','hurghada','hurghada',4.6,55,'6h','sea adv','Red Sea snorkeling boat trip','رحلة غطس بالمركب في البحر الأحمر','Two reef stops, lunch on board.','وقفتين على الشعاب ووجبة على المركب.'),
+    R('tour','sharm','sharm',4.7,65,'8h','sea adv','Ras Mohammed National Park','محمية رأس محمد','Coral reefs and desert coast in one day.','شعاب مرجانية وساحل صحراوي في يوم.'),
+    R('tour','dahab','dahab',4.8,50,'5h','sea adv','Blue Hole snorkel & coast walk','غطس الجحر الأزرق وجولة ساحلية','Famous dive site with a beginner-friendly area.','موقع غطس مشهور مع منطقة للمبتدئين.'),
+    R('tour','siwa','siwa',4.7,70,'8h','adv cult','Siwa oasis & desert sunset','واحة سيوة وغروب الصحراء','Salt lakes, springs and dunes by 4x4.','بحيرات ملح وعيون كباري بسيارة دفع رباعي.'),
+    R('pk','giza','giza',4.7,85,'3d','hist cult','Student package: Cairo & Giza','باقة طلاب: القاهرة والجيزة','Guide, bus and entry tickets for student groups.','مرشد وأتوبيس وتذاكر دخول لمجموعات الطلبة.',15,40),
+    R('pk','luxor','karnak',4.8,210,'5d','hist','Researchers: Luxor & Aswan','باحثين: الأقصر وأسوان','Study visits to temples with an Egyptology guide.','زيارات علمية للمعابد مع مرشد متخصص.',5,20),
+    R('pk','alex','qaitbay',4.5,38,'1d','hist','Conference side trip: Alexandria','رحلة جانبية للمؤتمرات: الإسكندرية','One free day between sessions.','يوم حر بين جلسات المؤتمر.',10,50),
+    R('pk','hurghada','hurghada',4.6,95,'2d','sea','School trip: Red Sea','رحلة مدرسية: البحر الأحمر','Supervised snorkeling and beach day.','غطس تحت إشراف ويوم على الشاطئ.',20,45),
+    R('pk','abu','abu',4.9,240,'4d','hist','Archaeology study tour: Nubia','جولة دراسة آثار: النوبة','Aswan, Philae and Abu Simbel for small groups.','أسوان وفيلة وأبو سمبل لمجموعات صغيرة.',8,25),
+    R('pk','siwa','siwa',4.7,260,'4d','adv cult','Photography group: Siwa','مجموعة تصوير: سيوة','Dunes, oasis and star nights.','كثبان وواحة وليالي نجوم.',6,16),
+    R('pk','dahab','dahab',4.8,180,'3d','sea adv','Diving club: Dahab','نادي غوص: دهب','Three days of guided dives (sample).','ثلاثة أيام غوص مع مدرب (مثال).',6,18),
+    R('pk','aswan','aswan',4.8,300,'4d','cult','Family reunion Nile cruise','رحلة نيلية لتجمع عائلي','Large cabins, meals and stops at temples.','كبائن كبيرة ووجبات ووقفات عند المعابد.',10,30),
+    R('eat','cairo','koshari',4.7,4,'','food','Koshari Corner','ركن الكشري','Egypt\'s national dish, rice, lentils and spicy sauce.','طبق مصر الشعبي: أرز وعدس وصلصة حارة.'),
+    R('eat','cairo','ful',4.5,3,'','food','Ful & Ta\'amiya Breakfast','فطار فول وطعمية','Classic breakfast spot, open early.','مكان فطار كلاسيكي بيفتح بدري.'),
+    R('eat','cairo','shawarma',4.4,5,'','food','Shawarma House','بيت الشاورما','Quick bites and sandwiches.','سندوتشات وأكل سريع.'),
+    R('eat','cairo','khan',4.6,6,'','food cult','Lantern Cafe','كافيه الفانوس','Tea, shisha-free seating and desserts near the bazaar.','شاي وحلويات وقعدة هادية جنب البازار.'),
+    R('eat','alex','qaitbay',4.6,15,'','food','Corniche Seafood Grill','مشويات وسمك الكورنيش','Fresh fish grilled by the sea.','سمك طازج مشوي على البحر.'),
+    R('eat','luxor','karnak',4.5,12,'','food','Nile View Grills','مشويات على النيل','Mixed grill with a river view.','مشويات مشكلة بإطلالة على النيل.'),
+    R('eat','aswan','ful',4.8,10,'','food cult','Nubian House Lunch','غداء في بيت نوبي','Home-style Nubian dishes.','أكل نوبي بيتي.'),
+    R('eat','hurghada','hurghada',4.3,14,'','food sea','Marina Fish Place','سمك المارينا','Fish market style dinner.','عشاء على طريقة سوق السمك.'),
+    R('eat','dahab','dahab',4.6,8,'','food','Beach Cafe Dahab','كافيه شاطئ دهب','Smoothies and light food by the water.','عصاير وأكل خفيف جنب المية.'),
+    R('eat','siwa','siwa',4.5,7,'','food cult','Dates & Olive Cafe','كافيه البلح والزيتون','Local dates, olives and mint tea.','بلح وزيتون وشاي بالنعناع.'),
+    R('car','cairo','corolla',4.5,18,'','','Economy sedan','سيدان اقتصادية','4 seats, A/C, good for city trips.','4 مقاعد وتكييف، مناسبة للمدينة.'),
+    R('car','cairo','fortuner',4.7,32,'','','Family SUV','SUV عائلية','7 seats and space for luggage.','7 مقاعد ومساحة للشنط.'),
+    R('car','cairo','hiace',4.6,60,'','','14-seat minibus with driver','ميني باص 14 راكب مع سواق','For groups and airport transfers.','للمجموعات وتوصيل المطار.'),
+    R('car','alex','corolla',4.4,20,'','','Sedan for the coast','سيدان للساحل','Weekend rental in Alexandria.','إيجار نهاية الأسبوع في الإسكندرية.'),
+    R('car','luxor','fortuner',4.6,34,'','','SUV for west bank','SUV للبر الغربي','Temple day trips with a driver option.','رحلات المعابد مع اختيار سواق.'),
+    R('car','hurghada','hiace',4.5,65,'','','Minibus for Red Sea groups','ميني باص لمجموعات البحر الأحمر','Hotel pick-up and boat harbor runs.','توصيل من الفنادق للمراسي.'),
+    R('car','sharm','fortuner',4.6,35,'','','SUV for Sinai roads','SUV لطرق سيناء','Good for Ras Mohammed and Dahab.','مناسبة لرأس محمد ودهب.'),
+    R('car','aswan','corolla',4.3,19,'','','Sedan in Aswan','سيدان في أسوان','Short rentals around the city.','إيجار قصير داخل المدينة.')
+  ];
+  const BYID = {}; D.forEach(d => BYID[d.id] = d);
+  const ADS = [
+    { im: 'khan', en: ['Lantern Cafe: free tea with any dessert', 'Fake offer, ad space example'], ar: ['كافيه الفانوس: شاي مجاني مع أي حلوى', 'عرض وهمي، مثال لمساحة إعلان'] },
+    { im: 'koshari', en: ['Koshari Corner: 2 for 1 on Fridays', 'Fake offer, ad space example'], ar: ['ركن الكشري: اشتري واحد والتاني هدية الجمعة', 'عرض وهمي، مثال لمساحة إعلان'] },
+    { im: 'cruise', en: ['Nile night cruise: 10% off groups', 'Fake offer, ad space example'], ar: ['رحلة النيل الليلية: خصم 10% للمجموعات', 'عرض وهمي، مثال لمساحة إعلان'] },
+    { im: 'hiace', en: ['Minibus rental: first day half price', 'Fake offer, ad space example'], ar: ['إيجار ميني باص: أول يوم بنص السعر', 'عرض وهمي، مثال لمساحة إعلان'] }
+  ];
   const T = {
     ar: { btn: '🧭 الخدمات', title: 'خدمات السياحة (نموذج)', close: '✕ إغلاق',
       demo: 'نموذج تجريبي لمشروع جامعي. كل البيانات والأسعار والأسماء وهمية، ومفيش حجز أو دفع حقيقي.',
-      foot: 'Demo / مشروع كلية: واجهة فقط، مفيش حجز حقيقي ولا شركاء حقيقيين.',
-      tabs: { tours: '🗺️ رحلات', pk: '🎓 باقات المجموعات', eat: '🍽️ مطاعم وكافيهات', car: '🚗 تأجير عربيات' },
-      book: 'احجز (تجريبي)', name: 'الاسم', phone: 'رقم التليفون', date: 'التاريخ', people: 'عدد الأشخاص', note: 'ملاحظات (اختياري)',
+      foot: 'Demo / مشروع كلية: واجهة فقط، مفيش حجز حقيقي ولا شركاء حقيقيين. الصور من Wikimedia Commons (ترخيص حر) وهي للتوضيح فقط.',
+      tabs: { tours: '🗺️ رحلات', pk: '🎓 باقات المجموعات', eat: '🍽️ مطاعم وكافيهات', car: '🚗 تأجير عربيات', map: '📍 الخريطة', plan: '🤖 مخطط الرحلة', mine: '🧾 حجوزاتي' },
+      book: 'احجز (تجريبي)', table: 'احجز طاولة (تجريبي)', name: 'الاسم', phone: 'رقم التليفون', date: 'التاريخ', people: 'عدد الأشخاص', note: 'ملاحظات (اختياري)',
       confirm: 'تأكيد الحجز (تجريبي)', back: 'رجوع للقائمة', done: 'تم استلام طلبك (تجريبي)',
       doneTxt: 'ده مجرد عرض لمشروع جامعي. مفيش حجز حقيقي اتعمل، ومفيش فلوس اتسحبت، ومفيش حد هيتصل بيك.',
-      ref: 'رقم تجريبي', sponsored: 'إعلان ممول (تجريبي)', adText: 'مساحة إعلانية لكافيه أو مطعم أو مكان سياحي. الاسم والعرض هنا مثال شكلي فقط.',
-      adCta: 'اعرف أكتر (تجريبي)', adBox: 'مكان إعلانك هنا', from: 'من', per: 'للفرد', perDay: 'لليوم', min: 'الحد الأدنى', max: 'الحد الأقصى',
-      persons: 'فرد', days: 'أيام', hours: 'ساعات', table: 'حجز طاولة', time: 'الوقت', car: 'نوع العربية', pickup: 'تاريخ الاستلام', ret: 'تاريخ التسليم', sample: 'مثال',
-      tours: [['رحلة يوم للأهرامات والمتحف (مثال)', 'القاهرة والجيزة', '8 ساعات', 40], ['رحلة نيلية في أسوان (مثال)', 'أسوان', '3 ساعات', 25], ['غطس في البحر الأحمر (مثال)', 'الغردقة', '6 ساعات', 55]],
-      pks: [['باقة طلاب جامعة (مثال)', 'لمجموعات من 15 إلى 40 طالب. مرشد + مواصلات (أرقام تجريبية).', 15, 40, 30], ['باقة باحثين ومؤتمرات (مثال)', 'لمجموعات من 5 إلى 20. رحلات علمية وزيارة مواقع أثرية (أرقام تجريبية).', 5, 20, 45]],
-      eats: [['مطعم نموذجي أ', 'مأكولات مصرية', 'وسط البلد'], ['كافيه نموذجي ب', 'قهوة وحلويات', 'الزمالك'], ['مطعم نموذجي ج', 'مشويات', 'الأقصر']],
-      cars: [['سيدان اقتصادية (مثال)', 18], ['SUV عائلية (مثال)', 30], ['ميني باص 14 راكب (مثال)', 60]], cur: 'دولار' },
+      ref: 'رقم تجريبي', sponsored: 'إعلان ممول (تجريبي)', adCta: 'اعرف أكتر (تجريبي)', from: 'من', per: 'للفرد', perDay: 'لليوم', perMeal: 'للوجبة',
+      min: 'الحد الأدنى', max: 'الحد الأقصى', persons: 'فرد', h: 'ساعات', d: 'أيام', time: 'الوقت', pickup: 'تاريخ الاستلام', ret: 'تاريخ التسليم', sample: 'مثال', cur: 'دولار',
+      search: 'ابحث بالاسم...', allCities: 'كل المدن', anyPrice: 'أي سعر', upTo: 'حتى', sortRate: 'الأعلى تقييماً', sortPrice: 'الأرخص', count: 'نتيجة', none: 'مفيش نتائج، جرب فلتر تاني.',
+      mapHint: 'اضغط على أي دبوس لعرض الخدمة وحجزها (تجريبي).', mapAll: 'كل الأنواع', mapFail: 'تعذر تحميل الخريطة. تأكد من الإنترنت.', view: 'عرض وحجز',
+      mineEmpty: 'لسه مفيش حجوزات. احجز أي خدمة (تجريبي) وهتظهر هنا. الحجوزات بتتمسح لما تقفل الصفحة.', clear: 'مسح الكل', remove: 'حذف', bookedFor: 'باسم', guests: 'أفراد',
+      planTitle: 'مخطط الرحلة التلقائي', days: 'عدد الأيام', city: 'المدينة', anyCity: 'كل مصر (مسار مقترح)', interests: 'الاهتمامات', build: 'اعمل لي خطة',
+      ints: { hist: 'آثار وتاريخ', sea: 'بحر وغطس', food: 'أكل', adv: 'مغامرة', cult: 'ثقافة' },
+      botHi: 'أنا بوت التخطيط (نموذج). هعمل لك جدول من البيانات التجريبية بس، مفيش ذكاء اصطناعي حقيقي هنا.',
+      youAsk: (d, c, i) => 'عايز خطة ' + d + ' يوم، ' + c + (i ? '، اهتمامات: ' + i : ''), botPlan: d => 'تمام! دي خطة ' + d + ' يوم (تجريبية):',
+      day: 'اليوم', morning: 'الصبح', lunch: 'الغدا', evening: 'المساء', est: 'التكلفة التقديرية (وهمية) للفرد', bookIt: 'احجز (تجريبي)' },
     en: { btn: '🧭 Services', title: 'Tourism services (mock-up)', close: '✕ Close',
       demo: 'Demo for a college project. All data, prices and names are fake. No real booking or payment.',
-      foot: 'Demo / college project: front-end only, no real bookings, no real partners.',
-      tabs: { tours: '🗺️ Tours', pk: '🎓 Group packages', eat: '🍽️ Food & cafes', car: '🚗 Car rental' },
-      book: 'Book (demo)', name: 'Name', phone: 'Phone number', date: 'Date', people: 'Number of people', note: 'Notes (optional)',
+      foot: 'Demo / college project: front-end only, no real bookings, no real partners. Photos from Wikimedia Commons (free licenses), illustrative only.',
+      tabs: { tours: '🗺️ Tours', pk: '🎓 Group packages', eat: '🍽️ Food & cafes', car: '🚗 Car rental', map: '📍 Map', plan: '🤖 Trip planner', mine: '🧾 My bookings' },
+      book: 'Book (demo)', table: 'Reserve a table (demo)', name: 'Name', phone: 'Phone number', date: 'Date', people: 'Number of people', note: 'Notes (optional)',
       confirm: 'Confirm booking (demo)', back: 'Back to list', done: 'Request received (demo)',
       doneTxt: 'This is only a college project mock-up. No real booking was made, no money was charged, and nobody will contact you.',
-      ref: 'Demo reference', sponsored: 'Sponsored (demo)', adText: 'Ad space for a cafe, restaurant or tourist place. The name and offer here are only a visual example.',
-      adCta: 'Learn more (demo)', adBox: 'Your ad here', from: 'from', per: 'per person', perDay: 'per day', min: 'Min', max: 'Max',
-      persons: 'people', days: 'days', hours: 'hours', table: 'Reserve a table', time: 'Time', car: 'Car type', pickup: 'Pick-up date', ret: 'Return date', sample: 'sample',
-      tours: [['Pyramids and museum day trip (sample)', 'Cairo & Giza', '8 hours', 40], ['Nile boat ride in Aswan (sample)', 'Aswan', '3 hours', 25], ['Red Sea snorkeling (sample)', 'Hurghada', '6 hours', 55]],
-      pks: [['University student package (sample)', 'For groups of 15 to 40 students. Guide + transport (sample numbers).', 15, 40, 30], ['Researchers & conferences package (sample)', 'For groups of 5 to 20. Study trips and archaeological sites (sample numbers).', 5, 20, 45]],
-      eats: [['Sample Restaurant A', 'Egyptian food', 'Downtown'], ['Sample Cafe B', 'Coffee & desserts', 'Zamalek'], ['Sample Restaurant C', 'Grills', 'Luxor']],
-      cars: [['Economy sedan (sample)', 18], ['Family SUV (sample)', 30], ['14-seat minibus (sample)', 60]], cur: 'USD' }
+      ref: 'Demo reference', sponsored: 'Sponsored (demo)', adCta: 'Learn more (demo)', from: 'from', per: 'per person', perDay: 'per day', perMeal: 'per meal',
+      min: 'Min', max: 'Max', persons: 'people', h: 'hours', d: 'days', time: 'Time', pickup: 'Pick-up date', ret: 'Return date', sample: 'sample', cur: 'USD',
+      search: 'Search by name...', allCities: 'All cities', anyPrice: 'Any price', upTo: 'Up to', sortRate: 'Top rated', sortPrice: 'Cheapest', count: 'results', none: 'No results, try other filters.',
+      mapHint: 'Tap a pin to see the service and book it (demo).', mapAll: 'All types', mapFail: 'Could not load the map. Check your connection.', view: 'View & book',
+      mineEmpty: 'No bookings yet. Book any service (demo) and it shows up here. Bookings are cleared when you close the page.', clear: 'Clear all', remove: 'Remove', bookedFor: 'for', guests: 'guests',
+      planTitle: 'Automatic trip planner', days: 'Days', city: 'City', anyCity: 'All Egypt (suggested route)', interests: 'Interests', build: 'Build my plan',
+      ints: { hist: 'History', sea: 'Sea & diving', food: 'Food', adv: 'Adventure', cult: 'Culture' },
+      botHi: 'I am the planner bot (mock-up). I build schedules from the sample data only, there is no real AI here.',
+      youAsk: (d, c, i) => 'I want a ' + d + '-day plan, ' + c + (i ? ', interests: ' + i : ''), botPlan: d => 'Done! Here is your ' + d + '-day plan (demo):',
+      day: 'Day', morning: 'Morning', lunch: 'Lunch', evening: 'Evening', est: 'Estimated cost (fake) per person', bookIt: 'Book (demo)' }
   };
   const lang = () => (T[document.documentElement.lang] ? document.documentElement.lang : 'en');
   const t = () => T[lang()];
-  let tab = 'tours', sel = null, done = null;
+  const L = d => d[lang()], title = d => d[lang()], desc = d => d[lang() === 'ar' ? 'dar' : 'den'];
+  const cname = k => CITY[k][lang() === 'ar' ? 1 : 0];
+  let tab = 'tours', sel = null, done = null, f = { q: '', city: '', price: 0, sort: 'rate' }, mapKind = '', map = null, bookings = [], chat = null, planOpt = { days: 3, city: '', ints: [] };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fld = (id, label, type, extra) => '<label for="' + id + '">' + label + '</label><input id="' + id + '" type="' + (type || 'text') + '" ' + (extra || '') + '>';
-  const ad = () => '<div class="card ad"><span class="tag">' + t().sponsored + '</span><h3>' + t().adBox + '</h3><p>' + t().adText + '</p><button type="button" class="x" data-ad>' + t().adCta + '</button></div>';
-  function form(kind, i) {
-    const x = t(); let h = '<form id="svc-form" data-kind="' + kind + '" novalidate>';
+  const dur = d => d.dur ? (parseInt(d.dur) + ' ' + (d.dur.slice(-1) === 'h' ? t().h : t().d)) : '';
+  const priceTxt = d => { const x = t(); return x.from + ' ' + d.price + ' ' + x.cur + ' ' + (d.kind === 'car' ? x.perDay : d.kind === 'eat' ? x.perMeal : x.per); };
+  const pic = d => '<div class="pic"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="' + esc(title(d)) + '" src="' + img(d.im) + '" data-img></div>';
+  const stars = r => '<span>⭐ ' + r.toFixed(1) + '</span>';
+  function card(d, btn) {
+    const x = t();
+    let m = '<span>📍 ' + esc(cname(d.city)) + '</span>' + stars(d.rating);
+    if (d.dur) m += '<span>⏱ ' + dur(d) + '</span>';
+    if (d.kind === 'pk') m += '<span>👥 ' + d.min + '-' + d.max + ' ' + x.persons + '</span>';
+    m += '<span>💲 ' + priceTxt(d) + '</span>';
+    return '<div class="card">' + pic(d) + '<span class="tag">' + x.sample + '</span><h3>' + esc(title(d)) + '</h3><p>' + esc(desc(d)) + '</p><div class="meta">' + m + '</div><button type="button" class="send" data-book="' + d.id + '">' + (btn || (d.kind === 'eat' ? x.table : x.book)) + '</button></div>';
+  }
+  function adCard(i) {
+    const a = ADS[i % ADS.length], l = lang();
+    return '<div class="card ad"><div class="pic"><img loading="lazy" referrerpolicy="no-referrer" alt="" src="' + img(a.im) + '" data-img></div><span class="tag">' + t().sponsored + '</span><h3>' + esc(a[l][0]) + '</h3><p>' + esc(a[l][1]) + '</p><button type="button" class="x" data-ad>' + t().adCta + '</button></div>';
+  }
+  function form(d) {
+    const x = t(), kind = d.kind; let h = '<form id="svc-form" novalidate>';
     h += fld('f-name', x.name, 'text', 'required autocomplete="off"') + fld('f-phone', x.phone, 'tel', 'inputmode="tel" autocomplete="off"');
-    if (kind === 'car') h += fld('f-d1', x.pickup, 'date') + fld('f-d2', x.ret, 'date');
-    else h += fld('f-d1', x.date, 'date');
+    if (kind === 'car') h += fld('f-d1', x.pickup, 'date') + fld('f-d2', x.ret, 'date'); else h += fld('f-d1', x.date, 'date');
     if (kind === 'eat') h += fld('f-time', x.time, 'time');
-    if (kind === 'pk') { const p = x.pks[i]; h += fld('f-n', x.people + ' (' + p[2] + '-' + p[3] + ')', 'number', 'min="' + p[2] + '" max="' + p[3] + '" value="' + p[2] + '"'); }
+    if (kind === 'pk') h += fld('f-n', x.people + ' (' + d.min + '-' + d.max + ')', 'number', 'min="' + d.min + '" max="' + d.max + '" value="' + d.min + '"');
     else if (kind !== 'car') h += fld('f-n', x.people, 'number', 'min="1" max="20" value="2"');
-    h += fld('f-note', x.note) + '<button type="submit" class="send">' + x.confirm + '</button><button type="button" class="x" data-back style="margin-top:.5rem">' + x.back + '</button></form>';
-    return h;
+    return h + fld('f-note', x.note) + '<button type="submit" class="send">' + x.confirm + '</button><button type="button" class="x" data-back style="margin-top:.5rem">' + x.back + '</button></form>';
+  }
+  function filterBar() {
+    const x = t(), cities = [...new Set(D.filter(d => d.kind === tab).map(d => d.city))];
+    return '<div class="fbar"><input id="f-q" type="search" placeholder="' + x.search + '" value="' + esc(f.q) + '"><div class="frow"><select id="f-city"><option value="">' + x.allCities + '</option>' + cities.map(c => '<option value="' + c + '"' + (f.city === c ? ' selected' : '') + '>' + esc(cname(c)) + '</option>').join('') + '</select>' +
+      '<select id="f-price"><option value="0">' + x.anyPrice + '</option>' + (tab === 'eat' ? [5, 10, 15] : tab === 'car' ? [20, 35, 50] : tab === 'pk' ? [100, 200, 250] : [30, 50, 60]).map(p => '<option value="' + p + '"' + (f.price === p ? ' selected' : '') + '>' + x.upTo + ' ' + p + ' ' + x.cur + '</option>').join('') + '</select>' +
+      '<select id="f-sort"><option value="rate"' + (f.sort === 'rate' ? ' selected' : '') + '>' + x.sortRate + '</option><option value="price"' + (f.sort === 'price' ? ' selected' : '') + '>' + x.sortPrice + '</option></select></div><div class="cnt" id="f-cnt"></div></div><div id="svc-list"></div>';
+  }
+  function renderList() {
+    const x = t(), q = f.q.trim().toLowerCase();
+    let a = D.filter(d => d.kind === tab && (!f.city || d.city === f.city) && (!f.price || d.price <= f.price) && (!q || (d.en + ' ' + d.ar + ' ' + cname(d.city)).toLowerCase().includes(q)));
+    a.sort((p, r) => f.sort === 'price' ? p.price - r.price : r.rating - p.rating);
+    $('f-cnt').textContent = a.length + ' ' + x.count;
+    let h = '', k = 0;
+    a.forEach((d, i) => { if (i % 4 === 0) h += adCard(k++ + (tab === 'eat' ? 0 : 1)); h += card(d); });
+    if (!a.length) h = '<p class="none">' + x.none + '</p>';
+    $('svc-list').innerHTML = h;
+  }
+  function loadLeaflet(cb, fail) {
+    if (window.L) return cb();
+    if (!document.getElementById('lf-css')) { const l = document.createElement('link'); l.id = 'lf-css'; l.rel = 'stylesheet'; l.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(l); }
+    const s = document.createElement('script'); s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; s.onload = cb; s.onerror = fail; document.head.appendChild(s);
+  }
+  function drawMap() {
+    const x = t();
+    loadLeaflet(() => {
+      const el = $('svc-map'); if (!el) return;
+      if (map) { map.remove(); map = null; }
+      map = window.L.map(el).setView([27.0, 31.0], 5);
+      window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+      const seen = {};
+      D.filter(d => !mapKind || d.kind === mapKind).forEach(d => {
+        const c = CITY[d.city], j = seen[d.city] = (seen[d.city] || 0) + 1, a = j * 1.9, r = 0.012 * Math.ceil(j / 6);
+        const m = window.L.marker([c[2] + Math.sin(a) * r * (j > 1 ? 1 : 0), c[3] + Math.cos(a) * r * (j > 1 ? 1 : 0)]).addTo(map);
+        m.bindPopup('<b>' + esc(title(d)) + '</b><br>' + esc(cname(d.city)) + ' · ⭐ ' + d.rating.toFixed(1) + '<br>' + priceTxt(d) + '<br><button type="button" class="send" data-book="' + d.id + '">' + x.view + '</button>');
+      });
+      setTimeout(() => map && map.invalidateSize(), 150);
+    }, () => { const el = $('svc-map'); if (el) el.textContent = x.mapFail; });
+  }
+  function mapView() {
+    const x = t(), kinds = ['', 'tour', 'pk', 'eat', 'car'], names = { '': x.mapAll, tour: x.tabs.tours, pk: x.tabs.pk, eat: x.tabs.eat, car: x.tabs.car };
+    return '<p class="hint">' + x.mapHint + '</p><select id="map-kind">' + kinds.map(k => '<option value="' + k + '"' + (mapKind === k ? ' selected' : '') + '>' + names[k] + '</option>').join('') + '</select><div id="svc-map" class="svcmap"></div>';
+  }
+  function planForm() {
+    const x = t(), p = planOpt;
+    return '<div class="card"><h3>' + x.planTitle + '</h3><label for="p-days">' + x.days + '</label><select id="p-days">' + [1, 2, 3, 4, 5, 6, 7].map(i => '<option' + (p.days === i ? ' selected' : '') + '>' + i + '</option>').join('') + '</select>' +
+      '<label for="p-city">' + x.city + '</label><select id="p-city"><option value="">' + x.anyCity + '</option>' + Object.keys(CITY).filter(c => c !== 'abu').map(c => '<option value="' + c + '"' + (p.city === c ? ' selected' : '') + '>' + esc(cname(c)) + '</option>').join('') + '</select>' +
+      '<label>' + x.interests + '</label><div class="chips">' + Object.keys(x.ints).map(k => '<label class="chip"><input type="checkbox" value="' + k + '"' + (p.ints.includes(k) ? ' checked' : '') + '> ' + x.ints[k] + '</label>').join('') + '</div>' +
+      '<button type="button" class="send" data-plan>' + x.build + '</button></div><div id="chat" class="planchat">' + (chat || '<div class="bub bot">🤖 ' + x.botHi + '</div>') + '</div>';
+  }
+  function buildPlan() {
+    const x = t(), days = +$('p-days').value, city = $('p-city').value, ints = [...document.querySelectorAll('.chips input:checked')].map(i => i.value);
+    planOpt = { days, city, ints };
+    const route = city ? [city] : ROUTE, used = {};
+    const score = d => ints.length ? ints.filter(i => d.tags.includes(i)).length : 0;
+    const pick = (kind, c, extra) => {
+      let a = D.filter(d => d.kind === kind && (c === 'cairo' ? ['cairo', 'giza'].includes(d.city) : d.city === c || (c === 'aswan' && kind === 'tour' && d.city === 'abu')));
+      if (!a.length) a = D.filter(d => d.kind === kind);
+      a.sort((p, q) => (used[p.id] || 0) - (used[q.id] || 0) || score(q) - score(p) || q.rating - p.rating);
+      const r = a[0]; used[r.id] = (used[r.id] || 0) + 1; return r;
+    };
+    let total = 0, h = '<div class="bub me">' + esc(x.youAsk(days, city ? cname(city) : x.anyCity, ints.map(i => x.ints[i]).join(', '))) + '</div><div class="bub bot">🤖 ' + x.botPlan(days) + '</div>';
+    const per = Math.max(1, Math.ceil(days / route.length));
+    for (let i = 0; i < days; i++) {
+      const c = route[Math.min(route.length - 1, Math.floor(i / per))];
+      const t1 = pick('tour', c), e = pick('eat', c), t2 = pick('tour', c);
+      total += t1.price + e.price + (t2.id !== t1.id ? t2.price : 0);
+      const row = (lbl, d) => '<li><b>' + lbl + ':</b> ' + esc(title(d)) + ' (' + d.price + ' ' + x.cur + ') <button type="button" class="x" data-book="' + d.id + '">' + x.bookIt + '</button></li>';
+      h += '<div class="bub bot"><b>' + x.day + ' ' + (i + 1) + ' · ' + esc(cname(c)) + '</b><ul>' + row(x.morning, t1) + row(x.lunch, e) + (t2.id !== t1.id ? row(x.evening, t2) : '') + '</ul></div>';
+    }
+    h += '<div class="bub bot">💲 ' + x.est + ': ~' + total + ' ' + x.cur + '</div>';
+    chat = h; $('chat').innerHTML = h; $('chat').lastElementChild.scrollIntoView({ block: 'nearest' });
+  }
+  function mineView() {
+    const x = t();
+    if (!bookings.length) return '<p class="none">' + x.mineEmpty + '</p>';
+    return '<button type="button" class="x" data-clear>' + x.clear + '</button>' + bookings.map((b, i) => '<div class="card"><span class="tag">DEMO-' + b.ref + '</span><h3>' + esc(b.title) + '</h3><div class="meta"><span>🧑 ' + x.bookedFor + ' ' + esc(b.name) + '</span>' + (b.date ? '<span>📅 ' + esc(b.date) + '</span>' : '') + (b.n ? '<span>👥 ' + esc(b.n) + ' ' + x.guests + '</span>' : '') + '</div><button type="button" class="x" data-rm="' + i + '">' + x.remove + '</button></div>').join('');
   }
   function render() {
     const x = t(), b = $('svc-body'), root = $('svc');
-    root.dir = x === T.ar ? 'rtl' : 'ltr';
+    if (map) { map.remove(); map = null; }
+    root.dir = lang() === 'ar' ? 'rtl' : 'ltr';
     $('svc-title').textContent = x.title; $('svc-close').textContent = x.close; $('svc-demo').textContent = x.demo; $('svc-foot').textContent = x.foot;
-    $('svc-tabs').innerHTML = Object.keys(x.tabs).map(k => '<button type="button" data-tab="' + k + '" class="' + (k === tab ? 'on' : '') + '">' + x.tabs[k] + '</button>').join('');
-    if (done) { b.innerHTML = '<div class="ok"><strong>✅ ' + x.done + '</strong><p>' + x.doneTxt + '</p><p>' + x.ref + ': DEMO-' + done + '</p></div><button type="button" class="x" data-back>' + x.back + '</button>' + ad(); return; }
-    if (sel) { b.innerHTML = '<div class="card"><h3>' + esc(sel.title) + '</h3><p>' + esc(sel.sub || '') + '</p></div>' + form(sel.kind, sel.i); return; }
-    let h = '';
-    if (tab === 'tours') h = x.tours.map((r, i) => '<div class="card"><span class="tag">' + x.sample + '</span><h3>' + esc(r[0]) + '</h3><div class="meta"><span>📍 ' + esc(r[1]) + '</span><span>⏱ ' + esc(r[2]) + '</span><span>' + x.from + ' ' + r[3] + ' ' + x.cur + ' ' + x.per + '</span></div><button type="button" class="send" data-book="tour" data-i="' + i + '">' + x.book + '</button></div>').join('') + ad();
-    if (tab === 'pk') h = x.pks.map((r, i) => '<div class="card"><span class="tag">' + x.sample + '</span><h3>' + esc(r[0]) + '</h3><p>' + esc(r[1]) + '</p><div class="meta"><span>' + x.min + ' ' + r[2] + ' ' + x.persons + '</span><span>' + x.max + ' ' + r[3] + ' ' + x.persons + '</span><span>' + x.from + ' ' + r[4] + ' ' + x.cur + ' ' + x.per + '</span></div><button type="button" class="send" data-book="pk" data-i="' + i + '">' + x.book + '</button></div>').join('');
-    if (tab === 'eat') h = ad() + x.eats.map((r, i) => '<div class="card"><span class="tag">' + x.sample + '</span><h3>' + esc(r[0]) + '</h3><div class="meta"><span>' + esc(r[1]) + '</span><span>📍 ' + esc(r[2]) + '</span></div><button type="button" class="send" data-book="eat" data-i="' + i + '">' + x.table + ' (demo)</button></div>').join('');
-    if (tab === 'car') h = x.cars.map((r, i) => '<div class="card"><span class="tag">' + x.sample + '</span><h3>' + esc(r[0]) + '</h3><div class="meta"><span>' + x.from + ' ' + r[1] + ' ' + x.cur + ' ' + x.perDay + '</span></div><button type="button" class="send" data-book="car" data-i="' + i + '">' + x.book + '</button></div>').join('');
-    b.innerHTML = h;
+    $('svc-tabs').innerHTML = Object.keys(x.tabs).map(k => '<button type="button" data-tab="' + k + '" class="' + (k === tab ? 'on' : '') + '">' + x.tabs[k] + (k === 'mine' && bookings.length ? ' (' + bookings.length + ')' : '') + '</button>').join('');
+    if (done) { b.innerHTML = '<div class="ok"><strong>✅ ' + x.done + '</strong><p>' + x.doneTxt + '</p><p>' + x.ref + ': DEMO-' + done + '</p></div><button type="button" class="x" data-back>' + x.back + '</button>' + adCard(0); return; }
+    if (sel) { b.innerHTML = '<div class="card">' + pic(sel) + '<h3>' + esc(title(sel)) + '</h3><p>' + esc(desc(sel)) + '</p><div class="meta"><span>📍 ' + esc(cname(sel.city)) + '</span>' + stars(sel.rating) + '<span>💲 ' + priceTxt(sel) + '</span></div></div>' + form(sel); return; }
+    if (tab === 'map') { b.innerHTML = mapView(); drawMap(); return; }
+    if (tab === 'plan') { b.innerHTML = planForm(); return; }
+    if (tab === 'mine') { b.innerHTML = mineView(); return; }
+    b.innerHTML = filterBar(); renderList();
   }
   function open() { $('svc').hidden = false; document.body.style.overflow = 'hidden'; render(); $('svc').scrollTop = 0; }
-  function close() { $('svc').hidden = true; document.body.style.overflow = ''; sel = null; done = null; }
+  function close() { $('svc').hidden = true; document.body.style.overflow = ''; sel = null; done = null; if (map) { map.remove(); map = null; } }
   const mount = document.querySelector('.tools');
   const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'svc-btn'; btn.id = 'svc-open';
   mount.insertBefore(btn, mount.firstChild);
@@ -655,22 +813,33 @@ PHOTOS
   btn.addEventListener('click', open);
   $('svc-close').addEventListener('click', close);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('svc').hidden) close(); });
-  $('lang').addEventListener('change', () => { setBtn(); if (!$('svc').hidden) render(); });
+  $('lang').addEventListener('change', () => { chat = null; setBtn(); if (!$('svc').hidden) render(); });
+  $('svc').addEventListener('error', e => { if (e.target.dataset && e.target.dataset.img !== undefined) e.target.parentNode.classList.add('noimg'); }, true);
+  $('svc').addEventListener('input', e => { if (e.target.id === 'f-q') { f.q = e.target.value; renderList(); } });
+  $('svc').addEventListener('change', e => {
+    const id = e.target.id;
+    if (id === 'f-city') { f.city = e.target.value; renderList(); }
+    else if (id === 'f-price') { f.price = +e.target.value; renderList(); }
+    else if (id === 'f-sort') { f.sort = e.target.value; renderList(); }
+    else if (id === 'map-kind') { mapKind = e.target.value; drawMap(); }
+  });
   $('svc').addEventListener('click', e => {
     const el = e.target.closest('button'); if (!el) return;
-    if (el.dataset.tab) { tab = el.dataset.tab; sel = null; done = null; render(); }
-    else if (el.dataset.book) {
-      const k = el.dataset.book, i = +el.dataset.i, x = t();
-      const r = k === 'tour' ? x.tours[i] : k === 'pk' ? x.pks[i] : k === 'eat' ? x.eats[i] : x.cars[i];
-      sel = { kind: k, i, title: r[0], sub: k === 'pk' ? r[1] : '' }; render(); $('svc').scrollTop = 0;
-    }
+    if (el.dataset.tab) { tab = el.dataset.tab; sel = null; done = null; f = { q: '', city: '', price: 0, sort: 'rate' }; render(); $('svc').scrollTop = 0; }
+    else if (el.dataset.book) { sel = BYID[el.dataset.book]; render(); $('svc').scrollTop = 0; }
     else if (el.dataset.back !== undefined) { sel = null; done = null; render(); }
-    else if (el.dataset.ad !== undefined) { done = String(Math.floor(1000 + Math.random() * 9000)); render(); }
+    else if (el.dataset.ad !== undefined) { done = String(Math.floor(1000 + Math.random() * 9000)); sel = null; render(); $('svc').scrollTop = 0; }
+    else if (el.dataset.plan !== undefined) buildPlan();
+    else if (el.dataset.rm !== undefined) { bookings.splice(+el.dataset.rm, 1); render(); }
+    else if (el.dataset.clear !== undefined) { bookings = []; render(); }
   });
   $('svc').addEventListener('submit', e => {
     e.preventDefault();
-    const n = $('f-name').value.trim(); if (!n) { $('f-name').focus(); return; }
-    done = String(Math.floor(1000 + Math.random() * 9000)); sel = null; render(); $('svc').scrollTop = 0;
+    const nm = $('f-name').value.trim(); if (!nm) { $('f-name').focus(); return; }
+    done = String(Math.floor(1000 + Math.random() * 9000));
+    const g = id => ($(id) ? $(id).value : '');
+    bookings.unshift({ ref: done, title: title(sel), name: nm, date: g('f-d1') + (g('f-d2') ? ' → ' + g('f-d2') : ''), n: g('f-n') });
+    sel = null; render(); $('svc').scrollTop = 0;
   });
 })();
 </script>
