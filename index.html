@@ -600,18 +600,18 @@ PHOTOS
   let n = 0;
   const R = (kind, city, im, rating, price, dur, tags, en, ar, den, dar, min, max) => ({ id: 'i' + (++n), kind, city, im, rating, price, dur, tags, en, ar, den, dar, min, max });
   const D = [
-    R('tour','giza','giza',4.8,40,'6h','hist','Pyramids & Sphinx half day','الأهرامات وأبو الهول (نصف يوم)','Guided visit to the Giza plateau with photo stops.','زيارة مع مرشد لهضبة الجيزة ووقفات للتصوير.'),
-    R('tour','cairo','museum',4.7,35,'5h','hist cult','Egyptian Museum & Old Cairo','المتحف المصري والقاهرة القديمة','Mummies, treasures and the Coptic quarter.','المومياوات والكنوز وحي مصر القديمة.'),
-    R('tour','cairo','khan',4.6,20,'3h','cult food','Khan el-Khalili evening walk','جولة مسائية في خان الخليلي','Lanterns, spices and tea in the old bazaar.','فوانيس وتوابل وشاي في البازار القديم.'),
-    R('tour','cairo','cruise',4.4,28,'2h','cult food','Nile night cruise','رحلة نيلية ليلية','Dinner-time boat ride with city lights.','رحلة بالمركب وقت العشاء وأضواء المدينة.'),
-    R('tour','alex','qaitbay',4.5,30,'7h','hist','Alexandria: Qaitbay Citadel & Corniche','الإسكندرية: قلعة قايتباي والكورنيش','Day trip by the sea with a seafood stop.','رحلة يوم على البحر مع وقفة للسمك.'),
-    R('tour','luxor','karnak',4.9,45,'6h','hist','Karnak & Luxor temples','معابد الكرنك والأقصر','The biggest temple complex in Egypt, with a guide.','أكبر مجمع معابد في مصر مع مرشد.'),
-    R('tour','aswan','aswan',4.8,25,'3h','cult','Felucca sunset on the Nile','فلوكة وقت الغروب في أسوان','Sail past Elephantine Island at golden hour.','إبحار بجوار جزيرة الفنتين وقت الغروب.'),
-    R('tour','abu','abu',4.9,60,'10h','hist','Abu Simbel temples day trip','رحلة يوم لمعابد أبو سمبل','Early convoy from Aswan to Ramses II temple.','قافلة مبكرة من أسوان لمعبد رمسيس الثاني.'),
-    R('tour','hurghada','hurghada',4.6,55,'6h','sea adv','Red Sea snorkeling boat trip','رحلة غطس بالمركب في البحر الأحمر','Two reef stops, lunch on board.','وقفتين على الشعاب ووجبة على المركب.'),
-    R('tour','sharm','sharm',4.7,65,'8h','sea adv','Ras Mohammed National Park','محمية رأس محمد','Coral reefs and desert coast in one day.','شعاب مرجانية وساحل صحراوي في يوم.'),
-    R('tour','dahab','dahab',4.8,50,'5h','sea adv','Blue Hole snorkel & coast walk','غطس الجحر الأزرق وجولة ساحلية','Famous dive site with a beginner-friendly area.','موقع غطس مشهور مع منطقة للمبتدئين.'),
-    R('tour','siwa','siwa',4.7,70,'8h','adv cult','Siwa oasis & desert sunset','واحة سيوة وغروب الصحراء','Salt lakes, springs and dunes by 4x4.','بحيرات ملح وعيون كباري بسيارة دفع رباعي.'),
+    R('tours','giza','giza',4.8,40,'6h','hist','Pyramids & Sphinx half day','الأهرامات وأبو الهول (نصف يوم)','Guided visit to the Giza plateau with photo stops.','زيارة مع مرشد لهضبة الجيزة ووقفات للتصوير.'),
+    R('tours','cairo','museum',4.7,35,'5h','hist cult','Egyptian Museum & Old Cairo','المتحف المصري والقاهرة القديمة','Mummies, treasures and the Coptic quarter.','المومياوات والكنوز وحي مصر القديمة.'),
+    R('tours','cairo','khan',4.6,20,'3h','cult food','Khan el-Khalili evening walk','جولة مسائية في خان الخليلي','Lanterns, spices and tea in the old bazaar.','فوانيس وتوابل وشاي في البازار القديم.'),
+    R('tours','cairo','cruise',4.4,28,'2h','cult food','Nile night cruise','رحلة نيلية ليلية','Dinner-time boat ride with city lights.','رحلة بالمركب وقت العشاء وأضواء المدينة.'),
+    R('tours','alex','qaitbay',4.5,30,'7h','hist','Alexandria: Qaitbay Citadel & Corniche','الإسكندرية: قلعة قايتباي والكورنيش','Day trip by the sea with a seafood stop.','رحلة يوم على البحر مع وقفة للسمك.'),
+    R('tours','luxor','karnak',4.9,45,'6h','hist','Karnak & Luxor temples','معابد الكرنك والأقصر','The biggest temple complex in Egypt, with a guide.','أكبر مجمع معابد في مصر مع مرشد.'),
+    R('tours','aswan','aswan',4.8,25,'3h','cult','Felucca sunset on the Nile','فلوكة وقت الغروب في أسوان','Sail past Elephantine Island at golden hour.','إبحار بجوار جزيرة الفنتين وقت الغروب.'),
+    R('tours','abu','abu',4.9,60,'10h','hist','Abu Simbel temples day trip','رحلة يوم لمعابد أبو سمبل','Early convoy from Aswan to Ramses II temple.','قافلة مبكرة من أسوان لمعبد رمسيس الثاني.'),
+    R('tours','hurghada','hurghada',4.6,55,'6h','sea adv','Red Sea snorkeling boat trip','رحلة غطس بالمركب في البحر الأحمر','Two reef stops, lunch on board.','وقفتين على الشعاب ووجبة على المركب.'),
+    R('tours','sharm','sharm',4.7,65,'8h','sea adv','Ras Mohammed National Park','محمية رأس محمد','Coral reefs and desert coast in one day.','شعاب مرجانية وساحل صحراوي في يوم.'),
+    R('tours','dahab','dahab',4.8,50,'5h','sea adv','Blue Hole snorkel & coast walk','غطس الجحر الأزرق وجولة ساحلية','Famous dive site with a beginner-friendly area.','موقع غطس مشهور مع منطقة للمبتدئين.'),
+    R('tours','siwa','siwa',4.7,70,'8h','adv cult','Siwa oasis & desert sunset','واحة سيوة وغروب الصحراء','Salt lakes, springs and dunes by 4x4.','بحيرات ملح وعيون كباري بسيارة دفع رباعي.'),
     R('pk','giza','giza',4.7,85,'3d','hist cult','Student package: Cairo & Giza','باقة طلاب: القاهرة والجيزة','Guide, bus and entry tickets for student groups.','مرشد وأتوبيس وتذاكر دخول لمجموعات الطلبة.',15,40),
     R('pk','luxor','karnak',4.8,210,'5d','hist','Researchers: Luxor & Aswan','باحثين: الأقصر وأسوان','Study visits to temples with an Egyptology guide.','زيارات علمية للمعابد مع مرشد متخصص.',5,20),
     R('pk','alex','qaitbay',4.5,38,'1d','hist','Conference side trip: Alexandria','رحلة جانبية للمؤتمرات: الإسكندرية','One free day between sessions.','يوم حر بين جلسات المؤتمر.',10,50),
@@ -752,7 +752,7 @@ PHOTOS
     }, () => { const el = $('svc-map'); if (el) el.textContent = x.mapFail; });
   }
   function mapView() {
-    const x = t(), kinds = ['', 'tour', 'pk', 'eat', 'car'], names = { '': x.mapAll, tour: x.tabs.tours, pk: x.tabs.pk, eat: x.tabs.eat, car: x.tabs.car };
+    const x = t(), kinds = ['', 'tours', 'pk', 'eat', 'car'], names = { '': x.mapAll, tours: x.tabs.tours, pk: x.tabs.pk, eat: x.tabs.eat, car: x.tabs.car };
     return '<p class="hint">' + x.mapHint + '</p><select id="map-kind">' + kinds.map(k => '<option value="' + k + '"' + (mapKind === k ? ' selected' : '') + '>' + names[k] + '</option>').join('') + '</select><div id="svc-map" class="svcmap"></div>';
   }
   function planForm() {
@@ -768,7 +768,7 @@ PHOTOS
     const route = city ? [city] : ROUTE, used = {};
     const score = d => ints.length ? ints.filter(i => d.tags.includes(i)).length : 0;
     const pick = (kind, c, extra) => {
-      let a = D.filter(d => d.kind === kind && (c === 'cairo' ? ['cairo', 'giza'].includes(d.city) : d.city === c || (c === 'aswan' && kind === 'tour' && d.city === 'abu')));
+      let a = D.filter(d => d.kind === kind && (c === 'cairo' ? ['cairo', 'giza'].includes(d.city) : d.city === c || (c === 'aswan' && kind === 'tours' && d.city === 'abu')));
       if (!a.length) a = D.filter(d => d.kind === kind);
       a.sort((p, q) => (used[p.id] || 0) - (used[q.id] || 0) || score(q) - score(p) || q.rating - p.rating);
       const r = a[0]; used[r.id] = (used[r.id] || 0) + 1; return r;
@@ -777,7 +777,7 @@ PHOTOS
     const per = Math.max(1, Math.ceil(days / route.length));
     for (let i = 0; i < days; i++) {
       const c = route[Math.min(route.length - 1, Math.floor(i / per))];
-      const t1 = pick('tour', c), e = pick('eat', c), t2 = pick('tour', c);
+      const t1 = pick('tours', c), e = pick('eat', c), t2 = pick('tours', c);
       total += t1.price + e.price + (t2.id !== t1.id ? t2.price : 0);
       const row = (lbl, d) => '<li><b>' + lbl + ':</b> ' + esc(title(d)) + ' (' + d.price + ' ' + x.cur + ') <button type="button" class="x" data-book="' + d.id + '">' + x.bookIt + '</button></li>';
       h += '<div class="bub bot"><b>' + x.day + ' ' + (i + 1) + ' · ' + esc(cname(c)) + '</b><ul>' + row(x.morning, t1) + row(x.lunch, e) + (t2.id !== t1.id ? row(x.evening, t2) : '') + '</ul></div>';
