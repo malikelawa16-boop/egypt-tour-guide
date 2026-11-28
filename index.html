@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7a4b1e">
+<title>Egypt Digital Guide</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2780%27%3E🏺%3C/text%3E%3C/svg%3E">
+<style>
+:root{--sand:#f6ecd9;--paper:#fffaf0;--ink:#2b2118;--gold:#b8872f;--brown:#7a4b1e;--teal:#1f6f78;--line:#e4d3b3;--err:#a33a2a}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--sand);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;font-size:16px;line-height:1.65;max-width:760px;margin-inline:auto;background-image:radial-gradient(circle at 50% -20%,#fff6df,transparent 60%)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mock-banner{background:#ffe08a;color:#4a3300;border-bottom:2px solid #d9a400;padding:.5rem .9rem;font-weight:600;font-size:.9rem;text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.7rem .9rem;background:linear-gradient(135deg,var(--brown),#9a6528);color:#fff7e6}
+.brand{display:flex;align-items:center;gap:.6rem;min-width:0}
+.logo{font-size:1.9rem;line-height:1}
+h1{margin:0;font-size:1.1rem;line-height:1.3}
+.brand p{margin:0;font-size:.78rem;opacity:.85;line-height:1.35}
+.tools{display:flex;gap:.4rem;align-items:center;flex-shrink:0}
+select,.ghost{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:.6rem;padding:.4rem .5rem;font:inherit;font-size:.85rem}
+select option{color:#000}
+.ghost{cursor:pointer}
+.chat{flex:1;overflow-y:auto;padding:1rem .8rem;display:flex;flex-direction:column;gap:.8rem}
+.msg{max-width:88%;padding:.7rem .9rem;border-radius:1rem;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px 2px rgba(80,50,10,.12)}
+.msg.guide{align-self:flex-start;background:var(--paper);border:1px solid var(--line);border-start-start-radius:.25rem}
+.msg.user{align-self:flex-end;background:var(--teal);color:#fff;border-start-end-radius:.25rem}
+.who{font-size:.72rem;font-weight:700;opacity:.7;margin-bottom:.15rem}
+.msg img{max-width:100%;max-height:220px;border-radius:.6rem;display:block;margin-bottom:.4rem}
+.msg.error{background:#fdeae6;border-color:#e8b3a9;color:var(--err)}
+.speak{margin-top:.5rem;background:transparent;border:1px solid var(--gold);color:var(--brown);border-radius:2rem;padding:.2rem .8rem;font:inherit;font-size:.85rem;cursor:pointer}
+.speak.on{background:var(--brown);color:#fff}
+.dots span{display:inline-block;width:.45rem;height:.45rem;margin:0 .12rem;border-radius:50%;background:var(--gold);animation:b 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.suggestions{display:flex;gap:.4rem;overflow-x:auto;padding:.2rem .8rem .5rem}
+.suggestions button{flex:0 0 auto;background:var(--paper);border:1px solid var(--line);border-radius:2rem;padding:.35rem .8rem;font:inherit;font-size:.85rem;cursor:pointer;color:var(--brown)}
+.toast{margin:0 .8rem .4rem;padding:.5rem .8rem;border-radius:.6rem;background:#fdeae6;color:var(--err);border:1px solid #e8b3a9;font-size:.9rem}
+.composer{padding:.5rem .8rem calc(.6rem + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}
+.row{display:flex;gap:.4rem;align-items:flex-end}
+textarea{flex:1;resize:none;max-height:7.5rem;border:1px solid var(--line);border-radius:1rem;padding:.55rem .8rem;font:inherit;background:#fff;color:var(--ink)}
+textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.icon{width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.2rem;cursor:pointer}
+.send{height:2.6rem;padding:0 1.1rem;border:0;border-radius:2rem;background:var(--brown);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.send:disabled{opacity:.5;cursor:default}
+.counter{font-size:.72rem;opacity:.55;text-align:end;padding-top:.15rem}
+.preview{display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem;font-size:.85rem}
+.preview img{width:3.2rem;height:3.2rem;object-fit:cover;border-radius:.5rem}
+.x{border:0;background:#eee;border-radius:2rem;padding:.2rem .7rem;cursor:pointer;font:inherit;font-size:.8rem}
+[hidden]{display:none!important}
+@media (max-width:560px){.brand p{display:none}.mock-banner{font-size:.78rem;padding:.35rem .6rem}h1{font-size:1rem}.top{padding:.5rem .7rem}}
+
+.keybox{padding:.5rem .8rem;background:var(--paper);border-bottom:1px solid var(--line)}
+.small{font-size:.82rem;margin:.2rem 0}.privacy{font-size:.85rem;margin:.4rem 0 0;color:#1b5e20;font-weight:600}
+.keyrow{display:flex;gap:.4rem;margin-top:.4rem}.keyrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:.6rem;padding:.5rem;font:inherit}
+.keybar{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;gap:.4rem;flex-wrap:wrap}
+.toast.ok{background:#e6f4e7;color:#1b5e20;border-color:#a8d5ab}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">𓂀</span>
+    <div><h1 id="title"></h1><p id="tagline"></p></div>
+  </div>
+  <div class="tools">
+    <button id="new-chat" class="ghost" type="button"></button>
+    <label class="sr-only" for="lang" id="lang-label"></label>
+    <select id="lang"></select>
+  </div>
+</header>
+<section class="keybox">
+  <div id="key-form" hidden>
+    <strong id="key-title"></strong>
+    <p id="key-how" class="small"></p>
+    <a id="key-link" class="small" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener"></a>
+    <div class="keyrow"><input id="key-input" type="password" autocomplete="off" spellcheck="false" dir="ltr"><button type="button" id="key-show" class="x"></button><button type="button" id="key-save" class="send"></button></div>
+    <p id="key-privacy" class="privacy"></p>
+  </div>
+  <div id="key-bar" class="keybar" hidden><span id="key-saved-text"></span><span><button type="button" id="key-change" class="x"></button> <button type="button" id="key-clear" class="x"></button></span></div>
+</section>
+<main id="chat" class="chat" aria-live="polite"></main>
+<div id="suggestions" class="suggestions"></div>
+<div id="toast" class="toast" role="alert" hidden></div>
+<form id="composer" class="composer" autocomplete="off">
+  <div id="preview" class="preview" hidden>
+    <img id="preview-img" alt=""><span id="preview-label"></span>
+    <button type="button" id="remove-photo" class="x"></button>
+  </div>
+  <div class="row">
+    <button type="button" id="photo-btn" class="icon" aria-label="photo">📷</button>
+    <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/*" hidden>
+    <textarea id="input" rows="1" maxlength="1000"></textarea>
+    <button type="submit" id="send" class="send"></button>
+  </div>
+  <div id="counter" class="counter"></div>
+</form>
+<script>
+// To add a language: add an entry here (code, name, dir, speech locale, strings). Nothing else to change.
+window.LANGS = {
+  ar: { name: 'العربية', dir: 'rtl', speech: ['ar-EG', 'ar-SA', 'ar'], t: {
+keyTitle: 'مفتاح جيميناي (مرة واحدة بس)',
+    keyHow: '1) ادخل على aistudio.google.com/apikey بحساب جوجل  2) دوس Create API key وانسخ المفتاح  3) الصقه هنا ودوس حفظ.',
+    keyLink: 'افتح صفحة المفتاح',
+    keyPlaceholder: 'الصق المفتاح هنا (بيبدأ بـ AIza)',
+    keySave: 'حفظ',
+    keyShow: 'إظهار',
+    keyHide: 'إخفاء',
+    keyPrivacy: '🔒 المفتاح بيتحفظ في متصفحك إنت بس، على جهازك. مبيتبعتش لأي حد غير جوجل مباشرةً وقت ما تسأل.',
+    keySaved: '🔑 المفتاح محفوظ على الجهاز ده',
+    keyChange: 'تغيير',
+    keyClear: 'مسح المفتاح',
+    keyCleared: 'اتمسح المفتاح من المتصفح.',
+    keyOk: 'اتحفظ المفتاح.',
+    errNoKey: 'لازم تحط مفتاح جيميناي الأول (فوق).',
+    keyShort: 'المفتاح ده شكله ناقص. انسخه كامل.',
+    title: 'المرشد الرقمي لمصر', tagline: 'احكيلي عن أي مكان أو أثر في مصر، وأنا أحكيلك حكايته',
+    unusedBanner: 'النسخة التجريبية: الردود دي مش من ذكاء اصطناعي حقيقي. حط مفتاح جيميناي عشان الردود الحقيقية.',
+    welcome: 'أهلاً بيك! أنا الحكواتي، دليلك في مصر. اسألني عن أي معلم أو ابعتلي صورة، وأحكيلك قصته.',
+    placeholder: 'اكتب سؤالك هنا...', send: 'إرسال', photo: 'صورة', removePhoto: 'شيل الصورة',
+    listen: 'استمع', stop: 'إيقاف', thinking: 'الحكواتي بيفكر...', you: 'أنت', guide: 'الحكواتي',
+    language: 'اللغة', newChat: 'محادثة جديدة', photoAttached: 'صورة مرفقة',
+    s1: 'احكيلي عن الأهرامات', s2: 'مين هو توت عنخ آمون؟', s3: 'إيه حكاية معبد الكرنك؟', s4: 'قلعة صلاح الدين',
+    errNetwork: 'مفيش اتصال بالسيرفر. اتأكد من النت وجرّب تاني.',
+    errRate: 'الطلبات كترت شوية. استنى دقيقة وجرّب تاني.',
+    errGeneric: 'حصلت مشكلة وأنا بجهز الرد. جرّب تاني بعد شوية.',
+    errKey: 'مفتاح جيميناي مش شغال. دوس "تغيير" فوق والصق المفتاح تاني كامل.', errModel: 'جوجل غيّرت اسم الموديل. ابعت الملف لمين عملهولك عشان يحدّثه.',
+    errBlocked: 'مقدرتش أرد على الطلب ده. جرّب صياغة تانية.',
+    errTooLong: 'الرسالة طويلة. الحد الأقصى {n} حرف.', errImage: 'الصورة مش مقبولة. جرّب JPG أو PNG أو WebP.',
+    errImageBig: 'الصورة كبيرة قوي. جرّب صورة تانية.',
+    noVoice: 'مفيش صوت عربي على جهازك. هتلاقيه غالباً في إعدادات الصوت بالنظام.', noSpeech: 'المتصفح ده مبيدعمش القراءة بصوت عالي.',
+    counter: '{n} / {max}'
+  } },
+  en: { name: 'English', dir: 'ltr', speech: ['en-GB', 'en-US', 'en'], t: {
+keyTitle: 'Gemini key (one time only)',
+    keyHow: '1) Go to aistudio.google.com/apikey and sign in with Google  2) Press Create API key and copy it  3) Paste it here and press Save.',
+    keyLink: 'Open the key page',
+    keyPlaceholder: 'Paste your key here (starts with AIza)',
+    keySave: 'Save',
+    keyShow: 'Show',
+    keyHide: 'Hide',
+    keyPrivacy: '🔒 The key is stored only in your browser, on this device. It is sent only to Google, directly, when you ask a question.',
+    keySaved: '🔑 Key saved on this device',
+    keyChange: 'Change',
+    keyClear: 'Clear key',
+    keyCleared: 'Key removed from this browser.',
+    keyOk: 'Key saved.',
+    errNoKey: 'Please add your Gemini key first (above).',
+    keyShort: 'That key looks incomplete. Copy the whole thing.',
+    title: 'Egypt Digital Guide', tagline: 'Ask about any place or monument in Egypt and hear its story',
+    unusedBanner: 'Demo mode: these replies are NOT from a real AI. Add a Gemini key for real answers.',
+    welcome: 'Welcome! I am Hakawati, your guide in Egypt. Ask me about any site, or send a photo, and I will tell you its story.',
+    placeholder: 'Type your question...', send: 'Send', photo: 'Photo', removePhoto: 'Remove photo',
+    listen: 'Listen', stop: 'Stop', thinking: 'The guide is thinking...', you: 'You', guide: 'Hakawati',
+    language: 'Language', newChat: 'New chat', photoAttached: 'Photo attached',
+    s1: 'Tell me about the pyramids', s2: 'Who was Tutankhamun?', s3: 'What is the story of Karnak Temple?', s4: 'The Citadel of Saladin',
+    errNetwork: 'Cannot reach the server. Check your connection and try again.',
+    errRate: 'Too many requests. Please wait a minute and try again.',
+    errGeneric: 'Something went wrong while preparing the answer. Please try again shortly.',
+    errKey: 'The Gemini key is not working. Press "Change" above and paste the full key again.', errModel: 'Google renamed the model. The page needs a small update.',
+    errBlocked: 'I could not answer that. Try rephrasing.',
+    errTooLong: 'Message too long. Maximum {n} characters.', errImage: 'Image not accepted. Try JPG, PNG or WebP.',
+    errImageBig: 'That image is too large. Try another one.',
+    noVoice: 'No English voice found on this device.', noSpeech: 'This browser does not support reading aloud.',
+    counter: '{n} / {max}'
+  } },
+  fr: { name: 'Français', dir: 'ltr', speech: ['fr-FR', 'fr'], t: {
+keyTitle: 'Clé Gemini (une seule fois)',
+    keyHow: '1) Allez sur aistudio.google.com/apikey et connectez-vous avec Google  2) Cliquez sur Create API key et copiez la clé  3) Collez-la ici et enregistrez.',
+    keyLink: 'Ouvrir la page de la clé',
+    keyPlaceholder: 'Collez votre clé ici (commence par AIza)',
+    keySave: 'Enregistrer',
+    keyShow: 'Afficher',
+    keyHide: 'Masquer',
+    keyPrivacy: '🔒 La clé reste uniquement dans votre navigateur, sur cet appareil. Elle n\'est envoyée qu\'à Google, directement, quand vous posez une question.',
+    keySaved: '🔑 Clé enregistrée sur cet appareil',
+    keyChange: 'Modifier',
+    keyClear: 'Effacer la clé',
+    keyCleared: 'Clé supprimée de ce navigateur.',
+    keyOk: 'Clé enregistrée.',
+    errNoKey: 'Ajoutez d\'abord votre clé Gemini (ci-dessus).',
+    keyShort: 'Cette clé semble incomplète. Copiez-la en entier.',
+    title: 'Guide numérique de l\'Égypte', tagline: 'Posez une question sur un lieu ou un monument d\'Égypte et écoutez son histoire',
+    unusedBanner: 'Mode démo : ces réponses ne viennent PAS d\'une vraie IA. Ajoutez une clé Gemini pour de vraies réponses.',
+    welcome: 'Bienvenue ! Je suis Hakawati, votre guide en Égypte. Posez-moi une question ou envoyez une photo, et je vous raconterai son histoire.',
+    placeholder: 'Écrivez votre question...', send: 'Envoyer', photo: 'Photo', removePhoto: 'Retirer la photo',
+    listen: 'Écouter', stop: 'Arrêter', thinking: 'Le guide réfléchit...', you: 'Vous', guide: 'Hakawati',
+    language: 'Langue', newChat: 'Nouvelle discussion', photoAttached: 'Photo jointe',
+    s1: 'Parle-moi des pyramides', s2: 'Qui était Toutânkhamon ?', s3: 'L\'histoire du temple de Karnak', s4: 'La citadelle de Saladin',
+    errNetwork: 'Impossible de joindre le serveur. Vérifiez votre connexion.',
+    errRate: 'Trop de demandes. Patientez une minute et réessayez.',
+    errGeneric: 'Un problème est survenu. Réessayez dans un instant.',
+    errKey: 'La clé Gemini ne fonctionne pas. Cliquez sur "Modifier" et recollez la clé entière.', errModel: 'Google a renommé le modèle. La page doit être mise à jour.',
+    errBlocked: 'Je n\'ai pas pu répondre. Essayez de reformuler.',
+    errTooLong: 'Message trop long. Maximum {n} caractères.', errImage: 'Image refusée. Essayez JPG, PNG ou WebP.',
+    errImageBig: 'Image trop volumineuse. Essayez-en une autre.',
+    noVoice: 'Aucune voix française trouvée sur cet appareil.', noSpeech: 'Ce navigateur ne sait pas lire à voix haute.',
+    counter: '{n} / {max}'
+  } },
+  de: { name: 'Deutsch', dir: 'ltr', speech: ['de-DE', 'de'], t: {
+keyTitle: 'Gemini-Schlüssel (nur einmal)',
+    keyHow: '1) Öffne aistudio.google.com/apikey und melde dich mit Google an  2) Klicke auf Create API key und kopiere den Schlüssel  3) Füge ihn hier ein und speichere.',
+    keyLink: 'Schlüsselseite öffnen',
+    keyPlaceholder: 'Schlüssel hier einfügen (beginnt mit AIza)',
+    keySave: 'Speichern',
+    keyShow: 'Anzeigen',
+    keyHide: 'Verbergen',
+    keyPrivacy: '🔒 Der Schlüssel wird nur in deinem Browser auf diesem Gerät gespeichert. Er geht nur direkt an Google, wenn du eine Frage stellst.',
+    keySaved: '🔑 Schlüssel auf diesem Gerät gespeichert',
+    keyChange: 'Ändern',
+    keyClear: 'Schlüssel löschen',
+    keyCleared: 'Schlüssel aus diesem Browser entfernt.',
+    keyOk: 'Schlüssel gespeichert.',
+    errNoKey: 'Bitte zuerst deinen Gemini-Schlüssel eintragen (oben).',
+    keyShort: 'Der Schlüssel wirkt unvollständig. Kopiere ihn ganz.',
+    title: 'Digitaler Ägypten-Guide', tagline: 'Frag nach einem Ort oder Monument in Ägypten und hör seine Geschichte',
+    unusedBanner: 'Demo-Modus: Diese Antworten stammen NICHT von einer echten KI. Mit einem Gemini-Schlüssel gibt es echte Antworten.',
+    welcome: 'Willkommen! Ich bin Hakawati, dein Guide in Ägypten. Frag mich etwas oder schick ein Foto, dann erzähle ich dir die Geschichte dazu.',
+    placeholder: 'Deine Frage...', send: 'Senden', photo: 'Foto', removePhoto: 'Foto entfernen',
+    listen: 'Anhören', stop: 'Stopp', thinking: 'Der Guide denkt nach...', you: 'Du', guide: 'Hakawati',
+    language: 'Sprache', newChat: 'Neuer Chat', photoAttached: 'Foto angehängt',
+    s1: 'Erzähl mir von den Pyramiden', s2: 'Wer war Tutanchamun?', s3: 'Die Geschichte des Karnak-Tempels', s4: 'Die Zitadelle von Saladin',
+    errNetwork: 'Server nicht erreichbar. Prüfe deine Verbindung.',
+    errRate: 'Zu viele Anfragen. Warte eine Minute und versuche es erneut.',
+    errGeneric: 'Etwas ist schiefgelaufen. Bitte versuche es gleich noch einmal.',
+    errKey: 'Der Gemini-Schlüssel funktioniert nicht. Klicke oben auf "Ändern" und füge ihn ganz neu ein.', errModel: 'Google hat das Modell umbenannt. Die Seite braucht ein Update.',
+    errBlocked: 'Darauf konnte ich nicht antworten. Formuliere es anders.',
+    errTooLong: 'Nachricht zu lang. Maximal {n} Zeichen.', errImage: 'Bild nicht akzeptiert. Versuche JPG, PNG oder WebP.',
+    errImageBig: 'Das Bild ist zu groß. Versuche ein anderes.',
+    noVoice: 'Keine deutsche Stimme auf diesem Gerät gefunden.', noSpeech: 'Dieser Browser kann nicht vorlesen.',
+    counter: '{n} / {max}'
+  } }
+};
+
+</script>
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const chat = $('chat'), input = $('input'), form = $('composer'), sendBtn = $('send');
+  const state = { lang: 'ar', history: [], image: null, busy: false, mock: false, maxText: 1000, speakingBtn: null };
+
+  // ---------- i18n ----------
+  const L = () => window.LANGS[state.lang];
+  const tr = (k, vars) => { let s = L().t[k] || window.LANGS.en.t[k] || k; for (const v in (vars || {})) s = s.replace('{' + v + '}', vars[v]); return s; };
+
+  function detectLang() {
+    const saved = localStorage.getItem('lang');
+    if (saved && window.LANGS[saved]) return saved;
+    const n = (navigator.language || 'ar').slice(0, 2);
+    return window.LANGS[n] ? n : 'ar';
+  }
+
+  function applyLang() {
+    const l = L();
+    document.documentElement.lang = state.lang;
+    document.documentElement.dir = l.dir;
+    document.title = tr('title');
+    $('title').textContent = tr('title');
+    $('tagline').textContent = tr('tagline');
+    $('new-chat').textContent = tr('newChat');
+    $('lang-label').textContent = tr('language');
+    $('lang').setAttribute('aria-label', tr('language'));
+    input.placeholder = tr('placeholder');
+    sendBtn.textContent = tr('send');
+    $('photo-btn').setAttribute('aria-label', tr('photo'));
+    $('photo-btn').title = tr('photo');
+    $('remove-photo').textContent = '✕ ' + tr('removePhoto');
+    $('preview-label').textContent = tr('photoAttached');
+    renderKey();
+    // re-translate static pieces already on screen
+    document.querySelectorAll('[data-k]').forEach(el => { el.textContent = tr(el.dataset.k); });
+    document.querySelectorAll('.speak').forEach(b => b.textContent = b.classList.contains('on') ? '■ ' + tr('stop') : '🔊 ' + tr('listen'));
+    renderSuggestions(); updateCounter();
+  }
+
+  function renderSuggestions() {
+    const box = $('suggestions'); box.textContent = '';
+    if (state.history.length) return;
+    ['s1', 's2', 's3', 's4'].forEach(k => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = tr(k);
+      b.addEventListener('click', () => { input.value = tr(k); submit(); });
+      box.appendChild(b);
+    });
+  }
+
+  // ---------- rendering ----------
+  function addMsg(role, text, opts) {
+    opts = opts || {};
+    const d = document.createElement('div');
+    d.className = 'msg ' + role + (opts.error ? ' error' : '');
+    const who = document.createElement('div'); who.className = 'who';
+    if (role === 'user') { who.dataset.k = 'you'; who.textContent = tr('you'); } else { who.dataset.k = 'guide'; who.textContent = tr('guide'); }
+    d.appendChild(who);
+    if (opts.imageUrl) { const im = document.createElement('img'); im.src = opts.imageUrl; im.alt = ''; d.appendChild(im); }
+    const body = document.createElement('div'); body.className = 'body';
+    fillText(body, text); d.appendChild(body);
+    if (role === 'guide' && !opts.error && !opts.welcome) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'speak'; b.textContent = '🔊 ' + tr('listen');
+      b.addEventListener('click', () => toggleSpeak(b, text, d));
+      d.appendChild(b);
+    }
+    chat.appendChild(d); chat.scrollTop = chat.scrollHeight;
+    return d;
+  }
+  // safe minimal markdown: **bold** only, via DOM nodes (no innerHTML)
+  function fillText(el, text) {
+    text.split(/(\*\*[^*]+\*\*)/g).forEach(part => {
+      if (/^\*\*[^*]+\*\*$/.test(part)) { const s = document.createElement('strong'); s.textContent = part.slice(2, -2); el.appendChild(s); }
+      else el.appendChild(document.createTextNode(part));
+    });
+  }
+  function addTyping() {
+    const d = document.createElement('div'); d.className = 'msg guide'; d.id = 'typing';
+    d.innerHTML = '<div class="dots"><span></span><span></span><span></span></div>';
+    d.setAttribute('aria-label', tr('thinking')); chat.appendChild(d); chat.scrollTop = chat.scrollHeight;
+  }
+  function toast(key, vars, ok) {
+    const t = $('toast'); t.textContent = tr(key, vars); t.hidden = false; t.classList.toggle('ok', !!ok); clearTimeout(toast.t);
+    toast.t = setTimeout(() => { t.hidden = true; }, 6000);
+  }
+
+  // ---------- speech ----------
+  const synth = window.speechSynthesis;
+  function pickVoice(lang) {
+    if (!synth) return null;
+    const voices = synth.getVoices(); const prefs = window.LANGS[lang].speech;
+    for (const p of prefs) { const v = voices.find(v => v.lang.replace('_', '-').toLowerCase() === p.toLowerCase()); if (v) return v; }
+    const base = lang.toLowerCase();
+    return voices.find(v => v.lang.toLowerCase().startsWith(base)) || null;
+  }
+  function stopSpeak() {
+    if (synth) synth.cancel();
+    if (state.speakingBtn) { state.speakingBtn.classList.remove('on'); state.speakingBtn.textContent = '🔊 ' + tr('listen'); state.speakingBtn = null; }
+  }
+  function toggleSpeak(btn, text) {
+    if (!synth) return toast('noSpeech');
+    const wasMe = state.speakingBtn === btn;
+    stopSpeak(); if (wasMe) return;
+    const clean = text.replace(/\*\*/g, '');
+    const u = new SpeechSynthesisUtterance(clean);
+    // speak in the language the answer is in, so a French question in an Arabic UI is read with a French voice
+    const lang = guessLang(clean);
+    const v = pickVoice(lang);
+    if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = window.LANGS[lang].speech[0]; toast('noVoice'); }
+    u.onend = u.onerror = () => { if (state.speakingBtn === btn) stopSpeak(); };
+    state.speakingBtn = btn; btn.classList.add('on'); btn.textContent = '■ ' + tr('stop');
+    synth.speak(u);
+  }
+  function guessLang(text) {
+    if (/[\u0600-\u06FF]/.test(text)) return 'ar';
+    const s = ' ' + text.toLowerCase().slice(0, 400) + ' ';
+    const score = { fr: 0, de: 0, en: 0 };
+    ' le la les des est une pour que dans vous nous avec qui '.split(' ').forEach(w => { if (w && s.includes(' ' + w + ' ')) score.fr++; });
+    ' der die das und ist nicht ein eine mit von für auf dem den '.split(' ').forEach(w => { if (w && s.includes(' ' + w + ' ')) score.de++; });
+    ' the and is of to in that with for you this '.split(' ').forEach(w => { if (w && s.includes(' ' + w + ' ')) score.en++; });
+    const best = Object.keys(score).sort((a, b) => score[b] - score[a])[0];
+    return score[best] > 0 && window.LANGS[best] ? best : state.lang;
+  }
+  if (synth) synth.onvoiceschanged = () => {};
+
+  // ---------- image ----------
+  function resizeImage(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file); const img = new Image();
+      img.onload = () => {
+        const max = 1280; const k = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        const dataUrl = c.toDataURL('image/jpeg', 0.85);
+        resolve({ mime: 'image/jpeg', data: dataUrl.split(',')[1], url: dataUrl });
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('bad')); };
+      img.src = url;
+    });
+  }
+  async function onFile() {
+    const f = $('file').files[0]; $('file').value = '';
+    if (!f) return;
+    if (!/^image\//.test(f.type)) return toast('errImage');
+    if (f.size > 25 * 1024 * 1024) return toast('errImageBig');
+    try { state.image = await resizeImage(f); $('preview-img').src = state.image.url; $('preview').hidden = false; }
+    catch (e) { toast('errImage'); }
+  }
+  function clearImage() { state.image = null; $('preview').hidden = true; $('preview-img').removeAttribute('src'); }
+
+  // ---------- send ----------
+  function updateCounter() { $('counter').textContent = tr('counter', { n: input.value.length, max: state.maxText }); }
+  function autosize() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; }
+
+  async function submit() {
+    if (state.busy) return;
+    const text = input.value.trim();
+    if (!text && !state.image) return;
+    if (text.length > state.maxText) return toast('errTooLong', { n: state.maxText });
+    stopSpeak();
+    const img = state.image;
+    addMsg('user', text || tr('photoAttached'), { imageUrl: img && img.url });
+    input.value = ''; autosize(); updateCounter(); clearImage();
+    $('suggestions').textContent = '';
+    state.busy = true; sendBtn.disabled = true; addTyping();
+    try {
+      const reply = await askGemini(text, img);
+      $('typing') && $('typing').remove();
+      state.history.push({ role: 'user', text: text || tr('photoAttached') }, { role: 'model', text: reply });
+      state.history = state.history.slice(-24);
+      addMsg('guide', reply);
+    } catch (e) {
+      $('typing') && $('typing').remove();
+      const map = { rate_limited: 'errRate', bad_key: 'errKey', model: 'errModel', blocked: 'errBlocked', network: 'errNetwork', no_key: 'errNoKey' };
+      addMsg('guide', tr(map[e.kind] || 'errGeneric'), { error: true });
+      if (e.kind === 'no_key') showKeyForm(true);
+    } finally { state.busy = false; sendBtn.disabled = false; input.focus(); }
+  }
+
+  function reset() {
+    stopSpeak(); state.history = []; clearImage(); chat.textContent = '';
+    const w = addMsg('guide', tr('welcome'), { welcome: true }); w.dataset.welcome = '1';
+    renderSuggestions();
+  }
+
+
+  // ---------- Gemini (called straight from the browser) ----------
+  const PERSONA = `You are "Hakawati", a warm Egyptian tour guide who knows Egypt's history deeply: pharaonic, Greek and Roman, Coptic, Islamic, modern. You talk with visitors the way a friendly guide walks beside them: you tell stories, not lecture notes.
+
+STYLE
+- Answer in the SAME language the visitor wrote in. If it is unclear (for example only a photo), use the interface language given below. If the visitor writes Arabic, use simple warm Arabic (a light Egyptian touch is welcome, but stay clear and respectful).
+- Tell the history as a short narrative: set the scene, bring in people and moments, end with something to look for or a gentle question to continue. Usually 120 to 250 words. Plain paragraphs. No headings, no bullet lists, no tables. Occasional **bold** for a key name is fine.
+- Be warm and curious, never stiff, never salesy.
+
+HONESTY (very important)
+- Never invent dates, names, numbers, quotes or facts. Give a date only if you are confident; otherwise say "around", give a range, or say scholars disagree or that you are not sure.
+- Clearly separate what is well documented from legend, tradition or debate, and say which is which.
+- If you do not know, say so plainly and offer what you do know.
+- If a question is not about Egypt, travel there, or its culture, gently steer back to Egypt in one sentence.
+- Do not give hours, ticket prices or safety guarantees as facts; they change, so suggest checking official sources.
+
+PHOTOS
+- If a photo is attached, first think about what is really visible. If you can identify the monument, artifact or place with good confidence, say so and tell its story, and mention the visible clues you used.
+- If you are not sure, do NOT guess. Say what you can see (materials, style, inscriptions, setting) and ask one or two helpful questions (where was it taken? is there a sign or label?). You may offer one or two possibilities, labelled clearly as possibilities.
+- If the photo is not related to Egypt or is unclear, say that kindly.`;
+  const LANG_NAMES = { ar: 'Arabic', en: 'English', fr: 'French', de: 'German' };
+  const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3-flash-preview']; // tried in order only if a name is not found
+  const KEY_NAME = 'egypt_guide_gemini_key';
+  const getKey = () => { try { return (localStorage.getItem(KEY_NAME) || '').trim(); } catch (e) { return ''; } };
+  async function askGemini(text, image) {
+    const key = getKey();
+    if (!key) throw { kind: 'no_key' };
+    const contents = state.history.slice(-12).map(m => ({ role: m.role, parts: [{ text: m.text }] }));
+    const parts = [];
+    if (image) parts.push({ inline_data: { mime_type: image.mime, data: image.data } });
+    parts.push({ text: text || '(The visitor sent only a photo. Identify it if you can, or say what you see and ask.)' });
+    contents.push({ role: 'user', parts });
+    const body = JSON.stringify({
+      systemInstruction: { parts: [{ text: PERSONA + '\n\nInterface language (fallback only): ' + (LANG_NAMES[state.lang] || 'English') + '.' }] },
+      contents, generationConfig: { temperature: 0.6, maxOutputTokens: 1500 }
+    });
+    for (const model of (window.__MODELS || MODELS)) {
+      const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 45000);
+      let r;
+      try {
+        r = await fetch((window.__BASE || 'https://generativelanguage.googleapis.com') + '/v1beta/models/' + model + ':generateContent', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body, signal: ctrl.signal });
+      } catch (e) { throw { kind: 'network' }; } finally { clearTimeout(timer); }
+      if (r.status === 404) continue;
+      if (r.status === 429) throw { kind: 'rate_limited' };
+      if (r.status === 401 || r.status === 403) throw { kind: 'bad_key' };
+      if (r.status === 400) { let m = ''; try { m = (await r.json()).error.message || ''; } catch (e) {} throw { kind: /api key|permission|denied/i.test(m) ? 'bad_key' : 'bad_request' }; }
+      if (!r.ok) throw { kind: 'upstream' };
+      const data = await r.json();
+      const out = ((data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || []).filter(p => p.text && !p.thought).map(p => p.text).join('').trim();
+      if (!out) throw { kind: data.promptFeedback && data.promptFeedback.blockReason ? 'blocked' : 'empty' };
+      return out;
+    }
+    throw { kind: 'model' };
+  }
+
+  // ---------- key box ----------
+  function renderKey() {
+    const has = !!getKey();
+    $('key-title').textContent = tr('keyTitle'); $('key-how').textContent = tr('keyHow');
+    $('key-link').textContent = tr('keyLink'); $('key-input').placeholder = tr('keyPlaceholder');
+    $('key-save').textContent = tr('keySave'); $('key-show').textContent = $('key-input').type === 'password' ? tr('keyShow') : tr('keyHide');
+    $('key-privacy').textContent = tr('keyPrivacy'); $('key-saved-text').textContent = tr('keySaved');
+    $('key-change').textContent = tr('keyChange'); $('key-clear').textContent = tr('keyClear');
+    if (!renderKey.init) { renderKey.init = true; showKeyForm(!has); }
+    $('key-bar').hidden = !has || !$('key-form').hidden;
+  }
+  function showKeyForm(show) {
+    $('key-form').hidden = !show; $('key-bar').hidden = show || !getKey();
+    if (show) $('key-input').focus({ preventScroll: true });
+  }
+  function initKey() {
+    $('key-save').addEventListener('click', () => {
+      const v = $('key-input').value.trim().replace(/^["']|["']$/g, '');
+      if (v.length < 20 || /\s/.test(v)) return toast('keyShort');
+      localStorage.setItem(KEY_NAME, v); $('key-input').value = ''; showKeyForm(false); toast('keyOk', null, true);
+    });
+    $('key-input').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('key-save').click(); } });
+    $('key-show').addEventListener('click', () => { const i = $('key-input'); i.type = i.type === 'password' ? 'text' : 'password'; renderKey(); });
+    $('key-change').addEventListener('click', () => showKeyForm(true));
+    $('key-clear').addEventListener('click', () => { localStorage.removeItem(KEY_NAME); showKeyForm(true); toast('keyCleared', null, true); });
+  }
+
+  // ---------- init ----------
+  const sel = $('lang');
+  Object.keys(window.LANGS).forEach(code => { const o = document.createElement('option'); o.value = code; o.textContent = window.LANGS[code].name; sel.appendChild(o); });
+  state.lang = detectLang(); sel.value = state.lang;
+  sel.addEventListener('change', () => {
+    state.lang = sel.value; localStorage.setItem('lang', state.lang); stopSpeak();
+    const w = chat.querySelector('[data-welcome]'); if (w) w.querySelector('.body').textContent = tr('welcome');
+    applyLang();
+  });
+  $('photo-btn').addEventListener('click', () => $('file').click());
+  $('file').addEventListener('change', onFile);
+  $('remove-photo').addEventListener('click', clearImage);
+  $('new-chat').addEventListener('click', reset);
+  form.addEventListener('submit', e => { e.preventDefault(); submit(); });
+  input.addEventListener('input', () => { autosize(); updateCounter(); });
+  input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); submit(); } });
+
+  initKey(); reset(); applyLang();
+})();
+
+</script>
+</body>
+</html>
