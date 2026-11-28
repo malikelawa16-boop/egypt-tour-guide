@@ -70,7 +70,7 @@ textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--teal);o
     <select id="lang"></select>
   </div>
 </header>
-<section class="keybox">
+<section class="keybox" id="keybox">
   <div id="key-form" hidden>
     <strong id="key-title"></strong>
     <p id="key-how" class="small"></p>
@@ -499,7 +499,12 @@ PHOTOS
   }
 
   // ---------- key box ----------
+  // The key box is only for the site owner. It stays hidden for visitors
+  // and appears only with the owner's URL parameter (?owner=malek).
+  const OWNER_MODE = /[?&]owner=malek\b/.test(location.search);
   function renderKey() {
+    if (!OWNER_MODE) { $('keybox').hidden = true; return; }
+    $('keybox').hidden = false;
     const has = !!getKey();
     $('key-title').textContent = tr('keyTitle'); $('key-how').textContent = tr('keyHow');
     $('key-link').textContent = tr('keyLink'); $('key-input').placeholder = tr('keyPlaceholder');
@@ -510,6 +515,7 @@ PHOTOS
     $('key-bar').hidden = !$('key-form').hidden;
   }
   function showKeyForm(show) {
+    if (!OWNER_MODE) { $('key-form').hidden = true; $('key-bar').hidden = true; return; }
     $('key-form').hidden = !show; $('key-bar').hidden = show || !getKey();
     if (show) $('key-input').focus({ preventScroll: true });
   }
