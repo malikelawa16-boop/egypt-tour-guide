@@ -100,7 +100,7 @@ textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--teal);o
 // To add a language: add an entry here (code, name, dir, speech locale, strings). Nothing else to change.
 window.LANGS = {
   ar: { name: 'العربية', dir: 'rtl', speech: ['ar-EG', 'ar-SA', 'ar'], t: {
-keyTitle: 'مفتاح جيميناي (مرة واحدة بس)',
+keyTitle: 'مفتاح جيميناي الخاص بيك (اختياري)',
     keyHow: '1) ادخل على aistudio.google.com/apikey بحساب جوجل  2) دوس Create API key وانسخ المفتاح  3) الصقه هنا ودوس حفظ.',
     keyLink: 'افتح صفحة المفتاح',
     keyPlaceholder: 'الصق المفتاح هنا (بيبدأ بـ AIza)',
@@ -109,6 +109,7 @@ keyTitle: 'مفتاح جيميناي (مرة واحدة بس)',
     keyHide: 'إخفاء',
     keyPrivacy: '🔒 المفتاح بيتحفظ في متصفحك إنت بس، على جهازك. مبيتبعتش لأي حد غير جوجل مباشرةً وقت ما تسأل.',
     keySaved: '🔑 المفتاح محفوظ على الجهاز ده',
+    keyOptional: 'الشات شغال للجميع. عندك مفتاح جيميناي خاص؟ دوس "إضافة" (اختياري).', keyAdd: 'إضافة',
     keyChange: 'تغيير',
     keyClear: 'مسح المفتاح',
     keyCleared: 'اتمسح المفتاح من المتصفح.',
@@ -133,7 +134,7 @@ keyTitle: 'مفتاح جيميناي (مرة واحدة بس)',
     counter: '{n} / {max}'
   } },
   en: { name: 'English', dir: 'ltr', speech: ['en-GB', 'en-US', 'en'], t: {
-keyTitle: 'Gemini key (one time only)',
+keyTitle: 'Your own Gemini key (optional)',
     keyHow: '1) Go to aistudio.google.com/apikey and sign in with Google  2) Press Create API key and copy it  3) Paste it here and press Save.',
     keyLink: 'Open the key page',
     keyPlaceholder: 'Paste your key here (starts with AIza)',
@@ -142,6 +143,7 @@ keyTitle: 'Gemini key (one time only)',
     keyHide: 'Hide',
     keyPrivacy: '🔒 The key is stored only in your browser, on this device. It is sent only to Google, directly, when you ask a question.',
     keySaved: '🔑 Key saved on this device',
+    keyOptional: 'Chat works for everyone. Have your own Gemini key? Press "Add" (optional).', keyAdd: 'Add',
     keyChange: 'Change',
     keyClear: 'Clear key',
     keyCleared: 'Key removed from this browser.',
@@ -166,7 +168,7 @@ keyTitle: 'Gemini key (one time only)',
     counter: '{n} / {max}'
   } },
   fr: { name: 'Français', dir: 'ltr', speech: ['fr-FR', 'fr'], t: {
-keyTitle: 'Clé Gemini (une seule fois)',
+keyTitle: 'Votre propre clé Gemini (facultatif)',
     keyHow: '1) Allez sur aistudio.google.com/apikey et connectez-vous avec Google  2) Cliquez sur Create API key et copiez la clé  3) Collez-la ici et enregistrez.',
     keyLink: 'Ouvrir la page de la clé',
     keyPlaceholder: 'Collez votre clé ici (commence par AIza)',
@@ -175,6 +177,7 @@ keyTitle: 'Clé Gemini (une seule fois)',
     keyHide: 'Masquer',
     keyPrivacy: '🔒 La clé reste uniquement dans votre navigateur, sur cet appareil. Elle n\'est envoyée qu\'à Google, directement, quand vous posez une question.',
     keySaved: '🔑 Clé enregistrée sur cet appareil',
+    keyOptional: 'Le chat fonctionne pour tout le monde. Vous avez votre propre clé Gemini ? Appuyez sur "Ajouter" (facultatif).', keyAdd: 'Ajouter',
     keyChange: 'Modifier',
     keyClear: 'Effacer la clé',
     keyCleared: 'Clé supprimée de ce navigateur.',
@@ -199,7 +202,7 @@ keyTitle: 'Clé Gemini (une seule fois)',
     counter: '{n} / {max}'
   } },
   de: { name: 'Deutsch', dir: 'ltr', speech: ['de-DE', 'de'], t: {
-keyTitle: 'Gemini-Schlüssel (nur einmal)',
+keyTitle: 'Eigener Gemini-Schlüssel (optional)',
     keyHow: '1) Öffne aistudio.google.com/apikey und melde dich mit Google an  2) Klicke auf Create API key und kopiere den Schlüssel  3) Füge ihn hier ein und speichere.',
     keyLink: 'Schlüsselseite öffnen',
     keyPlaceholder: 'Schlüssel hier einfügen (beginnt mit AIza)',
@@ -208,6 +211,7 @@ keyTitle: 'Gemini-Schlüssel (nur einmal)',
     keyHide: 'Verbergen',
     keyPrivacy: '🔒 Der Schlüssel wird nur in deinem Browser auf diesem Gerät gespeichert. Er geht nur direkt an Google, wenn du eine Frage stellst.',
     keySaved: '🔑 Schlüssel auf diesem Gerät gespeichert',
+    keyOptional: 'Der Chat funktioniert für alle. Eigener Gemini-Schlüssel vorhanden? Auf "Hinzufügen" tippen (optional).', keyAdd: 'Hinzufügen',
     keyChange: 'Ändern',
     keyClear: 'Schlüssel löschen',
     keyCleared: 'Schlüssel aus diesem Browser entfernt.',
@@ -409,9 +413,9 @@ keyTitle: 'Gemini-Schlüssel (nur einmal)',
       addMsg('guide', reply);
     } catch (e) {
       $('typing') && $('typing').remove();
-      const map = { rate_limited: 'errRate', bad_key: 'errKey', model: 'errModel', blocked: 'errBlocked', network: 'errNetwork', no_key: 'errNoKey' };
+      const map = { rate_limited: 'errRate', bad_key: 'errKey', model: 'errModel', blocked: 'errBlocked', network: 'errNetwork', no_key: 'errNoKey', proxy_down: 'errNetwork' };
       addMsg('guide', tr(map[e.kind] || 'errGeneric'), { error: true });
-      if (e.kind === 'no_key') showKeyForm(true);
+      if (e.kind === 'no_key' || e.kind === 'proxy_down') showKeyForm(true);
     } finally { state.busy = false; sendBtn.disabled = false; input.focus(); }
   }
 
@@ -422,7 +426,7 @@ keyTitle: 'Gemini-Schlüssel (nur einmal)',
   }
 
 
-  // ---------- Gemini (called straight from the browser) ----------
+  // ---------- Gemini (via server-side proxy, with direct fallback) ----------
   const PERSONA = `You are "Hakawati", a warm Egyptian tour guide who knows Egypt's history deeply: pharaonic, Greek and Roman, Coptic, Islamic, modern. You talk with visitors the way a friendly guide walks beside them: you tell stories, not lecture notes.
 
 STYLE
@@ -445,9 +449,12 @@ PHOTOS
   const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3-flash-preview']; // tried in order only if a name is not found
   const KEY_NAME = 'egypt_guide_gemini_key';
   const getKey = () => { try { return (localStorage.getItem(KEY_NAME) || '').trim(); } catch (e) { return ''; } };
+  // The chat works for every visitor through a small server-side proxy at
+  // PROXY_BASE, which holds the Gemini key. The key is never in this file.
+  // If the proxy cannot be reached, a visitor's own saved key is used
+  // directly with Google, exactly as before, so the site keeps working.
+  const PROXY_BASE = 'https://egypt-guide-proxy.vercel.app';
   async function askGemini(text, image) {
-    const key = getKey();
-    if (!key) throw { kind: 'no_key' };
     const contents = state.history.slice(-12).map(m => ({ role: m.role, parts: [{ text: m.text }] }));
     const parts = [];
     if (image) parts.push({ inline_data: { mime_type: image.mime, data: image.data } });
@@ -457,12 +464,26 @@ PHOTOS
       systemInstruction: { parts: [{ text: PERSONA + '\n\nInterface language (fallback only): ' + (LANG_NAMES[state.lang] || 'English') + '.' }] },
       contents, generationConfig: { temperature: 0.6, maxOutputTokens: 1500 }
     });
+    try {
+      return await callModels(PROXY_BASE, '', body);
+    } catch (e) {
+      const key = getKey();
+      if (e.kind === 'network' || e.kind === 'upstream') {
+        if (key) return await callModels('https://generativelanguage.googleapis.com', key, body);
+        throw { kind: 'proxy_down' };
+      }
+      throw e;
+    }
+  }
+  async function callModels(base, key, body) {
+    const headers = { 'Content-Type': 'application/json' };
+    if (key) headers['x-goog-api-key'] = key;
     for (const model of (window.__MODELS || MODELS)) {
       const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 45000);
       let r;
       try {
-        r = await fetch((window.__BASE || 'https://generativelanguage.googleapis.com') + '/v1beta/models/' + model + ':generateContent', {
-          method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body, signal: ctrl.signal });
+        r = await fetch(base + '/v1beta/models/' + model + ':generateContent', {
+          method: 'POST', headers, body, signal: ctrl.signal });
       } catch (e) { throw { kind: 'network' }; } finally { clearTimeout(timer); }
       if (r.status === 404) continue;
       if (r.status === 429) throw { kind: 'rate_limited' };
@@ -483,10 +504,10 @@ PHOTOS
     $('key-title').textContent = tr('keyTitle'); $('key-how').textContent = tr('keyHow');
     $('key-link').textContent = tr('keyLink'); $('key-input').placeholder = tr('keyPlaceholder');
     $('key-save').textContent = tr('keySave'); $('key-show').textContent = $('key-input').type === 'password' ? tr('keyShow') : tr('keyHide');
-    $('key-privacy').textContent = tr('keyPrivacy'); $('key-saved-text').textContent = tr('keySaved');
-    $('key-change').textContent = tr('keyChange'); $('key-clear').textContent = tr('keyClear');
-    if (!renderKey.init) { renderKey.init = true; showKeyForm(!has); }
-    $('key-bar').hidden = !has || !$('key-form').hidden;
+    $('key-privacy').textContent = tr('keyPrivacy'); $('key-saved-text').textContent = tr(has ? 'keySaved' : 'keyOptional');
+    $('key-change').textContent = tr(has ? 'keyChange' : 'keyAdd'); $('key-clear').textContent = tr('keyClear');
+    if (!renderKey.init) { renderKey.init = true; showKeyForm(false); }
+    $('key-bar').hidden = !$('key-form').hidden;
   }
   function showKeyForm(show) {
     $('key-form').hidden = !show; $('key-bar').hidden = show || !getKey();
