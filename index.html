@@ -56,6 +56,26 @@ textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--teal);o
 .keyrow{display:flex;gap:.4rem;margin-top:.4rem}.keyrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:.6rem;padding:.5rem;font:inherit}
 .keybar{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;gap:.4rem;flex-wrap:wrap}
 .toast.ok{background:#e6f4e7;color:#1b5e20;border-color:#a8d5ab}
+.svc-btn{background:#ffe08a;color:#4a3300;border:1px solid #d9a400;border-radius:.6rem;padding:.4rem .6rem;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+.svc{position:fixed;inset:0;z-index:50;background:var(--sand);overflow-y:auto;max-width:760px;margin-inline:auto;padding-bottom:calc(2rem + env(safe-area-inset-bottom))}
+.svc-head{position:sticky;top:0;z-index:2;background:linear-gradient(135deg,var(--brown),#9a6528);color:#fff7e6;padding:.6rem .8rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.svc-head h2{margin:0;font-size:1.05rem}
+.svc-demo{background:#ffe08a;color:#4a3300;border-bottom:2px solid #d9a400;padding:.4rem .8rem;font-size:.82rem;font-weight:600;text-align:center}
+.svc-tabs{display:flex;gap:.4rem;overflow-x:auto;padding:.6rem .8rem;position:sticky;top:2.9rem;z-index:1;background:var(--sand)}
+.svc-tabs button{flex:0 0 auto;background:var(--paper);border:1px solid var(--line);border-radius:2rem;padding:.4rem .9rem;font:inherit;font-size:.9rem;cursor:pointer;color:var(--brown)}
+.svc-tabs button.on{background:var(--brown);color:#fff}
+.svc-body{padding:0 .8rem}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:1rem;padding:.8rem;margin:.6rem 0;box-shadow:0 1px 2px rgba(80,50,10,.12)}
+.card h3{margin:0 0 .2rem;font-size:1rem}.card p{margin:.15rem 0;font-size:.9rem}
+.card .meta{display:flex;flex-wrap:wrap;gap:.4rem;font-size:.8rem;color:var(--brown);margin:.3rem 0}
+.card .meta span{background:#fff;border:1px solid var(--line);border-radius:2rem;padding:.05rem .6rem}
+.card.ad{border:2px dashed var(--gold)}.tag{display:inline-block;background:var(--gold);color:#fff;border-radius:.4rem;padding:0 .5rem;font-size:.72rem;font-weight:700}
+.svc-body label{display:block;font-size:.88rem;font-weight:600;margin:.5rem 0 .15rem}
+.svc-body input,.svc-body select{width:100%;border:1px solid var(--line);border-radius:.6rem;padding:.5rem;font:inherit;background:#fff;color:var(--ink)}
+.svc-body select{color:var(--ink)}
+.svc-body .send{margin-top:.7rem;width:100%}
+.ok{background:#e6f4e7;border:1px solid #a8d5ab;color:#1b5e20;border-radius:1rem;padding:.9rem;margin:.6rem 0}
+.svc-foot{font-size:.78rem;opacity:.75;text-align:center;margin:1rem .8rem}
 </style>
 </head>
 <body>
@@ -96,6 +116,13 @@ textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--teal);o
   </div>
   <div id="counter" class="counter"></div>
 </form>
+<div id="svc" class="svc" hidden role="dialog" aria-modal="true">
+  <div class="svc-head"><h2 id="svc-title"></h2><button type="button" id="svc-close" class="ghost"></button></div>
+  <div class="svc-demo" id="svc-demo"></div>
+  <div class="svc-tabs" id="svc-tabs"></div>
+  <div class="svc-body" id="svc-body"></div>
+  <p class="svc-foot" id="svc-foot"></p>
+</div>
 <script>
 // To add a language: add an entry here (code, name, dir, speech locale, strings). Nothing else to change.
 window.LANGS = {
@@ -551,6 +578,101 @@ PHOTOS
   initKey(); reset(); applyLang();
 })();
 
+</script>
+<script>
+// Services demo: front-end only, fake sample data, college project. No payments, no server calls, nothing stored.
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const T = {
+    ar: { btn: '🧭 الخدمات', title: 'خدمات السياحة (نموذج)', close: '✕ إغلاق',
+      demo: 'نموذج تجريبي لمشروع جامعي. كل البيانات والأسعار والأسماء وهمية، ومفيش حجز أو دفع حقيقي.',
+      foot: 'Demo / مشروع كلية: واجهة فقط، مفيش حجز حقيقي ولا شركاء حقيقيين.',
+      tabs: { tours: '🗺️ رحلات', pk: '🎓 باقات المجموعات', eat: '🍽️ مطاعم وكافيهات', car: '🚗 تأجير عربيات' },
+      book: 'احجز (تجريبي)', name: 'الاسم', phone: 'رقم التليفون', date: 'التاريخ', people: 'عدد الأشخاص', note: 'ملاحظات (اختياري)',
+      confirm: 'تأكيد الحجز (تجريبي)', back: 'رجوع للقائمة', done: 'تم استلام طلبك (تجريبي)',
+      doneTxt: 'ده مجرد عرض لمشروع جامعي. مفيش حجز حقيقي اتعمل، ومفيش فلوس اتسحبت، ومفيش حد هيتصل بيك.',
+      ref: 'رقم تجريبي', sponsored: 'إعلان ممول (تجريبي)', adText: 'مساحة إعلانية لكافيه أو مطعم أو مكان سياحي. الاسم والعرض هنا مثال شكلي فقط.',
+      adCta: 'اعرف أكتر (تجريبي)', adBox: 'مكان إعلانك هنا', from: 'من', per: 'للفرد', perDay: 'لليوم', min: 'الحد الأدنى', max: 'الحد الأقصى',
+      persons: 'فرد', days: 'أيام', hours: 'ساعات', table: 'حجز طاولة', time: 'الوقت', car: 'نوع العربية', pickup: 'تاريخ الاستلام', ret: 'تاريخ التسليم', sample: 'مثال',
+      tours: [['رحلة يوم للأهرامات والمتحف (مثال)', 'القاهرة والجيزة', '8 ساعات', 40], ['رحلة نيلية في أسوان (مثال)', 'أسوان', '3 ساعات', 25], ['غطس في البحر الأحمر (مثال)', 'الغردقة', '6 ساعات', 55]],
+      pks: [['باقة طلاب جامعة (مثال)', 'لمجموعات من 15 إلى 40 طالب. مرشد + مواصلات (أرقام تجريبية).', 15, 40, 30], ['باقة باحثين ومؤتمرات (مثال)', 'لمجموعات من 5 إلى 20. رحلات علمية وزيارة مواقع أثرية (أرقام تجريبية).', 5, 20, 45]],
+      eats: [['مطعم نموذجي أ', 'مأكولات مصرية', 'وسط البلد'], ['كافيه نموذجي ب', 'قهوة وحلويات', 'الزمالك'], ['مطعم نموذجي ج', 'مشويات', 'الأقصر']],
+      cars: [['سيدان اقتصادية (مثال)', 18], ['SUV عائلية (مثال)', 30], ['ميني باص 14 راكب (مثال)', 60]], cur: 'دولار' },
+    en: { btn: '🧭 Services', title: 'Tourism services (mock-up)', close: '✕ Close',
+      demo: 'Demo for a college project. All data, prices and names are fake. No real booking or payment.',
+      foot: 'Demo / college project: front-end only, no real bookings, no real partners.',
+      tabs: { tours: '🗺️ Tours', pk: '🎓 Group packages', eat: '🍽️ Food & cafes', car: '🚗 Car rental' },
+      book: 'Book (demo)', name: 'Name', phone: 'Phone number', date: 'Date', people: 'Number of people', note: 'Notes (optional)',
+      confirm: 'Confirm booking (demo)', back: 'Back to list', done: 'Request received (demo)',
+      doneTxt: 'This is only a college project mock-up. No real booking was made, no money was charged, and nobody will contact you.',
+      ref: 'Demo reference', sponsored: 'Sponsored (demo)', adText: 'Ad space for a cafe, restaurant or tourist place. The name and offer here are only a visual example.',
+      adCta: 'Learn more (demo)', adBox: 'Your ad here', from: 'from', per: 'per person', perDay: 'per day', min: 'Min', max: 'Max',
+      persons: 'people', days: 'days', hours: 'hours', table: 'Reserve a table', time: 'Time', car: 'Car type', pickup: 'Pick-up date', ret: 'Return date', sample: 'sample',
+      tours: [['Pyramids and museum day trip (sample)', 'Cairo & Giza', '8 hours', 40], ['Nile boat ride in Aswan (sample)', 'Aswan', '3 hours', 25], ['Red Sea snorkeling (sample)', 'Hurghada', '6 hours', 55]],
+      pks: [['University student package (sample)', 'For groups of 15 to 40 students. Guide + transport (sample numbers).', 15, 40, 30], ['Researchers & conferences package (sample)', 'For groups of 5 to 20. Study trips and archaeological sites (sample numbers).', 5, 20, 45]],
+      eats: [['Sample Restaurant A', 'Egyptian food', 'Downtown'], ['Sample Cafe B', 'Coffee & desserts', 'Zamalek'], ['Sample Restaurant C', 'Grills', 'Luxor']],
+      cars: [['Economy sedan (sample)', 18], ['Family SUV (sample)', 30], ['14-seat minibus (sample)', 60]], cur: 'USD' }
+  };
+  const lang = () => (T[document.documentElement.lang] ? document.documentElement.lang : 'en');
+  const t = () => T[lang()];
+  let tab = 'tours', sel = null, done = null;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const fld = (id, label, type, extra) => '<label for="' + id + '">' + label + '</label><input id="' + id + '" type="' + (type || 'text') + '" ' + (extra || '') + '>';
+  const ad = () => '<div class="card ad"><span class="tag">' + t().sponsored + '</span><h3>' + t().adBox + '</h3><p>' + t().adText + '</p><button type="button" class="x" data-ad>' + t().adCta + '</button></div>';
+  function form(kind, i) {
+    const x = t(); let h = '<form id="svc-form" data-kind="' + kind + '" novalidate>';
+    h += fld('f-name', x.name, 'text', 'required autocomplete="off"') + fld('f-phone', x.phone, 'tel', 'inputmode="tel" autocomplete="off"');
+    if (kind === 'car') h += fld('f-d1', x.pickup, 'date') + fld('f-d2', x.ret, 'date');
+    else h += fld('f-d1', x.date, 'date');
+    if (kind === 'eat') h += fld('f-time', x.time, 'time');
+    if (kind === 'pk') { const p = x.pks[i]; h += fld('f-n', x.people + ' (' + p[2] + '-' + p[3] + ')', 'number', 'min="' + p[2] + '" max="' + p[3] + '" value="' + p[2] + '"'); }
+    else if (kind !== 'car') h += fld('f-n', x.people, 'number', 'min="1" max="20" value="2"');
+    h += fld('f-note', x.note) + '<button type="submit" class="send">' + x.confirm + '</button><button type="button" class="x" data-back style="margin-top:.5rem">' + x.back + '</button></form>';
+    return h;
+  }
+  function render() {
+    const x = t(), b = $('svc-body'), root = $('svc');
+    root.dir = x === T.ar ? 'rtl' : 'ltr';
+    $('svc-title').textContent = x.title; $('svc-close').textContent = x.close; $('svc-demo').textContent = x.demo; $('svc-foot').textContent = x.foot;
+    $('svc-tabs').innerHTML = Object.keys(x.tabs).map(k => '<button type="button" data-tab="' + k + '" class="' + (k === tab ? 'on' : '') + '">' + x.tabs[k] + '</button>').join('');
+    if (done) { b.innerHTML = '<div class="ok"><strong>✅ ' + x.done + '</strong><p>' + x.doneTxt + '</p><p>' + x.ref + ': DEMO-' + done + '</p></div><button type="button" class="x" data-back>' + x.back + '</button>' + ad(); return; }
+    if (sel) { b.innerHTML = '<div class="card"><h3>' + esc(sel.title) + '</h3><p>' + esc(sel.sub || '') + '</p></div>' + form(sel.kind, sel.i); return; }
+    let h = '';
+    if (tab === 'tours') h = x.tours.map((r, i) => '<div class="card"><span class="tag">' + x.sample + '</span><h3>' + esc(r[0]) + '</h3><div class="meta"><span>📍 ' + esc(r[1]) + '</span><span>⏱ ' + esc(r[2]) + '</span><span>' + x.from + ' ' + r[3] + ' ' + x.cur + ' ' + x.per + '</span></div><button type="button" class="send" data-book="tour" data-i="' + i + '">' + x.book + '</button></div>').join('') + ad();
+    if (tab === 'pk') h = x.pks.map((r, i) => '<div class="card"><span class="tag">' + x.sample + '</span><h3>' + esc(r[0]) + '</h3><p>' + esc(r[1]) + '</p><div class="meta"><span>' + x.min + ' ' + r[2] + ' ' + x.persons + '</span><span>' + x.max + ' ' + r[3] + ' ' + x.persons + '</span><span>' + x.from + ' ' + r[4] + ' ' + x.cur + ' ' + x.per + '</span></div><button type="button" class="send" data-book="pk" data-i="' + i + '">' + x.book + '</button></div>').join('');
+    if (tab === 'eat') h = ad() + x.eats.map((r, i) => '<div class="card"><span class="tag">' + x.sample + '</span><h3>' + esc(r[0]) + '</h3><div class="meta"><span>' + esc(r[1]) + '</span><span>📍 ' + esc(r[2]) + '</span></div><button type="button" class="send" data-book="eat" data-i="' + i + '">' + x.table + ' (demo)</button></div>').join('');
+    if (tab === 'car') h = x.cars.map((r, i) => '<div class="card"><span class="tag">' + x.sample + '</span><h3>' + esc(r[0]) + '</h3><div class="meta"><span>' + x.from + ' ' + r[1] + ' ' + x.cur + ' ' + x.perDay + '</span></div><button type="button" class="send" data-book="car" data-i="' + i + '">' + x.book + '</button></div>').join('');
+    b.innerHTML = h;
+  }
+  function open() { $('svc').hidden = false; document.body.style.overflow = 'hidden'; render(); $('svc').scrollTop = 0; }
+  function close() { $('svc').hidden = true; document.body.style.overflow = ''; sel = null; done = null; }
+  const mount = document.querySelector('.tools');
+  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'svc-btn'; btn.id = 'svc-open';
+  mount.insertBefore(btn, mount.firstChild);
+  const setBtn = () => { btn.textContent = t().btn; };
+  setBtn();
+  btn.addEventListener('click', open);
+  $('svc-close').addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('svc').hidden) close(); });
+  $('lang').addEventListener('change', () => { setBtn(); if (!$('svc').hidden) render(); });
+  $('svc').addEventListener('click', e => {
+    const el = e.target.closest('button'); if (!el) return;
+    if (el.dataset.tab) { tab = el.dataset.tab; sel = null; done = null; render(); }
+    else if (el.dataset.book) {
+      const k = el.dataset.book, i = +el.dataset.i, x = t();
+      const r = k === 'tour' ? x.tours[i] : k === 'pk' ? x.pks[i] : k === 'eat' ? x.eats[i] : x.cars[i];
+      sel = { kind: k, i, title: r[0], sub: k === 'pk' ? r[1] : '' }; render(); $('svc').scrollTop = 0;
+    }
+    else if (el.dataset.back !== undefined) { sel = null; done = null; render(); }
+    else if (el.dataset.ad !== undefined) { done = String(Math.floor(1000 + Math.random() * 9000)); render(); }
+  });
+  $('svc').addEventListener('submit', e => {
+    e.preventDefault();
+    const n = $('f-name').value.trim(); if (!n) { $('f-name').focus(); return; }
+    done = String(Math.floor(1000 + Math.random() * 9000)); sel = null; render(); $('svc').scrollTop = 0;
+  });
+})();
 </script>
 </body>
 </html>
