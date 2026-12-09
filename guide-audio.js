@@ -1,5 +1,5 @@
 (function () {
-  var PROXY = 'https://egypt-guide-proxy.vercel.app', synth = window.speechSynthesis, cur = null, curBtn = null, cache = {};
+  var PROXY = 'https://egypt-guide-proxy.vercel.app', synth = window.speechSynthesis, cur = null, curBtn = null, cache = {}, files = {};
   function note(t) { var n = document.getElementById('audio-note'); if (n) n.textContent = t || ''; }
   function reset() {
     if (synth) { try { synth.cancel(); } catch (e) {} }
@@ -23,6 +23,24 @@
     v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, 'data'); v.setUint32(40, n, true);
     var u = new Uint8Array(buf); for (var i = 0; i < n; i++) u[44 + i] = bin.charCodeAt(i);
     return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+  }
+  function mp3(b64) {
+    var bin = atob(b64), n = bin.length, u = new Uint8Array(n);
+    for (var i = 0; i < n; i++) u[i] = bin.charCodeAt(i);
+    return new Blob([u], { type: 'audio/mpeg' });
+  }
+  function slug() { var m = /\/landmarks\/([a-z0-9-]+)\.html$/.exec(location.pathname); return m ? m[1] : ''; }
+  // The guide recordings are pre-generated: landmarks/audio/<slug>.js holds one
+  // base64 MP3. Loaded only when the button is pressed, then cached.
+  function recording(s) {
+    return new Promise(function (res, rej) {
+      if (window.GUIDE_AUDIO && window.GUIDE_AUDIO[s]) return res(window.GUIDE_AUDIO[s]);
+      var el = document.createElement('script');
+      el.src = 'audio/' + s + '.js';
+      el.onload = function () { var b = window.GUIDE_AUDIO && window.GUIDE_AUDIO[s]; b ? res(b) : rej(new Error('empty')); };
+      el.onerror = function () { rej(new Error('missing')); };
+      document.head.appendChild(el);
+    });
   }
   async function tts(text) {
     if (cache[text]) return cache[text];
@@ -51,6 +69,17 @@
     curBtn = b; b.textContent = '■ إيقاف';
     (async function () {
       try {
+        var s = slug();
+        if (s) {
+          try {
+            if (!files[s]) files[s] = URL.createObjectURL(mp3(await recording(s)));
+            if (curBtn !== b) return;
+            b.textContent = '■ إيقاف';
+            await play(files[s]);
+            return;
+          } catch (err) { /* no recording on this page yet: use the fallbacks */ }
+          if (curBtn !== b) return;
+        }
         if (await local(text)) return;
         if (curBtn !== b) return;
         b.textContent = '⏳ جاري التحميل...';
