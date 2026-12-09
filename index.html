@@ -97,7 +97,7 @@ textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--teal);o
 .govwrap svg{width:100%;height:auto;display:block;touch-action:manipulation}
 .govwrap path{stroke:#8a6a3a;stroke-width:2;cursor:pointer;transition:fill .15s,stroke-width .15s}
 .govwrap path:hover,.govwrap path:focus-visible{fill:#ffe08a;outline:none}
-.govwrap path.on{stroke:#2b2118;stroke-width:4}
+.govwrap path.on{fill:#fff6df;stroke:#2b2118;stroke-width:4}
 .legend{display:flex;flex-wrap:wrap;gap:.3rem .6rem;font-size:.78rem;margin:.3rem 0 .6rem}
 .legend i{display:inline-block;width:.8rem;height:.8rem;border-radius:.2rem;border:1px solid #8a6a3a;margin-inline-end:.25rem;vertical-align:-.1rem}
 .govlist{display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0}
@@ -827,7 +827,7 @@ PHOTOS
       ctx.textBaseline = 'middle';
       const hx = isAr ? W - PAD : PAD;
       ctx.fillStyle = '#fff7e6'; ctx.font = '700 46px ' + SHARE_FONT;
-      ctx.fillText('𓂀 ' + tr('title'), hx, HEAD / 2 - 18);
+      ctx.fillText(tr('title'), hx, HEAD / 2 - 18);
       ctx.font = '400 26px ' + SHARE_FONT; ctx.globalAlpha = .8;
       ctx.fillText('malikelawa16-boop.github.io/egypt-tour-guide', hx, HEAD / 2 + 34);
       ctx.globalAlpha = 1;
@@ -836,7 +836,7 @@ PHOTOS
       lines.forEach((ln, i) => ctx.fillText(ln, hx, HEAD + PAD + i * LH + FS));
       ctx.fillStyle = '#b8872f'; ctx.fillRect(0, H - FOOT, W, FOOT);
       ctx.fillStyle = '#fff7e6'; ctx.font = '600 30px ' + SHARE_FONT; ctx.textAlign = 'center';
-      ctx.fillText('𓂀 ' + tr('title') + ' · Egypt', W / 2, H - FOOT / 2 + 11);
+      ctx.fillText('malikelawa16-boop.github.io/egypt-tour-guide', W / 2, H - FOOT / 2 + 11);
       const blob = await new Promise(res => c.toBlob(res, 'image/png'));
       if (!blob) throw new Error('blob');
       const file = new File([blob], 'egypt-guide.png', { type: 'image/png' });
