@@ -4,3 +4,4 @@ body,h1,h2,h3,h4,p,li,td,th,span,b,strong,em,div,a,footer{font-family:'Syamsiah'
 header a,.brand{font-family:'LemonBrush','Syamsiah',system-ui,sans-serif;letter-spacing:.2px}
 a{color:#e9c97c}
 footer a,.more a{color:#e9c97c}
+[lang="en"],[lang="en"] *,.en,.en *,.latin{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif!important}
