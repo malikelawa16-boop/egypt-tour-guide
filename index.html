@@ -1348,7 +1348,7 @@ window.GOVGEO = {"nsinai":"M645.9,56 650.1,106.8 659.9,121 662.3,128.2 664.6,136
     let h = '<div class="card govcard"><span class="tag" style="background:' + RCOLOR[REGION[selGov]] + ';color:#2b2118">' + x.regions[REGION[selGov]] + '</span><h3>' + esc(g.n) + '</h3><div class="meta"><span>🏛 ' + x.govCapital + ': ' + esc(g.c) + '</span></div><p>' + esc(g.s) + '</p>';
     h += '<p class="small"><b>' + x.govPlaces + ':</b></p><div class="chips">' + g.p.map(pl => '<button type="button" class="chip" data-ask="' + esc(pl) + '">🗣 ' + esc(pl) + '</button>').join('') + '</div>';
     const lmk = LMS[selGov] || [];
-    if (lmk.length) h += '<p class="small"><b>' + x.govLm + ':</b></p><div class="chips">' + lmk.map(a => '<a class="chip" href="landmarks/' + a[0] + '.html">🏛 ' + esc(lang() === 'ar' ? a[1] : a[2]) + '</a>').join('') + '</div>';
+    if (lmk.length) h += '<p class="small"><b>' + x.govLm + ':</b></p><div class="chips">' + lmk.map(a => '<a class="chip" style="text-decoration:none;color:#7a4b1e" href="landmarks/' + a[0] + '.html">🏛 ' + esc(lang() === 'ar' ? a[1] : a[2]) + '</a>').join('') + '</div>';
     h += '<p class="small"><a href="governorates/' + selGov + '.html" style="color:#7a4b1e;font-weight:600">' + x.govPage + ' →</a></p>';
     h += gov.city ? '<button type="button" class="send" data-govsvc="' + selGov + '">' + x.govSvc + ' · ' + esc(cname(gov.city)) + '</button>' : '<p class="small" style="opacity:.7">' + x.govNoSvc + '</p>';
     return h + '</div>';
