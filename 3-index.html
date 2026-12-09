@@ -1,0 +1,1410 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7a4b1e">
+<title>Egypt Digital Guide</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2780%27%3E🏺%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://thumb.wikimedia.org" crossorigin>
+<link rel="preconnect" href="https://egypt-guide-proxy.vercel.app" crossorigin>
+<style>
+:root{--sand:#f6ecd9;--paper:#fffaf0;--ink:#2b2118;--gold:#b8872f;--brown:#7a4b1e;--teal:#1f6f78;--line:#e4d3b3;--err:#a33a2a}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--sand);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;font-size:16px;line-height:1.65;max-width:760px;margin-inline:auto;background-image:radial-gradient(circle at 50% -20%,#fff6df,transparent 60%)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mock-banner{background:#ffe08a;color:#4a3300;border-bottom:2px solid #d9a400;padding:.5rem .9rem;font-weight:600;font-size:.9rem;text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.7rem .9rem;background:linear-gradient(135deg,var(--brown),#9a6528);color:#fff7e6}
+.brand{display:flex;align-items:center;gap:.6rem;min-width:0}
+.logo{font-size:1.9rem;line-height:1}
+h1{margin:0;font-size:1.1rem;line-height:1.3}
+.brand p{margin:0;font-size:.78rem;opacity:.85;line-height:1.35}
+.tools{display:flex;gap:.4rem;align-items:center;flex-shrink:0}
+select,.ghost{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:.6rem;padding:.4rem .5rem;font:inherit;font-size:.85rem}
+select option{color:#000}
+.ghost{cursor:pointer}
+.chat{flex:1;overflow-y:auto;padding:1rem .8rem;display:flex;flex-direction:column;gap:.8rem}
+.msg{max-width:88%;padding:.7rem .9rem;border-radius:1rem;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px 2px rgba(80,50,10,.12)}
+.msg.guide{align-self:flex-start;background:var(--paper);border:1px solid var(--line);border-start-start-radius:.25rem}
+.msg.user{align-self:flex-end;background:var(--teal);color:#fff;border-start-end-radius:.25rem}
+.who{font-size:.72rem;font-weight:700;opacity:.7;margin-bottom:.15rem}
+.msg img{max-width:100%;max-height:220px;border-radius:.6rem;display:block;margin-bottom:.4rem}
+.msg.error{background:#fdeae6;border-color:#e8b3a9;color:var(--err)}
+.speak{margin-top:.5rem;background:transparent;border:1px solid var(--gold);color:var(--brown);border-radius:2rem;padding:.2rem .8rem;font:inherit;font-size:.85rem;cursor:pointer}
+.speak.on{background:var(--brown);color:#fff}
+.dots span{display:inline-block;width:.45rem;height:.45rem;margin:0 .12rem;border-radius:50%;background:var(--gold);animation:b 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.suggestions{display:flex;gap:.4rem;overflow-x:auto;padding:.2rem .8rem .5rem}
+.suggestions button{flex:0 0 auto;background:var(--paper);border:1px solid var(--line);border-radius:2rem;padding:.35rem .8rem;font:inherit;font-size:.85rem;cursor:pointer;color:var(--brown)}
+.toast{margin:0 .8rem .4rem;padding:.5rem .8rem;border-radius:.6rem;background:#fdeae6;color:var(--err);border:1px solid #e8b3a9;font-size:.9rem}
+.composer{padding:.5rem .8rem calc(.6rem + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}
+.row{display:flex;gap:.4rem;align-items:flex-end}
+textarea{flex:1;resize:none;max-height:7.5rem;border:1px solid var(--line);border-radius:1rem;padding:.55rem .8rem;font:inherit;background:#fff;color:var(--ink)}
+textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.icon{width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.2rem;cursor:pointer}
+.send{height:2.6rem;padding:0 1.1rem;border:0;border-radius:2rem;background:var(--brown);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.send:disabled{opacity:.5;cursor:default}
+.counter{font-size:.72rem;opacity:.55;text-align:end;padding-top:.15rem}
+.preview{display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem;font-size:.85rem}
+.preview img{width:3.2rem;height:3.2rem;object-fit:cover;border-radius:.5rem}
+.x{border:0;background:#eee;border-radius:2rem;padding:.2rem .7rem;cursor:pointer;font:inherit;font-size:.8rem}
+[hidden]{display:none!important}
+@media (max-width:560px){.brand p{display:none}.mock-banner{font-size:.78rem;padding:.35rem .6rem}h1{font-size:.92rem}.top{padding:.5rem .6rem}.tools .ghost,.tools .svc-btn{font-size:.78rem;padding:.3rem .45rem}.logo{font-size:1.5rem}}
+
+.keybox{padding:.5rem .8rem;background:var(--paper);border-bottom:1px solid var(--line)}
+.small{font-size:.82rem;margin:.2rem 0}.privacy{font-size:.85rem;margin:.4rem 0 0;color:#1b5e20;font-weight:600}
+.keyrow{display:flex;gap:.4rem;margin-top:.4rem}.keyrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:.6rem;padding:.5rem;font:inherit}
+.keybar{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;gap:.4rem;flex-wrap:wrap}
+.toast.ok{background:#e6f4e7;color:#1b5e20;border-color:#a8d5ab}
+.svc-btn{background:#ffe08a;color:#4a3300;border:1px solid #d9a400;border-radius:.6rem;padding:.4rem .6rem;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+.svc{position:fixed;inset:0;z-index:50;background:var(--sand);overflow-y:auto;max-width:760px;margin-inline:auto;padding-bottom:calc(2rem + env(safe-area-inset-bottom))}
+.svc-head{position:sticky;top:0;z-index:2;background:linear-gradient(135deg,var(--brown),#9a6528);color:#fff7e6;padding:.6rem .8rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.svc-head h2{margin:0;font-size:1.05rem}
+.svc-demo{background:#ffe08a;color:#4a3300;border-bottom:2px solid #d9a400;padding:.4rem .8rem;font-size:.82rem;font-weight:600;text-align:center}
+.svc-tabs{display:flex;gap:.4rem;overflow-x:auto;padding:.6rem .8rem;position:sticky;top:2.9rem;z-index:1;background:var(--sand)}
+.svc-tabs button{flex:0 0 auto;background:var(--paper);border:1px solid var(--line);border-radius:2rem;padding:.4rem .9rem;font:inherit;font-size:.9rem;cursor:pointer;color:var(--brown)}
+.svc-tabs button.on{background:var(--brown);color:#fff}
+.svc-body{padding:0 .8rem}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:1rem;padding:.8rem;margin:.6rem 0;box-shadow:0 1px 2px rgba(80,50,10,.12)}
+.card h3{margin:0 0 .2rem;font-size:1rem}.card p{margin:.15rem 0;font-size:.9rem}
+.card .meta{display:flex;flex-wrap:wrap;gap:.4rem;font-size:.8rem;color:var(--brown);margin:.3rem 0}
+.card .meta span{background:#fff;border:1px solid var(--line);border-radius:2rem;padding:.05rem .6rem}
+.card.ad{border:2px dashed var(--gold)}.tag{display:inline-block;background:var(--gold);color:#fff;border-radius:.4rem;padding:0 .5rem;font-size:.72rem;font-weight:700}
+.svc-body label{display:block;font-size:.88rem;font-weight:600;margin:.5rem 0 .15rem}
+.svc-body input,.svc-body select{width:100%;border:1px solid var(--line);border-radius:.6rem;padding:.5rem;font:inherit;background:#fff;color:var(--ink)}
+.svc-body select{color:var(--ink)}
+.svc-body .send{margin-top:.7rem;width:100%}
+.ok{background:#e6f4e7;border:1px solid #a8d5ab;color:#1b5e20;border-radius:1rem;padding:.9rem;margin:.6rem 0}
+.card .pic{height:150px;border-radius:.7rem;overflow:hidden;margin-bottom:.5rem;background:linear-gradient(135deg,#e4d3b3,#f6ecd9)}.card .pic img{width:100%;height:100%;object-fit:cover;display:block}.pic.noimg img{display:none}.pic.noimg::after{content:"🏺";display:flex;height:100%;align-items:center;justify-content:center;font-size:2.5rem}
+.fbar{position:sticky;top:5.2rem;z-index:1;background:var(--sand);padding:.2rem 0 .4rem}.fbar input,.fbar select,#map-kind,.svc-body select{width:100%;border:1px solid var(--line);border-radius:.6rem;padding:.45rem;font:inherit;background:#fff;color:var(--ink)}.frow{display:flex;gap:.3rem;margin-top:.3rem}.frow select{flex:1;min-width:0;font-size:.82rem;padding:.35rem}.cnt{font-size:.78rem;opacity:.7;margin-top:.2rem}.none{text-align:center;opacity:.8;padding:1rem}.hint{font-size:.85rem;margin:.2rem 0}
+.svcmap{height:60vh;min-height:320px;border-radius:1rem;border:1px solid var(--line);margin:.5rem 0;overflow:hidden;z-index:0}.svcmap .send{margin-top:.4rem;width:auto;padding:.3rem .7rem}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}.chip{display:inline-flex!important;align-items:center;gap:.25rem;background:#fff;border:1px solid var(--line);border-radius:2rem;padding:.2rem .65rem;margin:0!important;font-weight:500!important}.chip input{width:auto!important}
+.planchat{display:flex;flex-direction:column;gap:.45rem;margin:.6rem 0}.bub{max-width:92%;border-radius:1rem;padding:.55rem .75rem;font-size:.9rem;border:1px solid var(--line)}.bub.bot{background:var(--paper);align-self:flex-start}.bub.me{background:var(--teal);color:#fff;align-self:flex-end}.bub ul{margin:.3rem 0 0;padding-inline-start:1.1rem}.bub li{margin:.3rem 0}.bub .x{margin-inline-start:.3rem}
+.svc-foot{font-size:.78rem;opacity:.75;text-align:center;margin:1rem .8rem}
+.langbar{display:flex;align-items:center;gap:.4rem;padding:.4rem .8rem;background:var(--paper);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.langbar::-webkit-scrollbar{display:none}
+.langbar .lab{flex:0 0 auto;font-size:.8rem;opacity:.65}
+.langbar button{flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:2rem;padding:.22rem .7rem;font:inherit;font-size:.85rem;color:var(--brown);cursor:pointer;white-space:nowrap}
+.langbar button.on{background:var(--brown);color:#fff7e6;border-color:var(--brown);font-weight:600}
+@media (max-width:560px){.langbar{padding:.35rem .6rem}}
+/* --- added: voice input, share card, governorate map, ready tours, hotels --- */
+.icon.rec{background:#a33a2a;color:#fff;border-color:#a33a2a;animation:recp 1.2s infinite}
+@keyframes recp{0%,100%{box-shadow:0 0 0 0 rgba(163,58,42,.5)}50%{box-shadow:0 0 0 .5rem rgba(163,58,42,0)}}
+.speak.shr{margin-inline-start:.35rem}
+.govwrap{background:var(--paper);border:1px solid var(--line);border-radius:1rem;padding:.4rem;margin:.5rem 0}
+.govwrap svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.govwrap path{stroke:#8a6a3a;stroke-width:2;cursor:pointer;transition:fill .15s,stroke-width .15s}
+.govwrap path:hover,.govwrap path:focus-visible{fill:#ffe08a;outline:none}
+.govwrap path.on{stroke:#2b2118;stroke-width:4}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem .6rem;font-size:.78rem;margin:.3rem 0 .6rem}
+.legend i{display:inline-block;width:.8rem;height:.8rem;border-radius:.2rem;border:1px solid #8a6a3a;margin-inline-end:.25rem;vertical-align:-.1rem}
+.govlist{display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0}
+.govlist button{background:#fff;border:1px solid var(--line);border-radius:2rem;padding:.22rem .65rem;font:inherit;font-size:.82rem;color:var(--brown);cursor:pointer}
+.govlist button.on{background:var(--brown);color:#fff}
+.seg{display:flex;gap:.3rem;margin:.5rem 0}
+.seg button{flex:1;background:#fff;border:1px solid var(--line);border-radius:.7rem;padding:.45rem;font:inherit;font-size:.88rem;color:var(--brown);cursor:pointer}
+.seg button.on{background:var(--brown);color:#fff7e6;font-weight:600}
+.tday{border-top:1px dashed var(--line);padding-top:.4rem;margin-top:.5rem;font-size:.9rem}
+.tday:first-of-type{border-top:0}
+.tday ul{margin:.2rem 0 0;padding-inline-start:1.1rem}
+.tday li{margin:.1rem 0}
+.govcard h3{margin-bottom:.2rem}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">𓂀</span>
+    <div><h1 id="title"></h1><p id="tagline"></p></div>
+  </div>
+  <div class="tools">
+    <button id="new-chat" class="ghost" type="button"></button>
+    <label class="sr-only" for="lang" id="lang-label"></label>
+    <select id="lang" hidden></select>
+  </div>
+</header>
+<nav class="langbar" id="langbar" aria-label="Language"><span class="lab" id="langbar-lab"></span></nav>
+<section class="keybox" id="keybox">
+  <div id="key-form" hidden>
+    <strong id="key-title"></strong>
+    <p id="key-how" class="small"></p>
+    <a id="key-link" class="small" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener"></a>
+    <div class="keyrow"><input id="key-input" type="password" autocomplete="off" spellcheck="false" dir="ltr"><button type="button" id="key-show" class="x"></button><button type="button" id="key-save" class="send"></button></div>
+    <p id="key-privacy" class="privacy"></p>
+  </div>
+  <div id="key-bar" class="keybar" hidden><span id="key-saved-text"></span><span><button type="button" id="key-change" class="x"></button> <button type="button" id="key-clear" class="x"></button></span></div>
+</section>
+<main id="chat" class="chat" aria-live="polite"></main>
+<div id="suggestions" class="suggestions"></div>
+<div id="toast" class="toast" role="alert" hidden></div>
+<form id="composer" class="composer" autocomplete="off">
+  <div id="preview" class="preview" hidden>
+    <img id="preview-img" alt=""><span id="preview-label"></span>
+    <button type="button" id="remove-photo" class="x"></button>
+  </div>
+  <div class="row">
+    <button type="button" id="photo-btn" class="icon" aria-label="photo">📷</button>
+    <button type="button" id="mic-btn" class="icon" aria-label="mic" aria-pressed="false">🎤</button>
+    <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/*" hidden>
+    <textarea id="input" rows="1" maxlength="1000"></textarea>
+    <button type="submit" id="send" class="send"></button>
+  </div>
+  <div id="counter" class="counter"></div>
+</form>
+<div id="svc" class="svc" hidden role="dialog" aria-modal="true">
+  <div class="svc-head"><h2 id="svc-title"></h2><button type="button" id="svc-close" class="ghost"></button></div>
+  <div class="svc-demo" id="svc-demo"></div>
+  <div class="svc-tabs" id="svc-tabs"></div>
+  <div class="svc-body" id="svc-body"></div>
+  <p class="svc-foot" id="svc-foot"></p>
+</div>
+<script>
+// To add a language: add an entry here (code, name, dir, speech locale, strings). Nothing else to change.
+window.LANGS = {
+  ar: { name: 'العربية', dir: 'rtl', speech: ['ar-EG', 'ar-SA', 'ar'], t: {
+keyTitle: 'مفتاح جيميناي الخاص بيك (اختياري)',
+    keyHow: '1) ادخل على aistudio.google.com/apikey بحساب جوجل  2) دوس Create API key وانسخ المفتاح  3) الصقه هنا ودوس حفظ.',
+    keyLink: 'افتح صفحة المفتاح',
+    keyPlaceholder: 'الصق المفتاح هنا (بيبدأ بـ AIza)',
+    keySave: 'حفظ',
+    keyShow: 'إظهار',
+    keyHide: 'إخفاء',
+    keyPrivacy: '🔒 المفتاح بيتحفظ في متصفحك إنت بس، على جهازك. مبيتبعتش لأي حد غير جوجل مباشرةً وقت ما تسأل.',
+    keySaved: '🔑 المفتاح محفوظ على الجهاز ده',
+    keyOptional: 'الشات شغال للجميع. عندك مفتاح جيميناي خاص؟ دوس "إضافة" (اختياري).', keyAdd: 'إضافة',
+    keyChange: 'تغيير',
+    keyClear: 'مسح المفتاح',
+    keyCleared: 'اتمسح المفتاح من المتصفح.',
+    keyOk: 'اتحفظ المفتاح.',
+    errNoKey: 'لازم تحط مفتاح جيميناي الأول (فوق).',
+    keyShort: 'المفتاح ده شكله ناقص. انسخه كامل.',
+    title: 'المرشد الرقمي لمصر', tagline: 'احكيلي عن أي مكان أو أثر في مصر، وأنا أحكيلك حكايته',
+    unusedBanner: 'النسخة التجريبية: الردود دي مش من ذكاء اصطناعي حقيقي. حط مفتاح جيميناي عشان الردود الحقيقية.',
+    welcome: 'أهلاً بيك! أنا الحكواتي، دليلك في مصر. اسألني عن أي معلم أو ابعتلي صورة، وأحكيلك قصته.',
+    placeholder: 'اكتب سؤالك هنا...', send: 'إرسال', photo: 'صورة', removePhoto: 'شيل الصورة',
+    listen: 'استمع', stop: 'إيقاف', thinking: 'الحكواتي بيفكر...', you: 'أنت', guide: 'الحكواتي',
+    langLab: 'اللغة', audioLoad: 'بجهز الصوت...', audioFail: 'مقدرتش أجيب الصوت دلوقتي. جرّب تاني.',
+    language: 'اللغة', newChat: 'محادثة جديدة', photoAttached: 'صورة مرفقة',
+    s1: 'احكيلي عن الأهرامات', s2: 'مين هو توت عنخ آمون؟', s3: 'إيه حكاية معبد الكرنك؟', s4: 'قلعة صلاح الدين',
+    errNetwork: 'مفيش اتصال بالسيرفر. اتأكد من النت وجرّب تاني.',
+    errRate: 'الطلبات كترت شوية. استنى دقيقة وجرّب تاني.',
+    errGeneric: 'حصلت مشكلة وأنا بجهز الرد. جرّب تاني بعد شوية.',
+    errKey: 'مفتاح جيميناي مش شغال. دوس "تغيير" فوق والصق المفتاح تاني كامل.', errModel: 'جوجل غيّرت اسم الموديل. ابعت الملف لمين عملهولك عشان يحدّثه.',
+    errBlocked: 'مقدرتش أرد على الطلب ده. جرّب صياغة تانية.',
+    errTooLong: 'الرسالة طويلة. الحد الأقصى {n} حرف.', errImage: 'الصورة مش مقبولة. جرّب JPG أو PNG أو WebP.',
+    errImageBig: 'الصورة كبيرة قوي. جرّب صورة تانية.',
+    noVoice: 'مفيش صوت عربي على جهازك. هتلاقيه غالباً في إعدادات الصوت بالنظام.', noSpeech: 'المتصفح ده مبيدعمش القراءة بصوت عالي.',
+    mic: 'تسجيل بالصوت', micNo: 'المتصفح ده مبيدعمش التسجيل بالصوت. جرّب Chrome أو اكتب سؤالك.',
+    micDeny: 'محتاج إذن الميكروفون. من إعدادات المتصفح اسمح بالمايك وجرّب تاني.', micErr: 'مقدرتش أسمعك. جرّب تاني.',
+    share: 'مشاركة', shareSaved: 'اتعملت الصورة، تقدر تنزلها أو تبعتها.', shareFail: 'مقدرتش أعمل الصورة. جرّب تاني.',
+    counter: '{n} / {max}'
+  } },
+  en: { name: 'English', dir: 'ltr', speech: ['en-GB', 'en-US', 'en'], t: {
+keyTitle: 'Your own Gemini key (optional)',
+    keyHow: '1) Go to aistudio.google.com/apikey and sign in with Google  2) Press Create API key and copy it  3) Paste it here and press Save.',
+    keyLink: 'Open the key page',
+    keyPlaceholder: 'Paste your key here (starts with AIza)',
+    keySave: 'Save',
+    keyShow: 'Show',
+    keyHide: 'Hide',
+    keyPrivacy: '🔒 The key is stored only in your browser, on this device. It is sent only to Google, directly, when you ask a question.',
+    keySaved: '🔑 Key saved on this device',
+    keyOptional: 'Chat works for everyone. Have your own Gemini key? Press "Add" (optional).', keyAdd: 'Add',
+    keyChange: 'Change',
+    keyClear: 'Clear key',
+    keyCleared: 'Key removed from this browser.',
+    keyOk: 'Key saved.',
+    errNoKey: 'Please add your Gemini key first (above).',
+    keyShort: 'That key looks incomplete. Copy the whole thing.',
+    title: 'Egypt Digital Guide', tagline: 'Ask about any place or monument in Egypt and hear its story',
+    unusedBanner: 'Demo mode: these replies are NOT from a real AI. Add a Gemini key for real answers.',
+    welcome: 'Welcome! I am Hakawati, your guide in Egypt. Ask me about any site, or send a photo, and I will tell you its story.',
+    placeholder: 'Type your question...', send: 'Send', photo: 'Photo', removePhoto: 'Remove photo',
+    listen: 'Listen', stop: 'Stop', thinking: 'The guide is thinking...', you: 'You', guide: 'Hakawati',
+    langLab: 'Language', audioLoad: 'Preparing the audio...', audioFail: 'Could not get the audio right now. Try again.',
+    language: 'Language', newChat: 'New chat', photoAttached: 'Photo attached',
+    s1: 'Tell me about the pyramids', s2: 'Who was Tutankhamun?', s3: 'What is the story of Karnak Temple?', s4: 'The Citadel of Saladin',
+    errNetwork: 'Cannot reach the server. Check your connection and try again.',
+    errRate: 'Too many requests. Please wait a minute and try again.',
+    errGeneric: 'Something went wrong while preparing the answer. Please try again shortly.',
+    errKey: 'The Gemini key is not working. Press "Change" above and paste the full key again.', errModel: 'Google renamed the model. The page needs a small update.',
+    errBlocked: 'I could not answer that. Try rephrasing.',
+    errTooLong: 'Message too long. Maximum {n} characters.', errImage: 'Image not accepted. Try JPG, PNG or WebP.',
+    errImageBig: 'That image is too large. Try another one.',
+    noVoice: 'No English voice found on this device.', noSpeech: 'This browser does not support reading aloud.',
+    mic: 'Speak', micNo: 'This browser cannot record speech. Try Chrome, or type your question.',
+    micDeny: 'Microphone permission is needed. Allow the mic in your browser settings and try again.', micErr: 'I could not hear that. Try again.',
+    share: 'Share', shareSaved: 'Image ready. You can share or download it.', shareFail: 'Could not make the image. Try again.',
+    counter: '{n} / {max}'
+  } },
+  fr: { name: 'Français', dir: 'ltr', speech: ['fr-FR', 'fr'], t: {
+keyTitle: 'Votre propre clé Gemini (facultatif)',
+    keyHow: '1) Allez sur aistudio.google.com/apikey et connectez-vous avec Google  2) Cliquez sur Create API key et copiez la clé  3) Collez-la ici et enregistrez.',
+    keyLink: 'Ouvrir la page de la clé',
+    keyPlaceholder: 'Collez votre clé ici (commence par AIza)',
+    keySave: 'Enregistrer',
+    keyShow: 'Afficher',
+    keyHide: 'Masquer',
+    keyPrivacy: '🔒 La clé reste uniquement dans votre navigateur, sur cet appareil. Elle n\'est envoyée qu\'à Google, directement, quand vous posez une question.',
+    keySaved: '🔑 Clé enregistrée sur cet appareil',
+    keyOptional: 'Le chat fonctionne pour tout le monde. Vous avez votre propre clé Gemini ? Appuyez sur "Ajouter" (facultatif).', keyAdd: 'Ajouter',
+    keyChange: 'Modifier',
+    keyClear: 'Effacer la clé',
+    keyCleared: 'Clé supprimée de ce navigateur.',
+    keyOk: 'Clé enregistrée.',
+    errNoKey: 'Ajoutez d\'abord votre clé Gemini (ci-dessus).',
+    keyShort: 'Cette clé semble incomplète. Copiez-la en entier.',
+    title: 'Guide numérique de l\'Égypte', tagline: 'Posez une question sur un lieu ou un monument d\'Égypte et écoutez son histoire',
+    unusedBanner: 'Mode démo : ces réponses ne viennent PAS d\'une vraie IA. Ajoutez une clé Gemini pour de vraies réponses.',
+    welcome: 'Bienvenue ! Je suis Hakawati, votre guide en Égypte. Posez-moi une question ou envoyez une photo, et je vous raconterai son histoire.',
+    placeholder: 'Écrivez votre question...', send: 'Envoyer', photo: 'Photo', removePhoto: 'Retirer la photo',
+    listen: 'Écouter', stop: 'Arrêter', thinking: 'Le guide réfléchit...', you: 'Vous', guide: 'Hakawati',
+    langLab: 'Langue', audioLoad: 'Préparation de l\'audio...', audioFail: 'Impossible d\'obtenir l\'audio. Réessayez.',
+    language: 'Langue', newChat: 'Nouvelle discussion', photoAttached: 'Photo jointe',
+    s1: 'Parle-moi des pyramides', s2: 'Qui était Toutânkhamon ?', s3: 'L\'histoire du temple de Karnak', s4: 'La citadelle de Saladin',
+    errNetwork: 'Impossible de joindre le serveur. Vérifiez votre connexion.',
+    errRate: 'Trop de demandes. Patientez une minute et réessayez.',
+    errGeneric: 'Un problème est survenu. Réessayez dans un instant.',
+    errKey: 'La clé Gemini ne fonctionne pas. Cliquez sur "Modifier" et recollez la clé entière.', errModel: 'Google a renommé le modèle. La page doit être mise à jour.',
+    errBlocked: 'Je n\'ai pas pu répondre. Essayez de reformuler.',
+    errTooLong: 'Message trop long. Maximum {n} caractères.', errImage: 'Image refusée. Essayez JPG, PNG ou WebP.',
+    errImageBig: 'Image trop volumineuse. Essayez-en une autre.',
+    noVoice: 'Aucune voix française trouvée sur cet appareil.', noSpeech: 'Ce navigateur ne sait pas lire à voix haute.',
+    mic: 'Dicter', micNo: 'Ce navigateur ne peut pas enregistrer la voix. Essayez Chrome ou écrivez votre question.',
+    micDeny: 'L\'autorisation du micro est nécessaire. Autorisez-le dans les réglages du navigateur.', micErr: 'Je n\'ai pas entendu. Réessayez.',
+    share: 'Partager', shareSaved: 'Image prête. Vous pouvez la partager ou la télécharger.', shareFail: 'Impossible de créer l\'image. Réessayez.',
+    counter: '{n} / {max}'
+  } },
+  de: { name: 'Deutsch', dir: 'ltr', speech: ['de-DE', 'de'], t: {
+keyTitle: 'Eigener Gemini-Schlüssel (optional)',
+    keyHow: '1) Öffne aistudio.google.com/apikey und melde dich mit Google an  2) Klicke auf Create API key und kopiere den Schlüssel  3) Füge ihn hier ein und speichere.',
+    keyLink: 'Schlüsselseite öffnen',
+    keyPlaceholder: 'Schlüssel hier einfügen (beginnt mit AIza)',
+    keySave: 'Speichern',
+    keyShow: 'Anzeigen',
+    keyHide: 'Verbergen',
+    keyPrivacy: '🔒 Der Schlüssel wird nur in deinem Browser auf diesem Gerät gespeichert. Er geht nur direkt an Google, wenn du eine Frage stellst.',
+    keySaved: '🔑 Schlüssel auf diesem Gerät gespeichert',
+    keyOptional: 'Der Chat funktioniert für alle. Eigener Gemini-Schlüssel vorhanden? Auf "Hinzufügen" tippen (optional).', keyAdd: 'Hinzufügen',
+    keyChange: 'Ändern',
+    keyClear: 'Schlüssel löschen',
+    keyCleared: 'Schlüssel aus diesem Browser entfernt.',
+    keyOk: 'Schlüssel gespeichert.',
+    errNoKey: 'Bitte zuerst deinen Gemini-Schlüssel eintragen (oben).',
+    keyShort: 'Der Schlüssel wirkt unvollständig. Kopiere ihn ganz.',
+    title: 'Digitaler Ägypten-Guide', tagline: 'Frag nach einem Ort oder Monument in Ägypten und hör seine Geschichte',
+    unusedBanner: 'Demo-Modus: Diese Antworten stammen NICHT von einer echten KI. Mit einem Gemini-Schlüssel gibt es echte Antworten.',
+    welcome: 'Willkommen! Ich bin Hakawati, dein Guide in Ägypten. Frag mich etwas oder schick ein Foto, dann erzähle ich dir die Geschichte dazu.',
+    placeholder: 'Deine Frage...', send: 'Senden', photo: 'Foto', removePhoto: 'Foto entfernen',
+    listen: 'Anhören', stop: 'Stopp', thinking: 'Der Guide denkt nach...', you: 'Du', guide: 'Hakawati',
+    langLab: 'Sprache', audioLoad: 'Audio wird vorbereitet...', audioFail: 'Audio konnte nicht geladen werden. Versuch es erneut.',
+    language: 'Sprache', newChat: 'Neuer Chat', photoAttached: 'Foto angehängt',
+    s1: 'Erzähl mir von den Pyramiden', s2: 'Wer war Tutanchamun?', s3: 'Die Geschichte des Karnak-Tempels', s4: 'Die Zitadelle von Saladin',
+    errNetwork: 'Server nicht erreichbar. Prüfe deine Verbindung.',
+    errRate: 'Zu viele Anfragen. Warte eine Minute und versuche es erneut.',
+    errGeneric: 'Etwas ist schiefgelaufen. Bitte versuche es gleich noch einmal.',
+    errKey: 'Der Gemini-Schlüssel funktioniert nicht. Klicke oben auf "Ändern" und füge ihn ganz neu ein.', errModel: 'Google hat das Modell umbenannt. Die Seite braucht ein Update.',
+    errBlocked: 'Darauf konnte ich nicht antworten. Formuliere es anders.',
+    errTooLong: 'Nachricht zu lang. Maximal {n} Zeichen.', errImage: 'Bild nicht akzeptiert. Versuche JPG, PNG oder WebP.',
+    errImageBig: 'Das Bild ist zu groß. Versuche ein anderes.',
+    noVoice: 'Keine deutsche Stimme auf diesem Gerät gefunden.', noSpeech: 'Dieser Browser kann nicht vorlesen.',
+    mic: 'Sprechen', micNo: 'Dieser Browser kann keine Sprache aufnehmen. Nimm Chrome oder tippe deine Frage.',
+    micDeny: 'Mikrofon-Berechtigung fehlt. Erlaube das Mikrofon in den Browser-Einstellungen.', micErr: 'Das konnte ich nicht hören. Versuch es erneut.',
+    share: 'Teilen', shareSaved: 'Bild fertig. Du kannst es teilen oder herunterladen.', shareFail: 'Bild konnte nicht erstellt werden. Versuch es erneut.',
+    counter: '{n} / {max}'
+  } }
+};
+
+</script>
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const chat = $('chat'), input = $('input'), form = $('composer'), sendBtn = $('send');
+  const state = { lang: 'ar', history: [], image: null, busy: false, mock: false, maxText: 1000, speakingBtn: null };
+  const LS = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
+
+  // ---------- i18n ----------
+  const L = () => window.LANGS[state.lang];
+  const tr = (k, vars) => { let s = L().t[k] || window.LANGS.en.t[k] || k; for (const v in (vars || {})) s = s.replace('{' + v + '}', vars[v]); return s; };
+
+  // The site opens in Arabic for a new visitor; the language bar switches it
+  // and the choice is remembered on the device. ?lang=en (or fr, de) wins.
+  function detectLang() {
+    const q = (location.search.match(/[?&]lang=([a-z]{2})\b/) || [])[1];
+    if (q && window.LANGS[q]) return q;
+    const saved = LS.get('lang');
+    if (saved && window.LANGS[saved]) return saved;
+    return 'ar';
+  }
+
+  function buildLangBar() {
+    const bar = $('langbar');
+    $('langbar-lab').textContent = tr('langLab');
+    bar.setAttribute('aria-label', tr('langLab'));
+    Array.prototype.slice.call(bar.querySelectorAll('button')).forEach(b => b.remove());
+    Object.keys(window.LANGS).forEach(code => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = window.LANGS[code].name;
+      if (code === state.lang) { b.className = 'on'; b.setAttribute('aria-pressed', 'true'); }
+      else b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', () => {
+        if (code === state.lang) return;
+        $('lang').value = code;
+        $('lang').dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      bar.appendChild(b);
+    });
+  }
+
+  function applyLang() {
+    const l = L();
+    buildLangBar();
+    document.documentElement.lang = state.lang;
+    document.documentElement.dir = l.dir;
+    document.title = tr('title');
+    $('title').textContent = tr('title');
+    $('tagline').textContent = tr('tagline');
+    $('new-chat').textContent = tr('newChat');
+    $('lang-label').textContent = tr('language');
+    $('lang').setAttribute('aria-label', tr('language'));
+    input.placeholder = tr('placeholder');
+    sendBtn.textContent = tr('send');
+    $('photo-btn').setAttribute('aria-label', tr('photo'));
+    $('photo-btn').title = tr('photo');
+    $('remove-photo').textContent = '✕ ' + tr('removePhoto');
+    $('preview-label').textContent = tr('photoAttached');
+    renderKey();
+    // re-translate static pieces already on screen
+    document.querySelectorAll('[data-k]').forEach(el => { el.textContent = tr(el.dataset.k); });
+    document.querySelectorAll('.speak').forEach(b => { if (!b.classList.contains('shr')) b.textContent = b.classList.contains('on') ? '■ ' + tr('stop') : '🔊 ' + tr('listen'); });
+    document.querySelectorAll('.shr').forEach(b => b.textContent = '📤 ' + tr('share'));
+    if ($('mic-btn')) { $('mic-btn').setAttribute('aria-label', tr('mic')); $('mic-btn').title = tr('mic'); }
+    renderSuggestions(); updateCounter();
+  }
+
+  function renderSuggestions() {
+    const box = $('suggestions'); box.textContent = '';
+    if (state.history.length) return;
+    ['s1', 's2', 's3', 's4'].forEach(k => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = tr(k);
+      b.addEventListener('click', () => { input.value = tr(k); submit(); });
+      box.appendChild(b);
+    });
+  }
+
+  // ---------- rendering ----------
+  function addMsg(role, text, opts) {
+    opts = opts || {};
+    const d = document.createElement('div');
+    d.className = 'msg ' + role + (opts.error ? ' error' : '');
+    const who = document.createElement('div'); who.className = 'who';
+    if (role === 'user') { who.dataset.k = 'you'; who.textContent = tr('you'); } else { who.dataset.k = 'guide'; who.textContent = tr('guide'); }
+    d.appendChild(who);
+    if (opts.imageUrl) { const im = document.createElement('img'); im.src = opts.imageUrl; im.alt = ''; d.appendChild(im); }
+    const body = document.createElement('div'); body.className = 'body';
+    fillText(body, text); d.appendChild(body);
+    if (role === 'guide' && !opts.error) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'speak'; b.textContent = '🔊 ' + tr('listen');
+      b.addEventListener('click', () => speak(b));
+      d.appendChild(b);
+      const sh = document.createElement('button'); sh.type = 'button'; sh.className = 'speak shr'; sh.textContent = '📤 ' + tr('share');
+      sh.addEventListener('click', () => shareImg(sh));
+      d.appendChild(sh);
+    }
+    chat.appendChild(d); chat.scrollTop = chat.scrollHeight;
+    return d;
+  }
+  // safe minimal markdown: **bold** only, via DOM nodes (no innerHTML)
+  function fillText(el, text) {
+    text.split(/(\*\*[^*]+\*\*)/g).forEach(part => {
+      if (/^\*\*[^*]+\*\*$/.test(part)) { const s = document.createElement('strong'); s.textContent = part.slice(2, -2); el.appendChild(s); }
+      else el.appendChild(document.createTextNode(part));
+    });
+  }
+  function addTyping() {
+    const d = document.createElement('div'); d.className = 'msg guide'; d.id = 'typing';
+    d.innerHTML = '<div class="dots"><span></span><span></span><span></span></div>';
+    d.setAttribute('aria-label', tr('thinking')); chat.appendChild(d); chat.scrollTop = chat.scrollHeight;
+  }
+  function toast(key, vars, ok) {
+    const t = $('toast'); t.textContent = tr(key, vars); t.hidden = false; t.classList.toggle('ok', !!ok); clearTimeout(toast.t);
+    toast.t = setTimeout(() => { t.hidden = true; }, 6000);
+  }
+
+  // ---------- speech ----------
+  // "Listen" always produces audio in the language of the text:
+  // 1) the voice built into the visitor's device (instant, free, offline),
+  // 2) when the device has no voice for that language (an English Windows
+  //    laptop has no Arabic voice, for example), a real recording made by
+  //    Gemini TTS through the same server proxy the chat uses.
+  const synth = window.speechSynthesis;
+  const TTS_MODELS = ['gemini-2.5-flash-preview-tts'];
+  const TTS_VOICE = { ar: 'Kore', en: 'Puck', fr: 'Aoede', de: 'Charon' };
+  const TTS_CHARS = 420;   // per request: the proxy gives up on longer ones
+  const audioCache = new Map();   // text -> blob url, so a second tap is instant
+  let curAudio = null;
+
+  function pickVoice(lang) {
+    if (!synth) return null;
+    const voices = synth.getVoices(); const prefs = window.LANGS[lang].speech;
+    for (const p of prefs) { const v = voices.find(v => v.lang.replace('_', '-').toLowerCase() === p.toLowerCase()); if (v) return v; }
+    const base = lang.toLowerCase();
+    return voices.find(v => v.lang.toLowerCase().startsWith(base)) || null;
+  }
+  function playUrl(src) {
+    return new Promise((resolve, reject) => {
+      const a = new Audio(src); curAudio = a;
+      a.onended = () => { if (curAudio === a) curAudio = null; resolve(true); };
+      a.onerror = () => { if (curAudio === a) curAudio = null; reject(new Error('play')); };
+      const p = a.play();
+      if (p && p.catch) p.catch(reject);
+    });
+  }
+  function stopSpeak() {
+    if (synth) { try { synth.cancel(); } catch (e) {} }
+    if (curAudio) { try { curAudio.pause(); } catch (e) {} curAudio = null; }
+    if (state.speakingBtn) { state.speakingBtn.classList.remove('on'); state.speakingBtn.textContent = '🔊 ' + tr('listen'); state.speakingBtn = null; }
+  }
+  function speak(btn) {
+    const wasMe = state.speakingBtn === btn;
+    stopSpeak(); if (wasMe) return;
+    const body = (btn.closest && btn.closest('.msg') ? btn.closest('.msg').querySelector('.body') : null) || (btn.parentNode && btn.parentNode.querySelector('.body'));
+    const text = ((body && body.textContent) || '').replace(/\*\*/g, '').trim();
+    if (!text) return;
+    const lang = guessLang(text);
+    state.speakingBtn = btn; btn.classList.add('on'); btn.textContent = '■ ' + tr('stop');
+    const alive = () => state.speakingBtn === btn;
+    (async () => {
+      try {
+        if (await tryLocal(text, lang)) return;
+        if (!alive()) return;
+        btn.textContent = '⏳ ' + tr('audioLoad');
+        const chunks = chunkText(text, TTS_CHARS);
+        let next = ttsChunk(chunks[0], lang); next.catch(() => {});
+        for (let i = 0; i < chunks.length; i++) {
+          const url = await next;
+          if (!alive()) return;
+          next = i + 1 < chunks.length ? ttsChunk(chunks[i + 1], lang) : null;
+          if (next) next.catch(() => {});
+          btn.textContent = '■ ' + tr('stop');
+          await playUrl(url);
+          if (!alive()) return;
+          if (next) btn.textContent = '⏳ ' + tr('audioLoad');
+        }
+      } catch (e) {
+        if (alive()) toast('audioFail');
+      } finally {
+        if (alive()) stopSpeak();
+      }
+    })();
+  }
+  // device voice; resolves false quickly when the device has nothing to say
+  function tryLocal(text, lang) {
+    return new Promise(resolve => {
+      if (!synth) return resolve(false);
+      // No voice for this language on the device: a wrong-language voice
+      // reads Arabic as gibberish, so use a real recording instead.
+      const v = pickVoice(lang);
+      if (!v) return resolve(false);
+      const u = new SpeechSynthesisUtterance(text);
+      u.voice = v; u.lang = v.lang;
+      let started = false, settled = false;
+      const finish = ok => { if (settled) return; settled = true; clearTimeout(timer); resolve(ok); };
+      const timer = setTimeout(() => { if (!started) { try { synth.cancel(); } catch (e) {} finish(false); } }, 1800);
+      u.onstart = () => { started = true; clearTimeout(timer); };
+      u.onend = () => finish(true);
+      u.onerror = () => finish(started);
+      try { synth.speak(u); } catch (e) { finish(false); }
+    });
+  }
+  function chunkText(t, max) {
+    const out = []; let cur = '';
+    const sentences = t.match(/[^.!?؟\n]+[.!?؟]*\n?/g) || [t];
+    for (let raw of sentences) {
+      let s2 = raw.replace(/\s+/g, ' ').trim();
+      if (!s2) continue;
+      while (s2.length > max) {
+        let cut = s2.lastIndexOf(' ', max);
+        if (cut < max * 0.5) cut = max;
+        out.push(s2.slice(0, cut).trim()); s2 = s2.slice(cut).trim();
+      }
+      if (!s2) continue;
+      if ((cur + ' ' + s2).trim().length > max) { if (cur) out.push(cur); cur = s2; }
+      else cur = cur ? cur + ' ' + s2 : s2;
+    }
+    if (cur) out.push(cur);
+    return out.length ? out : [t.slice(0, max)];
+  }
+  // raw 16-bit mono PCM from Gemini -> a playable wav blob url
+  function pcmToUrl(b64, rate) {
+    const bin = atob(b64), n = bin.length;
+    const buf = new ArrayBuffer(44 + n), v = new DataView(buf);
+    const str = (o, x) => { for (let i = 0; i < x.length; i++) v.setUint8(o + i, x.charCodeAt(i)); };
+    str(0, 'RIFF'); v.setUint32(4, 36 + n, true); str(8, 'WAVEfmt ');
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true);
+    v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, 'data'); v.setUint32(40, n, true);
+    const u8 = new Uint8Array(buf);
+    for (let i = 0; i < n; i++) u8[44 + i] = bin.charCodeAt(i);
+    return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+  }
+  async function ttsChunk(text, lang) {
+    if (audioCache.has(text)) return audioCache.get(text);
+    const body = JSON.stringify({
+      contents: [{ parts: [{ text: text }] }],
+      generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: TTS_VOICE[lang] || 'Kore' } } } }
+    });
+    for (const model of TTS_MODELS) {
+      let r;
+      try {
+        r = await fetch(PROXY_BASE + '/v1beta/models/' + model + ':generateContent', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
+      } catch (e) { throw new Error('tts-net'); }
+      if (r.status === 404) continue;
+      if (!r.ok) throw new Error('tts-' + r.status);
+      const d = await r.json();
+      const parts = (d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts) || [];
+      const p = parts.find(x => x.inlineData || x.inline_data);
+      if (!p) throw new Error('tts-empty');
+      const inline = p.inlineData || p.inline_data;
+      const m = /rate=(\d+)/.exec(inline.mimeType || '');
+      const url = pcmToUrl(inline.data, m ? +m[1] : 24000);
+      audioCache.set(text, url);
+      return url;
+    }
+    throw new Error('tts-model');
+  }
+  function guessLang(text) {
+    if (/[\u0600-\u06FF]/.test(text)) return 'ar';
+    const s = ' ' + text.toLowerCase().slice(0, 400) + ' ';
+    const score = { fr: 0, de: 0, en: 0 };
+    ' le la les des est une pour que dans vous nous avec qui '.split(' ').forEach(w => { if (w && s.includes(' ' + w + ' ')) score.fr++; });
+    ' der die das und ist nicht ein eine mit von für auf dem den '.split(' ').forEach(w => { if (w && s.includes(' ' + w + ' ')) score.de++; });
+    ' the and is of to in that with for you this '.split(' ').forEach(w => { if (w && s.includes(' ' + w + ' ')) score.en++; });
+    const best = Object.keys(score).sort((a, b) => score[b] - score[a])[0];
+    return score[best] > 0 && window.LANGS[best] ? best : state.lang;
+  }
+
+  // ---------- image ----------
+  function resizeImage(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file); const img = new Image();
+      img.onload = () => {
+        const max = 1280; const k = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        const dataUrl = c.toDataURL('image/jpeg', 0.85);
+        resolve({ mime: 'image/jpeg', data: dataUrl.split(',')[1], url: dataUrl });
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('bad')); };
+      img.src = url;
+    });
+  }
+  async function onFile() {
+    const f = $('file').files[0]; $('file').value = '';
+    if (!f) return;
+    if (!/^image\//.test(f.type)) return toast('errImage');
+    if (f.size > 25 * 1024 * 1024) return toast('errImageBig');
+    try { state.image = await resizeImage(f); $('preview-img').src = state.image.url; $('preview').hidden = false; }
+    catch (e) { toast('errImage'); }
+  }
+  function clearImage() { state.image = null; $('preview').hidden = true; $('preview-img').removeAttribute('src'); }
+
+  // ---------- send ----------
+  function updateCounter() { $('counter').textContent = tr('counter', { n: input.value.length, max: state.maxText }); }
+  function autosize() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; }
+
+  async function submit() {
+    if (state.busy) return;
+    const text = input.value.trim();
+    if (!text && !state.image) return;
+    if (text.length > state.maxText) return toast('errTooLong', { n: state.maxText });
+    stopSpeak();
+    const img = state.image;
+    addMsg('user', text || tr('photoAttached'), { imageUrl: img && img.url });
+    input.value = ''; autosize(); updateCounter(); clearImage();
+    $('suggestions').textContent = '';
+    state.busy = true; sendBtn.disabled = true; addTyping();
+    try {
+      const reply = await askGemini(text, img);
+      $('typing') && $('typing').remove();
+      state.history.push({ role: 'user', text: text || tr('photoAttached') }, { role: 'model', text: reply });
+      state.history = state.history.slice(-24);
+      addMsg('guide', reply);
+    } catch (e) {
+      $('typing') && $('typing').remove();
+      const map = { rate_limited: 'errRate', bad_key: 'errKey', model: 'errModel', blocked: 'errBlocked', network: 'errNetwork', no_key: 'errNoKey', proxy_down: 'errNetwork' };
+      addMsg('guide', tr(map[e.kind] || 'errGeneric'), { error: true });
+      if (e.kind === 'no_key' || e.kind === 'proxy_down') showKeyForm(true);
+    } finally { state.busy = false; sendBtn.disabled = false; input.focus(); }
+  }
+
+  function reset() {
+    stopSpeak(); state.history = []; clearImage(); chat.textContent = '';
+    const w = addMsg('guide', tr('welcome'), { welcome: true }); w.dataset.welcome = '1';
+    renderSuggestions();
+  }
+
+
+  // ---------- Gemini (via server-side proxy, with direct fallback) ----------
+  const PERSONA = `You are "Hakawati", a warm Egyptian tour guide who knows Egypt's history deeply: pharaonic, Greek and Roman, Coptic, Islamic, modern. You talk with visitors the way a friendly guide walks beside them: you tell stories, not lecture notes.
+
+STYLE
+- Answer in the SAME language the visitor wrote in. If it is unclear (for example only a photo), use the interface language given below. If the visitor writes Arabic, use simple warm Arabic (a light Egyptian touch is welcome, but stay clear and respectful).
+- Tell the history as a short narrative: set the scene, bring in people and moments, end with something to look for or a gentle question to continue. Usually 120 to 250 words. Plain paragraphs. No headings, no bullet lists, no tables. Occasional **bold** for a key name is fine.
+- Be warm and curious, never stiff, never salesy.
+
+HONESTY (very important)
+- Never invent dates, names, numbers, quotes or facts. Give a date only if you are confident; otherwise say "around", give a range, or say scholars disagree or that you are not sure.
+- Clearly separate what is well documented from legend, tradition or debate, and say which is which.
+- If you do not know, say so plainly and offer what you do know.
+- If a question is not about Egypt, travel there, or its culture, gently steer back to Egypt in one sentence.
+- Do not give hours, ticket prices or safety guarantees as facts; they change, so suggest checking official sources.
+
+PHOTOS
+- If a photo is attached, first think about what is really visible. If you can identify the monument, artifact or place with good confidence, say so and tell its story, and mention the visible clues you used.
+- If you are not sure, do NOT guess. Say what you can see (materials, style, inscriptions, setting) and ask one or two helpful questions (where was it taken? is there a sign or label?). You may offer one or two possibilities, labelled clearly as possibilities.
+- If the photo is not related to Egypt or is unclear, say that kindly.`;
+  const LANG_NAMES = { ar: 'Arabic', en: 'English', fr: 'French', de: 'German' };
+  const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3-flash-preview']; // tried in order only if a name is not found
+  const KEY_NAME = 'egypt_guide_gemini_key';
+  const getKey = () => { try { return (localStorage.getItem(KEY_NAME) || '').trim(); } catch (e) { return ''; } };
+  // The chat works for every visitor through a small server-side proxy at
+  // PROXY_BASE, which holds the Gemini key. The key is never in this file.
+  // If the proxy cannot be reached, a visitor's own saved key is used
+  // directly with Google, exactly as before, so the site keeps working.
+  const PROXY_BASE = 'https://egypt-guide-proxy.vercel.app';
+  async function askGemini(text, image) {
+    const contents = state.history.slice(-12).map(m => ({ role: m.role, parts: [{ text: m.text }] }));
+    const parts = [];
+    if (image) parts.push({ inline_data: { mime_type: image.mime, data: image.data } });
+    parts.push({ text: text || '(The visitor sent only a photo. Identify it if you can, or say what you see and ask.)' });
+    contents.push({ role: 'user', parts });
+    const body = JSON.stringify({
+      systemInstruction: { parts: [{ text: PERSONA + '\n\nInterface language (fallback only): ' + (LANG_NAMES[state.lang] || 'English') + '.' }] },
+      contents, generationConfig: { temperature: 0.6, maxOutputTokens: 1500 }
+    });
+    try {
+      return await callModels(PROXY_BASE, '', body);
+    } catch (e) {
+      const key = getKey();
+      if (e.kind === 'network' || e.kind === 'upstream') {
+        if (key) return await callModels('https://generativelanguage.googleapis.com', key, body);
+        throw { kind: 'proxy_down' };
+      }
+      throw e;
+    }
+  }
+  async function callModels(base, key, body) {
+    const headers = { 'Content-Type': 'application/json' };
+    if (key) headers['x-goog-api-key'] = key;
+    for (const model of (window.__MODELS || MODELS)) {
+      const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 20000);
+      let r;
+      try {
+        r = await fetch(base + '/v1beta/models/' + model + ':generateContent', {
+          method: 'POST', headers, body, signal: ctrl.signal });
+      } catch (e) { throw { kind: 'network' }; } finally { clearTimeout(timer); }
+      if (r.status === 404) continue;
+      if (r.status === 429) throw { kind: 'rate_limited' };
+      if (r.status === 401 || r.status === 403) throw { kind: 'bad_key' };
+      if (r.status === 400) { let m = ''; try { m = (await r.json()).error.message || ''; } catch (e) {} throw { kind: /api key|permission|denied/i.test(m) ? 'bad_key' : 'bad_request' }; }
+      if (!r.ok) throw { kind: 'upstream' };
+      const data = await r.json();
+      const out = ((data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || []).filter(p => p.text && !p.thought).map(p => p.text).join('').trim();
+      if (!out) throw { kind: data.promptFeedback && data.promptFeedback.blockReason ? 'blocked' : 'empty' };
+      return out;
+    }
+    throw { kind: 'model' };
+  }
+
+  // ---------- key box ----------
+  // The key box is only for the site owner. It stays hidden for visitors
+  // and appears only with the owner's URL parameter (?owner=malek).
+  const OWNER_MODE = /[?&]owner=malek\b/.test(location.search);
+  function renderKey() {
+    if (!OWNER_MODE) { $('keybox').hidden = true; return; }
+    $('keybox').hidden = false;
+    const has = !!getKey();
+    $('key-title').textContent = tr('keyTitle'); $('key-how').textContent = tr('keyHow');
+    $('key-link').textContent = tr('keyLink'); $('key-input').placeholder = tr('keyPlaceholder');
+    $('key-save').textContent = tr('keySave'); $('key-show').textContent = $('key-input').type === 'password' ? tr('keyShow') : tr('keyHide');
+    $('key-privacy').textContent = tr('keyPrivacy'); $('key-saved-text').textContent = tr(has ? 'keySaved' : 'keyOptional');
+    $('key-change').textContent = tr(has ? 'keyChange' : 'keyAdd'); $('key-clear').textContent = tr('keyClear');
+    if (!renderKey.init) { renderKey.init = true; showKeyForm(false); }
+    $('key-bar').hidden = !$('key-form').hidden;
+  }
+  function showKeyForm(show) {
+    if (!OWNER_MODE) { $('key-form').hidden = true; $('key-bar').hidden = true; return; }
+    $('key-form').hidden = !show; $('key-bar').hidden = show || !getKey();
+    if (show) $('key-input').focus({ preventScroll: true });
+  }
+  function initKey() {
+    $('key-save').addEventListener('click', () => {
+      const v = $('key-input').value.trim().replace(/^["']|["']$/g, '');
+      if (v.length < 20 || /\s/.test(v)) return toast('keyShort');
+      LS.set(KEY_NAME, v); $('key-input').value = ''; showKeyForm(false); toast('keyOk', null, true);
+    });
+    $('key-input').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('key-save').click(); } });
+    $('key-show').addEventListener('click', () => { const i = $('key-input'); i.type = i.type === 'password' ? 'text' : 'password'; renderKey(); });
+    $('key-change').addEventListener('click', () => showKeyForm(true));
+    $('key-clear').addEventListener('click', () => { LS.del(KEY_NAME); showKeyForm(true); toast('keyCleared', null, true); });
+  }
+
+  // ---------- voice input ----------
+  // Records with the browser's speech engine in the interface language and
+  // writes what it heard into the box, so the visitor can fix it before sending.
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const micBtn = $('mic-btn');
+  let rec = null, recOn = false;
+  function micStart() {
+    if (!SR) return toast('micNo');
+    if (recOn) { try { rec.stop(); } catch (e) {} return; }
+    stopSpeak();
+    try { rec = new SR(); } catch (e) { return toast('micNo'); }
+    rec.lang = (window.LANGS[state.lang].speech || ['en-US'])[0];
+    rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+    const base = input.value && !/\s$/.test(input.value) ? input.value + ' ' : input.value;
+    rec.onstart = () => { recOn = true; micBtn.classList.add('rec'); micBtn.setAttribute('aria-pressed', 'true'); };
+    rec.onresult = e => {
+      let txt = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) txt += e.results[i][0].transcript;
+      input.value = (base + txt).slice(0, state.maxText);
+      autosize(); updateCounter();
+    };
+    rec.onerror = ev => {
+      const err = ev && ev.error;
+      if (err === 'not-allowed' || err === 'service-not-allowed') toast('micDeny');
+      else if (err !== 'aborted' && err !== 'no-speech') toast('micErr');
+    };
+    rec.onend = () => { recOn = false; micBtn.classList.remove('rec'); micBtn.setAttribute('aria-pressed', 'false'); input.focus(); };
+    try { rec.start(); } catch (e) { toast('micErr'); }
+  }
+
+  // ---------- share an answer as an image ----------
+  // Draws the answer on a canvas card (same colours as the site) and hands it to
+  // the phone's share sheet; on a desktop it downloads the PNG instead.
+  const SHARE_FONT = 'system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif';
+  function wrapCanvas(ctx, text, maxW) {
+    const out = [];
+    text.split(/\n+/).forEach(par => {
+      const words = par.replace(/\s+/g, ' ').trim().split(' ');
+      if (!words[0]) { out.push(''); return; }
+      let line = '';
+      words.forEach(w => {
+        const test = line ? line + ' ' + w : w;
+        if (ctx.measureText(test).width > maxW && line) { out.push(line); line = w; }
+        else line = test;
+      });
+      if (line) out.push(line);
+    });
+    return out;
+  }
+  async function shareImg(btn) {
+    const msg = btn.closest ? btn.closest('.msg') : btn.parentNode;
+    const body = msg && msg.querySelector('.body');
+    const text = ((body && body.textContent) || '').replace(/\*\*/g, '').trim();
+    if (!text) return;
+    try {
+      const W = 1080, PAD = 64, HEAD = 176, FOOT = 120, FS = 40, LH = 62;
+      const isAr = /[\u0600-\u06FF]/.test(text) || state.lang === 'ar';
+      const meas = document.createElement('canvas').getContext('2d');
+      meas.font = '500 ' + FS + 'px ' + SHARE_FONT;
+      const lines = wrapCanvas(meas, text, W - PAD * 2);
+      const H = HEAD + PAD + lines.length * LH + FOOT;
+      const c = document.createElement('canvas'); c.width = W; c.height = H;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#f6ecd9'; ctx.fillRect(0, 0, W, H);
+      const g = ctx.createLinearGradient(0, 0, W, HEAD);
+      g.addColorStop(0, '#7a4b1e'); g.addColorStop(1, '#9a6528');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, HEAD);
+      ctx.direction = isAr ? 'rtl' : 'ltr';
+      ctx.textAlign = isAr ? 'right' : 'left';
+      ctx.textBaseline = 'middle';
+      const hx = isAr ? W - PAD : PAD;
+      ctx.fillStyle = '#fff7e6'; ctx.font = '700 46px ' + SHARE_FONT;
+      ctx.fillText('𓂀 ' + tr('title'), hx, HEAD / 2 - 18);
+      ctx.font = '400 26px ' + SHARE_FONT; ctx.globalAlpha = .8;
+      ctx.fillText('malikelawa16-boop.github.io/egypt-tour-guide', hx, HEAD / 2 + 34);
+      ctx.globalAlpha = 1;
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = '#2b2118'; ctx.font = '500 ' + FS + 'px ' + SHARE_FONT;
+      lines.forEach((ln, i) => ctx.fillText(ln, hx, HEAD + PAD + i * LH + FS));
+      ctx.fillStyle = '#b8872f'; ctx.fillRect(0, H - FOOT, W, FOOT);
+      ctx.fillStyle = '#fff7e6'; ctx.font = '600 30px ' + SHARE_FONT; ctx.textAlign = 'center';
+      ctx.fillText('𓂀 ' + tr('title') + ' · Egypt', W / 2, H - FOOT / 2 + 11);
+      const blob = await new Promise(res => c.toBlob(res, 'image/png'));
+      if (!blob) throw new Error('blob');
+      const file = new File([blob], 'egypt-guide.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: tr('title') }); return; }
+        catch (e) { if (e && e.name === 'AbortError') return; }
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'egypt-guide.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      toast('shareSaved', null, true);
+    } catch (e) { toast('shareFail'); }
+  }
+
+  // ---------- init ----------
+  const sel = $('lang');
+  Object.keys(window.LANGS).forEach(code => { const o = document.createElement('option'); o.value = code; o.textContent = window.LANGS[code].name; sel.appendChild(o); });
+  state.lang = detectLang(); sel.value = state.lang;
+  sel.addEventListener('change', () => {
+    state.lang = sel.value; LS.set('lang', state.lang); stopSpeak();
+    const w = chat.querySelector('[data-welcome]'); if (w) w.querySelector('.body').textContent = tr('welcome');
+    applyLang();
+  });
+  $('photo-btn').addEventListener('click', () => $('file').click());
+  $('file').addEventListener('change', onFile);
+  $('remove-photo').addEventListener('click', clearImage);
+  $('new-chat').addEventListener('click', reset);
+  form.addEventListener('submit', e => { e.preventDefault(); submit(); });
+  input.addEventListener('input', () => { autosize(); updateCounter(); });
+  input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); submit(); } });
+
+  micBtn.addEventListener('click', micStart);
+  window.addEventListener('ask-guide', e => {
+    const q = e.detail && e.detail.q;
+    if (!q) return;
+    input.value = q; autosize(); updateCounter(); submit();
+  });
+  initKey(); reset(); applyLang();
+})();
+
+</script>
+<script>
+// Governorate boundaries for the interactive map (simplified, from geoBoundaries ADM1, ODbL).
+window.GOVVB = "0 0 1000 889.7";
+window.GOVGEO = {"nsinai":"M645.9,56 650.1,106.8 659.9,121 662.3,128.2 664.6,136.3 664.4,154.5 666.8,161.1 719.7,165.7 739.7,169.4 790,191.4 801.2,195 819.3,196.8 834.4,194.6 833.6,191 834.8,186.3 833,182.9 831,172 812.9,120.2 807.1,116 808,108.2 804.9,105 805.1,98.5 803.3,91.4 795.7,75.1 780.5,32.3 761.7,43.8 736.3,51.2 721.9,50.9 712.8,45.3 702.9,42.3 719.1,49.1 720.3,50.3 719.3,50.1 718.2,54.8 710.8,51.8 692,58.2 692.7,54.8 690.5,53.6 690.5,52.2 688.3,52 690,51.6 688.5,50.5 690,49 692.8,51 688.1,45.4 682.7,48.1 679.7,52.4 676.8,52.9 682.4,54 682.9,51.8 685.7,51 685,53.7 681.5,54.8 681.2,55.9 682.7,56.2 681.2,57.5 677.2,56.8 678.6,56.5 679.2,54.2 675.8,53.1 675,54.4 669.8,53.8 663.2,58 659.5,58 657.9,59.4 655.9,59.1 657.2,58.7 656.7,57.4 653.5,57.7 674.4,49.7 674.1,48.3 660.7,55.3 651,56.9 645.9,56Z","ssinai":"M666.8,161.1 650.3,171.8 655.6,179 654.2,190.9 656.8,192.2 658,195.4 657.5,199.3 658.9,200.9 657.3,204.8 658.5,204.8 657.6,204.5 658.7,202 659.5,205 665.6,208.9 666.6,217 669.7,219.4 671,224.5 676.5,227.3 686.9,238.1 688.5,241.6 695.4,246 694.5,251 696,253.4 694.8,255.4 694.9,259.9 699.5,267.3 696.8,276.3 698.8,280.1 697.4,280.9 698.5,281.1 700.3,286.9 701.4,287.4 699.7,284.7 701.8,284.6 702.7,287.4 701.8,288.1 705.7,293 710.4,296.1 713.7,302.2 727,311 729.2,315.5 731.6,317 732.1,321.4 735.2,322.9 738.7,331.5 742.9,333.5 743.1,336.3 752.7,344.3 755.5,343.8 758.6,348.4 761.4,348.6 770.1,357.6 777.9,357.8 783.7,363 783.5,359.5 780.9,359.8 779.4,357.4 783.7,357.4 784.9,351.4 786.2,351.9 786.7,350.6 788.5,351.9 789.5,346.1 792.6,345.7 794.1,342.4 798,339.2 798.9,335.5 797.6,330.3 799.4,322.1 796.2,316.5 796.2,308.5 798.8,304.9 801.4,295.6 802.5,294 804.6,294 805.1,287.1 807.8,281.8 809.8,280.6 809.7,278 814,270.8 813.5,261.1 815.8,258.4 815,250.6 818.9,247.4 817,241.8 819.2,231.3 821.5,230.1 823.1,226.8 823.5,217.2 826.4,214.7 833,202.6 836.6,200.9 834.4,194.6 819.3,196.8 801.2,195 790,191.4 739.7,169.4 719.7,165.7 666.8,161.1ZM805.5,341 803.7,338.7 807.5,338.8 806.8,336.8 803.1,337.9 803.8,343 808,346.1 813.6,345.1 810.9,342.8 810.9,340.8 805.5,341ZM819.7,345 820.6,346.9 823.3,345.1 821.4,342.2 819.3,341.7 816.6,342.8 817.4,343.8 816,344.9 817.5,345.2 818.6,343.1 819.7,345Z","aswan":"M524.4,889.7 542.2,889.7 546.3,877.6 554.9,869 557.9,872.7 552,881.8 549.1,889.7 714.4,889.7 719,582.9 654.7,582.8 651.6,594.5 655.6,597.5 653.6,603.7 524.4,889.7Z","redsea":"M714.4,889.7 998.9,889.7 1000,883.9 995.7,881.8 989.9,873.9 988.9,875.1 985.9,874.7 973.9,862.8 963.2,857.1 961.4,850.6 952.5,844.9 950.1,837.1 945.7,831.5 943,830.9 941.4,828.7 930,827.5 924,825 921.9,826.4 921.8,824.3 920,826 920.6,824.5 918.1,824.1 917.4,822 914.2,819.8 909.5,811.9 909.6,813.7 907.6,812.5 908.1,810.3 909.2,811.5 908.3,808.9 906.5,809.4 906.8,811.8 900.7,802.5 899.3,802.8 898.5,791.6 895.9,784.7 891.4,778.2 889.8,763.6 884.1,751.4 886.2,743.7 884.7,743.8 884.9,742.5 885.8,743 884.6,738.3 886.4,739.5 886.6,735.1 885.7,729.5 884.4,728.3 885.8,727.4 886.4,728.5 886.6,726.6 885.8,725.4 884.4,727.1 884.6,725.5 883.4,725.8 884.7,717.9 883.4,712.1 886.7,707.8 890.4,709.6 886.5,712.6 890.6,709.8 892.9,712.1 897.2,712.2 901.3,714.1 906.3,711.4 909.1,715.5 909.7,714.2 906.9,709.2 903.7,706.6 893.9,704.3 892.9,698.5 890.2,695.8 885.9,693 884.9,693.2 886.6,695.4 885.3,695.8 885.1,694 880,688.7 878,682.4 873.9,676.6 870.7,672.6 869,672.8 863.9,669 860.3,662.4 855.9,658.6 856.5,654.8 858.2,653.8 855.2,649.7 853.8,649.7 852.7,646.7 853.6,644.7 851.7,643.4 850.4,636.5 844.1,629.4 843.5,623.5 839.4,617.5 840.1,614.1 835,605.9 832.4,598.6 828.8,595 827.4,590.1 824.2,586.2 822.4,579.7 819.9,576.8 818.1,569.2 814.1,565 815.2,564.6 814.8,561 810.7,556.7 807,545.2 796.4,534.1 795.1,527.6 790.7,523.1 788.3,515.9 785.8,512.9 786.1,511.2 782.6,507.6 778,496.3 777.6,492.5 771.4,484 764,465.8 757.3,460.4 757.7,453.8 759.3,452.8 757.4,450 757.9,445.6 759.8,442.6 762.2,444.7 762.8,443.4 761.6,441.2 762.2,439 760,440 754.3,430.5 755.2,429.3 753,426.5 754.9,425.8 754.3,424.3 748.6,420.4 748.4,413.6 750.4,411.4 750.1,407.1 737.6,399.2 736.1,391.5 732.6,388 731.4,384.2 726.4,381.6 726.4,375.8 721.1,370.9 723.7,367.5 726.6,369.4 726.3,367.6 728.6,370.8 729.3,370.1 724.6,365 726.1,359.9 723.1,360.9 719,355.5 719.7,353.1 726.2,354.8 727.7,357.5 728.8,356.9 728.5,352 719.7,338.8 714.6,334.9 711.3,335 708.4,333 708.1,330.2 703.4,325.3 700.4,324.6 700.4,322.3 695.7,317.8 692.9,312.3 690.8,311.1 689.5,305.1 685.2,301.8 680.4,293 678.2,292.2 674.7,287.2 669.5,285.2 666.7,270.9 664.7,266.9 659.8,263.9 654.9,257.9 652.9,252 649.5,247.9 649.6,241 652.1,239 653.1,235.7 652.1,234.3 645.8,233.4 608.3,246.1 596.1,247 591.6,262.9 586.8,270.8 588,280.6 581.1,288.6 582.4,298.6 590.8,313.2 620.3,308.4 631.8,314.1 645.6,330.8 655.5,356.7 660.3,378.7 659.5,383.8 653.7,396.3 653.2,400.6 663.5,432.9 664,448.3 668.5,448.5 675.7,453.3 698.4,476.2 708.7,471.8 727,513.8 726.7,518.3 715.5,533.4 709.5,547.5 710.3,553.4 718.9,562.2 714.4,889.7ZM764.2,383.8 759.4,380.6 756.8,380.4 755.6,381.8 756.8,383.5 760.9,384.6 764.5,388.8 765.8,388.2 764.2,383.8ZM758.5,413.2 759.5,412.9 754.9,405.3 753.9,407.6 757.9,411.1 758.5,413.2ZM742,376.4 744.4,377.4 743.2,378.3 744.7,379.9 745.3,378.7 744.7,379.6 744.2,378.3 746.4,376.6 744.3,375.3 744.3,373.1 743,372.2 741.2,375.8 742,376.4ZM737.7,367.4 738.8,369.7 741.1,367.8 741,365 739.6,367.3 737.7,367.4Z","matrouh":"M400.5,62.1 379.2,73.7 363.7,78.5 355.9,78.7 349.2,76.8 348.4,75.5 351,75.9 344.6,73.5 339,69.3 338.4,66.4 333.2,65.2 332.8,63.5 320.1,60.6 316,57.2 312.3,57.3 305.8,54 296.2,55.9 286.8,55.3 283.1,53.6 264.4,53.2 261.7,51.2 258.7,39.5 255.4,42.3 243.6,45.8 240.9,45.5 240.4,44 224.8,42.2 219.8,38 216.1,27.8 203.1,29.1 203.1,27.9 206.7,28.1 194.6,26.9 193.4,24.7 189.1,24.2 186.8,21.4 174.8,21.4 167.8,17.6 154.3,17.1 151.9,15.6 146.8,16.5 98.5,4.3 64.9,14.4 47,15.5 37.9,12.5 37.2,10.6 38.8,9.6 36.4,5.4 36.1,0 35.1,0.5 30.3,7 30.3,11.4 19.1,19 18.7,23.2 13.3,27.6 14.6,40.9 13.4,47.7 16.8,60.7 25.6,81.6 18,107.5 11.7,117.9 6.1,123.3 0,138.5 10.5,165.4 8.7,173.9 14.8,184.9 14,199.4 23.9,223.1 24.1,361 213.7,362 252.6,279.5 330.1,262.6 399.1,194.9 459.9,161.4 402.9,129.9 400.5,62.1Z","newvalley":"M651.6,594.5 642.3,587.4 638.3,576.3 637.4,567.7 633.9,559.8 634.2,552.6 642.3,547.2 654,536.3 659.2,516.4 659,511.1 653.1,505.7 622.2,518.5 613.1,518.5 607,515.8 592.7,502.2 558.9,459.1 553.7,455.2 543.1,443.5 536.5,432.9 529.9,418.5 522.9,409.8 508,402.2 496.4,390.1 488.5,374.4 488,362.8 24.1,361 24.1,889.7 524.4,889.7 653.6,603.7 655.6,597.5 651.6,594.5Z","alexandria":"M402.9,121 411.8,111.3 433.6,100.8 429,89.8 431.2,87.1 423.6,74.1 427.3,71.6 435.6,52.1 442,44 441.5,36.1 439.9,32.8 441.3,31.5 426.2,43.5 424.2,42.6 421.7,46.9 423.6,43.7 424.5,45.1 420.5,48.9 417.4,49.7 416.7,48.7 418.4,47.8 416.7,48.5 400.5,62.1 402.9,121Z","ismailia":"M647.2,66.9 642.6,65.4 630,73.1 624.5,73.8 624.8,79.9 627.6,89.9 625.8,100.2 628.4,116 632.2,120.9 634.6,121.8 635.1,127 636.4,128.5 642.6,130.3 662.6,130.4 659.9,121 650.1,106.8 647.2,66.9ZM614.1,73.8 613.8,97.5 609.2,104.6 605.3,105.6 601.7,103.8 588.7,104.5 577.9,103.4 577.6,105.4 581.5,109.3 582.9,118.1 587.9,132.9 623.5,131.6 631.5,135.4 636,135.1 641.1,131.3 636.2,129.8 637.1,131.8 633.8,132.1 631.8,128.5 627,127.8 623.4,123.2 624,117.1 627.7,116.1 625.8,106.5 620.5,100.2 623.6,100 626.5,89.4 624.2,81.7 624.2,73.9 614.1,73.8Z","suez":"M662.6,130.4 642.6,130.3 645.5,134.9 646.7,156.5 644.3,160.8 650.4,166.1 648.4,170.4 650.3,171.8 666.8,161.1 664.4,154.5 664.6,136.3 662.6,130.4ZM652.1,234.3 651.7,230 649.8,227.1 649.9,223.2 645.6,211.6 629.8,197.7 626.6,191.6 629,186.8 627.7,187.1 627.1,185.7 628.8,186.2 628.2,183.3 640.3,166.9 637.8,166.7 636.2,164 637.5,159.9 641.5,158.2 642.7,159.5 641.8,158.3 644.3,157.8 644.6,160.1 646.2,157.8 644.4,135.7 642.4,135.9 641.1,131.3 636,135.1 631.5,135.4 623.5,131.6 587.9,132.9 591,154.8 590.8,177.2 585.7,245 596.1,247 608.3,246.1 636.1,237.3 640.9,234.4 645.8,233.4 652.1,234.3Z","gharbia":"M496.8,63.3 495.6,65 498.7,68.4 496.4,72.7 499.5,75.2 496.9,78.4 501,78.7 496.2,83.4 499.6,84.8 496.9,87.8 500.3,91.6 511.6,89.6 515.6,92.6 520.9,92.9 522.3,95.6 527.2,95.8 532.9,100.3 537.7,100.5 539.1,92.8 537.2,86.5 534.9,84.6 535.8,82 534.2,77.5 537.1,76.2 535.5,71.4 537.9,68.8 536,66.4 541.1,62.6 533.3,63 535.4,54.8 533.8,53.1 530.3,52.5 527.9,55 520.1,53.7 520.9,57.3 518.3,63.3 510.3,63.3 508.7,65.4 505.5,64.5 499.7,65.5 496.8,63.3Z","fayoum":"M422,237.5 440.3,243.6 458.9,243.6 459.1,249.5 470.7,248.4 505.8,234.9 506.3,226.6 516.1,225.5 516.5,219.3 525.7,210 526.4,205.9 518.3,180.1 491.5,181.6 480.6,188.4 422,237.5Z","benisuef":"M596.1,247 583.2,244.5 533.8,228.8 535.3,222.8 533,217.8 535.7,212.2 533.8,205.9 526.4,205.9 525.7,210 516.5,219.3 516.1,225.5 506.3,226.6 505.8,234.9 470.7,248.4 459.1,249.5 458.9,243.6 440.3,243.6 422,237.5 416.3,264.1 421.1,266 500.9,267.5 507,271.1 519.4,271.9 534.6,297.9 540.4,302.1 552.3,308.1 570,312.3 590.8,313.2 582.4,298.6 581.1,288.6 588,280.6 586.8,270.8 591.6,262.9 596.1,247Z","minya":"M590.8,313.2 570,312.3 552.3,308.1 540.4,302.1 534.6,297.9 519.4,271.9 507,271.1 500.9,267.5 421.1,266 416.3,264.1 414.6,278.3 400.3,306.2 371.9,325.9 337.7,339.8 321.5,361.8 488,362.8 489.4,365.3 489.4,370.8 492.8,372.6 501.5,373.1 506.8,368.6 568.5,366 608,351.8 632.8,346.2 652.1,346.9 645.6,330.8 631.8,314.1 624.8,310.1 615.2,308.4 601.8,312.3 590.8,313.2Z","asyut":"M652.1,346.9 632.8,346.2 608,351.8 568.5,366 506.8,368.6 501.5,373.1 492.8,372.6 489.4,370.8 489.4,365.3 488,362.8 488.5,374.4 496.4,390.1 508,402.2 522.9,409.8 529.9,418.5 540.7,439.7 550.6,432.7 590.2,424.7 611.6,431.3 619,425.5 648.9,395.5 653.7,396.3 659.5,383.8 660.3,378.7 652.1,346.9Z","sohag":"M653.7,396.3 648.9,395.5 619,425.5 611.6,431.3 590.2,424.7 550.6,432.7 540.7,439.7 553.7,455.2 558.9,459.1 592.7,502.2 610.6,495.3 621.7,504.2 664,448.3 663.5,432.9 653.2,400.6 653.7,396.3Z","qena":"M719,582.9 718.9,562.2 710.3,553.4 709.5,547.5 715.5,533.4 726.7,518.3 727,513.8 708.7,471.8 698.4,476.2 675.7,453.3 668.5,448.5 664,448.3 621.7,504.2 610.6,495.3 592.7,502.2 607,515.8 613.1,518.5 622.2,518.5 653.1,505.7 659,511.1 659.2,516.4 656.6,523.3 677.1,523.3 677.9,539.6 665.5,559.5 644.4,574.2 638.3,576.3 642.3,587.4 651.6,594.5 654.7,582.8 719,582.9Z","luxor":"M638.3,576.3 644.4,574.2 665.5,559.5 677.9,539.6 677.1,523.3 656.6,523.3 654,536.3 642.3,547.2 634.2,552.6 633.9,559.8 637.4,567.7 638.3,576.3Z","giza":"M213.7,362 321.5,361.8 337.7,339.8 371.9,325.9 400.3,306.2 414.6,278.3 416.3,264.1 422,237.5 480.6,188.4 491.5,181.6 518.3,180.1 526.4,205.9 533.8,205.9 535.7,212.2 533,217.8 535.3,222.8 533.8,228.8 585.7,245 590.8,177.2 576.4,175.2 554.5,176.7 539.9,175.6 540.7,172.1 539.7,162.1 535.1,155.5 535.4,145.5 534,143 522.2,134 517.5,135.9 515.6,135 512.7,128 509.4,127.8 509.5,123.3 502.9,124 498.9,128.9 459.9,161.4 399.1,194.9 330.1,262.6 252.6,279.5 213.7,362Z","menoufia":"M500.3,91.6 498.9,94.6 500.9,99.7 503,100.3 501.1,103.2 504.2,104.4 502.4,107.8 503.1,110.3 495.6,111.7 491,117.8 485.1,113.4 488.4,110.6 487.8,109 479.5,108.9 477,111.3 474.2,122.8 494.2,132.8 502.9,124 509.4,123.3 509.4,127.8 512.7,128 515.6,135 517.5,135.9 522,133.9 528.1,138.3 525,132.1 525.9,129.5 523.7,128.1 525.2,124.3 520.9,120.1 524.2,120.5 525.6,117.7 524.3,115.3 527.2,117.3 526.7,113.7 530.7,112.2 531.4,109.2 534.7,106.8 534.8,103.7 537.4,104.2 536.6,101.2 532.9,100.3 527.2,95.8 522.3,95.6 520.9,92.9 515.6,92.6 511.6,89.6 500.3,91.6Z","beheira":"M459.9,161.4 494.2,132.8 474.2,122.8 477,111.3 479.5,108.9 487.8,109 488.4,110.6 485.1,113.4 491,117.8 495.6,111.7 503.1,110.3 502.4,107.8 504.2,104.5 501.3,103.8 503,100.3 500.3,98.5 498.9,94.6 500.3,91.2 496.9,87.8 499.8,85.1 498.6,83.8 496.8,84.3 496.3,82.8 501,78.7 496.9,78.4 499.5,75.2 496.4,72.7 498.7,68.4 495.6,65 496.4,62.1 493.3,59.9 493.7,55.9 488.3,52 481.4,44.1 477,43.5 477.5,41.2 475.1,40 476.9,37.2 477,31.9 474.1,30.1 472.1,31.1 471,27.5 468.9,27 469.3,22.2 464.1,19.1 460.9,28 455.9,33.9 449.1,37.4 441.5,36.1 442,44 435.6,52.1 427.3,71.6 423.6,74.1 431.2,87.1 429,89.8 433.6,100.8 411.8,111.3 402.9,121 402.9,129.9 459.9,161.4Z","cairo":"M585.1,124.5 565,138.2 548.7,139.7 535.4,145.5 534.5,152.7 535.8,157.4 538.6,159.3 539.7,162.1 540.7,172.1 539.9,175.6 554.5,176.7 576.4,175.2 590.8,177.2 591,154.8 587.9,132.9 585.1,124.5Z","qalyubia":"M535.4,145.5 548.7,139.7 565,138.2 568.1,135.8 550,127.5 547.4,127.5 545.7,124.7 545.8,121.4 539.3,113.7 545.4,101.8 540.6,102.7 536.6,101.2 537.4,104.2 534.8,103.7 534.7,106.8 531.4,109.2 530.7,112.2 526.7,113.7 527.2,117.3 524.3,115.3 525.6,117.7 524.2,120.5 520.9,120.1 525.2,124.3 523.7,127.8 525.9,129.5 525.6,134.3 529.7,140.6 533.7,142.7 535.4,145.5Z","dakahlia":"M536.6,101.2 540.6,102.7 548.5,100.4 548,97.1 549.4,94.4 548,87.1 549.2,84.1 564.7,82.4 569.3,79.3 569.6,74.3 573.8,72.2 575.6,67.6 581.2,60.6 602.9,55.4 614.9,35.1 599.3,24.9 595,17.1 581.6,44.2 578.6,47.2 574,48.2 567.1,52.4 566.7,45.7 568.8,44.5 569.5,41.4 556.7,35.2 564,27.6 566.8,20.8 559.4,20.6 547.5,14.6 546.3,23.1 544,27.8 539.3,25.5 540.9,44.6 539.2,48.2 541.4,51.8 535.4,54.8 532.8,61.6 533.3,63 541.1,62.6 536,66.4 537.9,68.8 535.5,71.4 537.1,76.2 534.2,77.5 535.8,82 534.9,84.6 537.2,86.5 539.1,92.8 537.9,100 536.6,101.2ZM595.2,16.6 597.4,18.3 597.8,20.6 598.2,19.3 598.4,21.3 598.2,19.2 595.2,16.6Z","damietta":"M595,17.1 593.6,14.6 585.6,13.5 579.1,17.5 579.6,20.6 578,19.4 578.2,17.7 566.8,20.8 564,27.6 556.7,35.2 569.5,41.4 568.8,44.5 566.7,45.7 567.1,52.4 574,48.2 578.6,47.2 581.6,44.2 595,17.1Z","kafrelsheikh":"M535.4,54.8 541.4,51.8 539.2,48.2 540.9,44.6 539.3,25.5 544,27.8 546.3,23.1 547.5,14.6 544.8,13.2 527.2,7 521.3,6.9 514.7,9 513.8,8.1 478,19.9 470.8,19.9 466.5,17.7 464.5,18.8 466,21.3 469.3,22.2 468.9,27 471,27.5 472.1,31.1 474.1,30.1 477,31.9 476.9,37.2 475.1,40 477.5,41.2 477,43.5 478.5,44.6 480.7,43.6 484.2,46.2 488.3,52 493.7,55.9 493.5,60.2 499.7,65.5 505.5,64.5 508.7,65.4 510.3,63.3 518.3,63.3 520.9,57.3 520.1,53.7 527.9,55 530.3,52.5 533.8,53.1 535.4,54.8Z","portsaid":"M645.9,56 639.9,50.7 638,51.7 637.8,50.1 639.8,50.5 636.6,46.8 628,41.2 623.9,53.4 624.5,73.8 630,73.1 642.6,65.4 647.2,66.9 645.9,56ZM624.2,73.9 623,38.6 626.6,34.5 624.7,37 615.1,35.2 602.9,55.4 601.2,56.3 607.2,60.2 614,59.6 616.9,68.6 614.1,73.8 624.2,73.9ZM625.5,36.7 623.7,39.3 623.8,44.2 625.8,44.2 626.7,40.6 625.2,38.8 625.5,36.7Z","sharqia":"M614.1,73.8 616.9,68.6 614,59.6 607.2,60.2 601.2,56.3 581.2,60.6 575.6,67.6 573.8,72.2 569.6,74.3 569.3,79.3 564.7,82.4 549.2,84.1 548,87.1 549.4,94.4 548,97.1 548.8,99.7 545.4,101.8 539.3,113.7 545.8,121.4 545.7,124.7 547.4,127.5 550,127.5 568.1,135.8 585.1,124.5 581.5,109.3 577.6,105.4 577.9,103.4 588.7,104.5 601.7,103.8 605.3,105.6 609.2,104.6 613.8,97.5 614.1,73.8Z"};
+</script>
+<script>
+// Services demo: front-end only, fake sample data, college project. No payments, no server calls, nothing stored (bookings live in memory only).
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  // Direct Wikimedia CDN thumbnails (480px, pre-rendered). The old
+  // Special:FilePath links redirected and were rate-limited (429), so cards
+  // sat on blank boxes for a long time on slow connections.
+  const IM = {
+    giza: ['https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/500px-All_Gizah_Pyramids.jpg', 480, 319],
+    museum: ['https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/The_Egyptian_Museum.jpg/500px-The_Egyptian_Museum.jpg', 480, 309],
+    aswan: ['https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Aswan_Nile_R04.jpg/500px-Aswan_Nile_R04.jpg', 480, 638],
+    hurghada: ['https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Hurghada_snorkelling_-_Egypt_-_panoramio.jpg/500px-Hurghada_snorkelling_-_Egypt_-_panoramio.jpg', 480, 320],
+    karnak: ['https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Karnak_Khonsu_Temple_R01.jpg/500px-Karnak_Khonsu_Temple_R01.jpg', 480, 329],
+    abu: ['https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Templo_de_Rams%C3%A9s_II%2C_Abu_Simbel%2C_Egipto%2C_2022-04-02%2C_DD_74-76_HDR.jpg/500px-Templo_de_Rams%C3%A9s_II%2C_Abu_Simbel%2C_Egipto%2C_2022-04-02%2C_DD_74-76_HDR.jpg', 480, 279],
+    qaitbay: ['https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/QaitbeyCitadel.jpg/500px-QaitbeyCitadel.jpg', 480, 389],
+    siwa: ['https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Siwa_Oasis%2C_Sahara_Desert%2C_Egypt.jpg/500px-Siwa_Oasis%2C_Sahara_Desert%2C_Egypt.jpg', 480, 320],
+    sharm: ['https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Ras_Mohammed_-_panoramio.jpg/500px-Ras_Mohammed_-_panoramio.jpg', 480, 361],
+    dahab: ['https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Dahab_Blue_Hole.jpg/500px-Dahab_Blue_Hole.jpg', 480, 308],
+    khan: ['https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Khan_el-Khalili_2019.jpg/500px-Khan_el-Khalili_2019.jpg', 480, 417],
+    koshari: ['https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Egyptian_Koshari.jpg/500px-Egyptian_Koshari.jpg', 480, 320],
+    ful: ['https://upload.wikimedia.org/wikipedia/commons/b/bf/Ful_medames_%28arabic_meal%29.jpg', 480, 637],
+    shawarma: ['https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Shawarma-sandwich-01.jpg/500px-Shawarma-sandwich-01.jpg', 480, 320],
+    cruise: ['https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Flickr_-_vsbatista_-_City_of_blinding_lights.jpg/500px-Flickr_-_vsbatista_-_City_of_blinding_lights.jpg', 480, 320],
+    corolla: ['https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Toyota_Corolla_%28E180%29_sedan_facelift_1X7A0306.jpg/500px-Toyota_Corolla_%28E180%29_sedan_facelift_1X7A0306.jpg', 480, 270],
+    fortuner: ['https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Toyota_Fortuner_India.jpg/500px-Toyota_Fortuner_India.jpg', 480, 640],
+    hiace: ['https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Tunas_Rent_Toyota_HiAce_Commuter_%28H200%29_minibus_20210117.jpg/500px-Tunas_Rent_Toyota_HiAce_Commuter_%28H200%29_minibus_20210117.jpg', 480, 270]
+  };
+  const img = k => (IM[k] ? IM[k][0] : '');
+  const imw = k => (IM[k] ? IM[k][1] : 480);
+  const imh = k => (IM[k] ? IM[k][2] : 320);
+  const CITY = {
+    cairo: ['Cairo', 'القاهرة', 30.0444, 31.2357], giza: ['Giza', 'الجيزة', 29.9792, 31.1342], alex: ['Alexandria', 'الإسكندرية', 31.2001, 29.9187],
+    luxor: ['Luxor', 'الأقصر', 25.6872, 32.6396], aswan: ['Aswan', 'أسوان', 24.0889, 32.8998], abu: ['Abu Simbel', 'أبو سمبل', 22.3372, 31.6258],
+    hurghada: ['Hurghada', 'الغردقة', 27.2579, 33.8116], sharm: ['Sharm El-Sheikh', 'شرم الشيخ', 27.9158, 34.33], dahab: ['Dahab', 'دهب', 28.5091, 34.5135], siwa: ['Siwa', 'سيوة', 29.2032, 25.5195] };
+  const ROUTE = ['cairo', 'giza', 'alex', 'luxor', 'aswan', 'hurghada', 'sharm'];
+  let n = 0;
+  const R = (kind, city, im, rating, price, dur, tags, en, ar, den, dar, min, max) => ({ id: 'i' + (++n), kind, city, im, rating, price, dur, tags, en, ar, den, dar, min, max });
+  const D = [
+    R('tours','giza','giza',4.8,40,'6h','hist','Pyramids & Sphinx half day','الأهرامات وأبو الهول (نصف يوم)','Guided visit to the Giza plateau with photo stops.','زيارة مع مرشد لهضبة الجيزة ووقفات للتصوير.'),
+    R('tours','cairo','museum',4.7,35,'5h','hist cult','Egyptian Museum & Old Cairo','المتحف المصري والقاهرة القديمة','Mummies, treasures and the Coptic quarter.','المومياوات والكنوز وحي مصر القديمة.'),
+    R('tours','cairo','khan',4.6,20,'3h','cult food','Khan el-Khalili evening walk','جولة مسائية في خان الخليلي','Lanterns, spices and tea in the old bazaar.','فوانيس وتوابل وشاي في البازار القديم.'),
+    R('tours','cairo','cruise',4.4,28,'2h','cult food','Nile night cruise','رحلة نيلية ليلية','Dinner-time boat ride with city lights.','رحلة بالمركب وقت العشاء وأضواء المدينة.'),
+    R('tours','alex','qaitbay',4.5,30,'7h','hist','Alexandria: Qaitbay Citadel & Corniche','الإسكندرية: قلعة قايتباي والكورنيش','Day trip by the sea with a seafood stop.','رحلة يوم على البحر مع وقفة للسمك.'),
+    R('tours','luxor','karnak',4.9,45,'6h','hist','Karnak & Luxor temples','معابد الكرنك والأقصر','The biggest temple complex in Egypt, with a guide.','أكبر مجمع معابد في مصر مع مرشد.'),
+    R('tours','aswan','aswan',4.8,25,'3h','cult','Felucca sunset on the Nile','فلوكة وقت الغروب في أسوان','Sail past Elephantine Island at golden hour.','إبحار بجوار جزيرة الفنتين وقت الغروب.'),
+    R('tours','abu','abu',4.9,60,'10h','hist','Abu Simbel temples day trip','رحلة يوم لمعابد أبو سمبل','Early convoy from Aswan to Ramses II temple.','قافلة مبكرة من أسوان لمعبد رمسيس الثاني.'),
+    R('tours','hurghada','hurghada',4.6,55,'6h','sea adv','Red Sea snorkeling boat trip','رحلة غطس بالمركب في البحر الأحمر','Two reef stops, lunch on board.','وقفتين على الشعاب ووجبة على المركب.'),
+    R('tours','sharm','sharm',4.7,65,'8h','sea adv','Ras Mohammed National Park','محمية رأس محمد','Coral reefs and desert coast in one day.','شعاب مرجانية وساحل صحراوي في يوم.'),
+    R('tours','dahab','dahab',4.8,50,'5h','sea adv','Blue Hole snorkel & coast walk','غطس الجحر الأزرق وجولة ساحلية','Famous dive site with a beginner-friendly area.','موقع غطس مشهور مع منطقة للمبتدئين.'),
+    R('tours','siwa','siwa',4.7,70,'8h','adv cult','Siwa oasis & desert sunset','واحة سيوة وغروب الصحراء','Salt lakes, springs and dunes by 4x4.','بحيرات ملح وعيون كباري بسيارة دفع رباعي.'),
+    R('pk','giza','giza',4.7,85,'3d','hist cult','Student package: Cairo & Giza','باقة طلاب: القاهرة والجيزة','Guide, bus and entry tickets for student groups.','مرشد وأتوبيس وتذاكر دخول لمجموعات الطلبة.',15,40),
+    R('pk','luxor','karnak',4.8,210,'5d','hist','Researchers: Luxor & Aswan','باحثين: الأقصر وأسوان','Study visits to temples with an Egyptology guide.','زيارات علمية للمعابد مع مرشد متخصص.',5,20),
+    R('pk','alex','qaitbay',4.5,38,'1d','hist','Conference side trip: Alexandria','رحلة جانبية للمؤتمرات: الإسكندرية','One free day between sessions.','يوم حر بين جلسات المؤتمر.',10,50),
+    R('pk','hurghada','hurghada',4.6,95,'2d','sea','School trip: Red Sea','رحلة مدرسية: البحر الأحمر','Supervised snorkeling and beach day.','غطس تحت إشراف ويوم على الشاطئ.',20,45),
+    R('pk','abu','abu',4.9,240,'4d','hist','Archaeology study tour: Nubia','جولة دراسة آثار: النوبة','Aswan, Philae and Abu Simbel for small groups.','أسوان وفيلة وأبو سمبل لمجموعات صغيرة.',8,25),
+    R('pk','siwa','siwa',4.7,260,'4d','adv cult','Photography group: Siwa','مجموعة تصوير: سيوة','Dunes, oasis and star nights.','كثبان وواحة وليالي نجوم.',6,16),
+    R('pk','dahab','dahab',4.8,180,'3d','sea adv','Diving club: Dahab','نادي غوص: دهب','Three days of guided dives (sample).','ثلاثة أيام غوص مع مدرب (مثال).',6,18),
+    R('pk','aswan','aswan',4.8,300,'4d','cult','Family reunion Nile cruise','رحلة نيلية لتجمع عائلي','Large cabins, meals and stops at temples.','كبائن كبيرة ووجبات ووقفات عند المعابد.',10,30),
+    R('eat','cairo','koshari',4.7,4,'','food','Koshari Corner','ركن الكشري','Egypt\'s national dish, rice, lentils and spicy sauce.','طبق مصر الشعبي: أرز وعدس وصلصة حارة.'),
+    R('eat','cairo','ful',4.5,3,'','food','Ful & Ta\'amiya Breakfast','فطار فول وطعمية','Classic breakfast spot, open early.','مكان فطار كلاسيكي بيفتح بدري.'),
+    R('eat','cairo','shawarma',4.4,5,'','food','Shawarma House','بيت الشاورما','Quick bites and sandwiches.','سندوتشات وأكل سريع.'),
+    R('eat','cairo','khan',4.6,6,'','food cult','Lantern Cafe','كافيه الفانوس','Tea, shisha-free seating and desserts near the bazaar.','شاي وحلويات وقعدة هادية جنب البازار.'),
+    R('eat','alex','qaitbay',4.6,15,'','food','Corniche Seafood Grill','مشويات وسمك الكورنيش','Fresh fish grilled by the sea.','سمك طازج مشوي على البحر.'),
+    R('eat','luxor','karnak',4.5,12,'','food','Nile View Grills','مشويات على النيل','Mixed grill with a river view.','مشويات مشكلة بإطلالة على النيل.'),
+    R('eat','aswan','ful',4.8,10,'','food cult','Nubian House Lunch','غداء في بيت نوبي','Home-style Nubian dishes.','أكل نوبي بيتي.'),
+    R('eat','hurghada','hurghada',4.3,14,'','food sea','Marina Fish Place','سمك المارينا','Fish market style dinner.','عشاء على طريقة سوق السمك.'),
+    R('eat','dahab','dahab',4.6,8,'','food','Beach Cafe Dahab','كافيه شاطئ دهب','Smoothies and light food by the water.','عصاير وأكل خفيف جنب المية.'),
+    R('eat','siwa','siwa',4.5,7,'','food cult','Dates & Olive Cafe','كافيه البلح والزيتون','Local dates, olives and mint tea.','بلح وزيتون وشاي بالنعناع.'),
+    R('car','cairo','corolla',4.5,18,'','','Economy sedan','سيدان اقتصادية','4 seats, A/C, good for city trips.','4 مقاعد وتكييف، مناسبة للمدينة.'),
+    R('car','cairo','fortuner',4.7,32,'','','Family SUV','SUV عائلية','7 seats and space for luggage.','7 مقاعد ومساحة للشنط.'),
+    R('car','cairo','hiace',4.6,60,'','','14-seat minibus with driver','ميني باص 14 راكب مع سواق','For groups and airport transfers.','للمجموعات وتوصيل المطار.'),
+    R('car','alex','corolla',4.4,20,'','','Sedan for the coast','سيدان للساحل','Weekend rental in Alexandria.','إيجار نهاية الأسبوع في الإسكندرية.'),
+    R('car','luxor','fortuner',4.6,34,'','','SUV for west bank','SUV للبر الغربي','Temple day trips with a driver option.','رحلات المعابد مع اختيار سواق.'),
+    R('car','hurghada','hiace',4.5,65,'','','Minibus for Red Sea groups','ميني باص لمجموعات البحر الأحمر','Hotel pick-up and boat harbor runs.','توصيل من الفنادق للمراسي.'),
+    R('car','sharm','fortuner',4.6,35,'','','SUV for Sinai roads','SUV لطرق سيناء','Good for Ras Mohammed and Dahab.','مناسبة لرأس محمد ودهب.'),
+    R('car','aswan','corolla',4.3,19,'','','Sedan in Aswan','سيدان في أسوان','Short rentals around the city.','إيجار قصير داخل المدينة.')    ,
+    R('stay','cairo','museum',4.6,70,'','','Downtown Nile Hotel','فندق وسط البلد على النيل','Sample: rooms with breakfast, 5 minutes from the museum.','نموذج: غرف مع فطار، 5 دقايق من المتحف.'),
+    R('stay','cairo','khan',4.4,55,'','','Old Cairo Boutique Stay','بيت boutique في مصر القديمة','Sample: small rooms in a restored house near the bazaar.','نموذج: غرف صغيرة في بيت مرمم جنب البازار.'),
+    R('stay','giza','giza',4.7,85,'','','Pyramids View Hotel','فندق بإطلالة على الأهرامات','Sample: rooftop with a pyramid view, breakfast included.','نموذج: سطح بإطلالة على الهرم، والفطار شامل.'),
+    R('stay','alex','qaitbay',4.5,65,'','','Corniche Sea Hotel','فندق على كورنيش البحر','Sample: sea-facing rooms a short walk from the citadel.','نموذج: غرف على البحر ومشي قصير للقلعة.'),
+    R('stay','luxor','karnak',4.6,55,'','','Nile Temple Hotel','فندق معبد النيل','Sample: pool, Nile view, 10 minutes from Karnak.','نموذج: حمام سباحة وإطلالة على النيل، 10 دقايق من الكرنك.'),
+    R('stay','aswan','aswan',4.7,60,'','','Nubian Nile Lodge','لودج نوبي على النيل','Sample: Nubian-style rooms with a river terrace.','نموذج: غرف على الطراز النوبي وتراس على النهر.'),
+    R('stay','hurghada','hurghada',4.6,95,'','','Red Sea Beach Resort','منتجع شاطئ البحر الأحمر','Sample: all-inclusive, house reef in front.','نموذج: شامل كل حاجة، وشعاب قدام الفندق.'),
+    R('stay','sharm','sharm',4.7,110,'','','Naama Bay Resort','منتجع خليج نعمة','Sample: three pools and a private beach.','نموذج: 3 حمامات سباحة وشاطئ خاص.'),
+    R('stay','dahab','dahab',4.5,45,'','','Dahab Blue Hole Lodge','لودج الجحر الأزرق','Sample: simple rooms for divers, gear storage.','نموذج: غرف بسيطة للغطاسين ومكان للمعدات.'),
+    R('stay','siwa','siwa',4.8,50,'','','Siwa Oasis Eco-Lodge','إيكو لودج واحة سيوة','Sample: palm-built lodge, dinner under the stars.','نموذج: لودج مبني بالجريد وعشاء تحت النجوم.')
+
+  ];
+  const BYID = {}; D.forEach(d => BYID[d.id] = d);
+  const ADS = [
+    { im: 'khan', en: ['Lantern Cafe: free tea with any dessert', 'Fake offer, ad space example'], ar: ['كافيه الفانوس: شاي مجاني مع أي حلوى', 'عرض وهمي، مثال لمساحة إعلان'] },
+    { im: 'koshari', en: ['Koshari Corner: 2 for 1 on Fridays', 'Fake offer, ad space example'], ar: ['ركن الكشري: اشتري واحد والتاني هدية الجمعة', 'عرض وهمي، مثال لمساحة إعلان'] },
+    { im: 'cruise', en: ['Nile night cruise: 10% off groups', 'Fake offer, ad space example'], ar: ['رحلة النيل الليلية: خصم 10% للمجموعات', 'عرض وهمي، مثال لمساحة إعلان'] },
+    { im: 'hiace', en: ['Minibus rental: first day half price', 'Fake offer, ad space example'], ar: ['إيجار ميني باص: أول يوم بنص السعر', 'عرض وهمي، مثال لمساحة إعلان'] }
+  ];
+  const T = {
+    ar: { btn: '🧭 الخدمات', title: 'خدمات السياحة (نموذج)', close: '✕ إغلاق',
+      demo: 'نموذج تجريبي لمشروع جامعي. كل البيانات والأسعار والأسماء وهمية، ومفيش حجز أو دفع حقيقي.',
+      foot: 'Demo / مشروع كلية: واجهة فقط، مفيش حجز حقيقي ولا شركاء حقيقيين. الصور من Wikimedia Commons (ترخيص حر) وهي للتوضيح فقط. حدود المحافظات من geoBoundaries (ODbL).',
+      tabs: { tours: '🗺️ رحلات', trips: '🗓️ رحلات جاهزة', pk: '🎓 باقات المجموعات', eat: '🍽️ مطاعم وكافيهات', stay: '🏨 فنادق', car: '🚗 تأجير عربيات', map: '📍 الخريطة', plan: '🤖 مخطط الرحلة', mine: '🧾 حجوزاتي' },
+      book: 'احجز (تجريبي)', table: 'احجز طاولة (تجريبي)', name: 'الاسم', phone: 'رقم التليفون', date: 'التاريخ', people: 'عدد الأشخاص', note: 'ملاحظات (اختياري)',
+      confirm: 'تأكيد الحجز (تجريبي)', back: 'رجوع للقائمة', done: 'تم استلام طلبك (تجريبي)',
+      doneTxt: 'ده مجرد عرض لمشروع جامعي. مفيش حجز حقيقي اتعمل، ومفيش فلوس اتسحبت، ومفيش حد هيتصل بيك.',
+      ref: 'رقم تجريبي', sponsored: 'إعلان ممول (تجريبي)', adCta: 'اعرف أكتر (تجريبي)', from: 'من', per: 'للفرد', perDay: 'لليوم', perMeal: 'للوجبة',
+      min: 'الحد الأدنى', max: 'الحد الأقصى', persons: 'فرد', h: 'ساعات', d: 'أيام', time: 'الوقت', pickup: 'تاريخ الاستلام', ret: 'تاريخ التسليم', sample: 'مثال', cur: 'دولار',
+      search: 'ابحث بالاسم...', allCities: 'كل المدن', anyPrice: 'أي سعر', upTo: 'حتى', sortRate: 'الأعلى تقييماً', sortPrice: 'الأرخص', count: 'نتيجة', none: 'مفيش نتائج، جرب فلتر تاني.',
+      mapHint: 'اضغط على أي دبوس لعرض الخدمة وحجزها (تجريبي).', mapAll: 'كل الأنواع', mapFail: 'تعذر تحميل الخريطة. تأكد من الإنترنت.', view: 'عرض وحجز',
+      mineEmpty: 'لسه مفيش حجوزات. احجز أي خدمة (تجريبي) وهتظهر هنا. الحجوزات بتتمسح لما تقفل الصفحة.', clear: 'مسح الكل', remove: 'حذف', bookedFor: 'باسم', guests: 'أفراد',
+      planTitle: 'مخطط الرحلة التلقائي', days: 'عدد الأيام', city: 'المدينة', anyCity: 'كل مصر (مسار مقترح)', interests: 'الاهتمامات', build: 'اعمل لي خطة',
+      ints: { hist: 'آثار وتاريخ', sea: 'بحر وغطس', food: 'أكل', adv: 'مغامرة', cult: 'ثقافة' },
+      botHi: 'أنا بوت التخطيط (نموذج). هعمل لك جدول من البيانات التجريبية بس، مفيش ذكاء اصطناعي حقيقي هنا.',
+      youAsk: (d, c, i) => 'عايز خطة ' + d + ' يوم، ' + c + (i ? '، اهتمامات: ' + i : ''), botPlan: d => 'تمام! دي خطة ' + d + ' يوم (تجريبية):',
+      day: 'اليوم', morning: 'الصبح', lunch: 'الغدا', afternoon: 'بعد الضهر', evening: 'المساء', est: 'التكلفة التقديرية (وهمية) للفرد', bookIt: 'احجز (تجريبي)',
+      perNight: 'لليلة', checkin: 'تاريخ الوصول', checkout: 'تاريخ المغادرة', rooms: 'عدد الغرف', guestsN: 'عدد الأفراد',
+      tripDays: 'أيام', perPerson: 'للفرد', includes: 'الرحلة تشمل', details: 'التفاصيل', bookTrip: 'احجز الرحلة (تجريبي)', tripTitle: 'رحلات جاهزة يوم بيوم',
+      mapGov: 'المحافظات', mapSvc: 'الخدمات على الخريطة', govHint: 'دوس على أي محافظة تشوف حكايتها وأماكنها.', govList: 'كل المحافظات',
+      govCapital: 'العاصمة', govPlaces: 'أماكن تستاهل', govAsk: 'اسأل الحكواتي', govSvc: 'شوف الخدمات هنا', govNoSvc: 'مفيش خدمات مسجلة في المحافظة دي لسه',
+      regions: { greater: 'القاهرة الكبرى', delta: 'الدلتا', canal: 'القناة وسيناء', upper: 'الصعيد', desert: 'الصحاري والسواحل' } },
+    en: { btn: '🧭 Services', title: 'Tourism services (mock-up)', close: '✕ Close',
+      demo: 'Demo for a college project. All data, prices and names are fake. No real booking or payment.',
+      foot: 'Demo / college project: front-end only, no real bookings, no real partners. Photos from Wikimedia Commons (free licenses), illustrative only. Governorate boundaries from geoBoundaries (ODbL).',
+      tabs: { tours: '🗺️ Tours', trips: '🗓️ Ready tours', pk: '🎓 Group packages', eat: '🍽️ Food & cafes', stay: '🏨 Hotels', car: '🚗 Car rental', map: '📍 Map', plan: '🤖 Trip planner', mine: '🧾 My bookings' },
+      book: 'Book (demo)', table: 'Reserve a table (demo)', name: 'Name', phone: 'Phone number', date: 'Date', people: 'Number of people', note: 'Notes (optional)',
+      confirm: 'Confirm booking (demo)', back: 'Back to list', done: 'Request received (demo)',
+      doneTxt: 'This is only a college project mock-up. No real booking was made, no money was charged, and nobody will contact you.',
+      ref: 'Demo reference', sponsored: 'Sponsored (demo)', adCta: 'Learn more (demo)', from: 'from', per: 'per person', perDay: 'per day', perMeal: 'per meal',
+      min: 'Min', max: 'Max', persons: 'people', h: 'hours', d: 'days', time: 'Time', pickup: 'Pick-up date', ret: 'Return date', sample: 'sample', cur: 'USD',
+      search: 'Search by name...', allCities: 'All cities', anyPrice: 'Any price', upTo: 'Up to', sortRate: 'Top rated', sortPrice: 'Cheapest', count: 'results', none: 'No results, try other filters.',
+      mapHint: 'Tap a pin to see the service and book it (demo).', mapAll: 'All types', mapFail: 'Could not load the map. Check your connection.', view: 'View & book',
+      mineEmpty: 'No bookings yet. Book any service (demo) and it shows up here. Bookings are cleared when you close the page.', clear: 'Clear all', remove: 'Remove', bookedFor: 'for', guests: 'guests',
+      planTitle: 'Automatic trip planner', days: 'Days', city: 'City', anyCity: 'All Egypt (suggested route)', interests: 'Interests', build: 'Build my plan',
+      ints: { hist: 'History', sea: 'Sea & diving', food: 'Food', adv: 'Adventure', cult: 'Culture' },
+      botHi: 'I am the planner bot (mock-up). I build schedules from the sample data only, there is no real AI here.',
+      youAsk: (d, c, i) => 'I want a ' + d + '-day plan, ' + c + (i ? ', interests: ' + i : ''), botPlan: d => 'Done! Here is your ' + d + '-day plan (demo):',
+      day: 'Day', morning: 'Morning', lunch: 'Lunch', afternoon: 'Afternoon', evening: 'Evening', est: 'Estimated cost (fake) per person', bookIt: 'Book (demo)',
+      perNight: 'per night', checkin: 'Check-in', checkout: 'Check-out', rooms: 'Rooms', guestsN: 'Guests',
+      tripDays: 'days', perPerson: 'per person', includes: 'The tour includes', details: 'Details', bookTrip: 'Book this tour (demo)', tripTitle: 'Ready tours, day by day',
+      mapGov: 'Governorates', mapSvc: 'Services map', govHint: 'Tap a governorate to see its story and places.', govList: 'All governorates',
+      govCapital: 'Capital', govPlaces: 'Worth seeing', govAsk: 'Ask the guide', govSvc: 'Services here', govNoSvc: 'No services listed here yet',
+      regions: { greater: 'Greater Cairo', delta: 'Delta', canal: 'Canal & Sinai', upper: 'Upper Egypt', desert: 'Deserts & coast' } }
+  };
+  // ---------- governorates: interactive map ----------
+  const REGION = { cairo: 'greater', giza: 'greater', qalyubia: 'greater',
+    alexandria: 'delta', beheira: 'delta', kafrelsheikh: 'delta', gharbia: 'delta', menoufia: 'delta', dakahlia: 'delta', damietta: 'delta', sharqia: 'delta',
+    portsaid: 'canal', ismailia: 'canal', suez: 'canal', nsinai: 'canal', ssinai: 'canal',
+    benisuef: 'upper', fayoum: 'upper', minya: 'upper', asyut: 'upper', sohag: 'upper', qena: 'upper', luxor: 'upper', aswan: 'upper',
+    matrouh: 'desert', newvalley: 'desert', redsea: 'desert' };
+  const RCOLOR = { greater: '#d9a441', delta: '#8fb27a', canal: '#7fa8c9', upper: '#c98a5b', desert: '#dcc48f' };
+  const GOV = {
+    cairo: { city: 'cairo',
+      ar: { n: 'القاهرة', c: 'القاهرة', s: 'اتأسست سنة 969 على إيد الفاطميين، وفيها القاهرة الإسلامية والقبطية جنب بعض، وده اللي خلاها أكبر متحف مفتوح في الشرق.', p: ['خان الخليلي', 'قلعة صلاح الدين', 'المتحف المصري', 'شارع المعز'] },
+      en: { n: 'Cairo', c: 'Cairo', s: 'Founded by the Fatimids in 969, with Islamic and Coptic Cairo side by side, which makes it one of the richest open museums in the East.', p: ['Khan el-Khalili', 'Citadel of Saladin', 'Egyptian Museum', 'Al-Muizz Street'] } },
+    giza: { city: 'giza',
+      ar: { n: 'الجيزة', c: 'الجيزة', s: 'هضبة الأهرامات وأبو الهول، وأقدم هرم في التاريخ في سقارة، والمتحف المصري الكبير على بعد خطوات.', p: ['الهرم الأكبر', 'أبو الهول', 'سقارة', 'دهشور', 'المتحف المصري الكبير'] },
+      en: { n: 'Giza', c: 'Giza', s: 'The pyramid plateau and the Sphinx, the oldest pyramid in history at Saqqara, and the Grand Egyptian Museum a few steps away.', p: ['Great Pyramid', 'The Sphinx', 'Saqqara', 'Dahshur', 'Grand Egyptian Museum'] } },
+    alexandria: { city: 'alex',
+      ar: { n: 'الإسكندرية', c: 'الإسكندرية', s: 'أسسها الإسكندر الأكبر سنة 331 ق.م، وكانت عاصمة مصر في العصر البطلمي، وفيها منارة الإسكندرية اللي كانت من عجائب الدنيا السبع.', p: ['مكتبة الإسكندرية', 'قلعة قايتباي', 'الكورنيش', 'المسرح الروماني', 'حدائق المنتزه'] },
+      en: { n: 'Alexandria', c: 'Alexandria', s: 'Founded by Alexander the Great in 331 BC, capital of Ptolemaic Egypt, and home of the lighthouse that was one of the seven wonders.', p: ['Bibliotheca Alexandrina', 'Qaitbay Citadel', 'The Corniche', 'Roman Amphitheatre', 'Montazah Gardens'] } },
+    beheira: { city: '',
+      ar: { n: 'البحيرة', c: 'دمنهور', s: 'أرض الدلتا الغربية، وفيها رشيد اللي اتلقت فيها حجر رشيد سنة 1799، وأديرة وادي النطرون القديمة.', p: ['رشيد', 'وادي النطرون', 'بحيرة إدكو'] },
+      en: { n: 'Beheira', c: 'Damanhur', s: 'The western Delta, home of Rosetta where the Rosetta Stone was found in 1799, and of the old monasteries of Wadi El Natrun.', p: ['Rosetta (Rashid)', 'Wadi El Natrun', 'Lake Idku'] } },
+    kafrelsheikh: { city: '',
+      ar: { n: 'كفر الشيخ', c: 'كفر الشيخ', s: 'من محافظات شمال الدلتا، مشهورة بالصيد في بحيرة البرلس وبزراعة الأرز.', p: ['بحيرة البرلس', 'بلطيم', 'سيدي سالم'] },
+      en: { n: 'Kafr El Sheikh', c: 'Kafr El Sheikh', s: 'A northern Delta governorate known for fishing on Lake Burullus and for its rice fields.', p: ['Lake Burullus', 'Baltim', 'Sidi Salem'] } },
+    gharbia: { city: '',
+      ar: { n: 'الغربية', c: 'طنطا', s: 'قلب الدلتا، وطنطا فيها مقام السيد البدوي ومولدها الشهير اللي بيجمع ناس من كل مصر.', p: ['مسجد السيد البدوي', 'المحلة الكبرى', 'طنطا'] },
+      en: { n: 'Gharbia', c: 'Tanta', s: 'The heart of the Delta. Tanta holds the shrine of El-Sayed El-Badawi and its famous moulid draws people from all over Egypt.', p: ['El-Sayed El-Badawi Mosque', 'El-Mahalla El-Kubra', 'Tanta'] } },
+    menoufia: { city: '',
+      ar: { n: 'المنوفية', c: 'شبين الكوم', s: 'محافظة زراعية صغيرة في وسط الدلتا، أرض خضرا وقرى على الترع، وفيها مدينة السادات.', p: ['شبين الكوم', 'قويسنا', 'مدينة السادات'] },
+      en: { n: 'Menoufia', c: 'Shebin El Kom', s: 'A small farming governorate in the middle of the Delta, green fields and canal villages, with Sadat City on its edge.', p: ['Shebin El Kom', 'Quesna', 'Sadat City'] } },
+    qalyubia: { city: '',
+      ar: { n: 'القليوبية', c: 'بنها', s: 'بوابة الدلتا شمال القاهرة، وفيها قناطر الدلتا اللي بتقسم النيل لفرعي دمياط ورشيد.', p: ['قناطر الدلتا', 'بنها', 'شبين القناطر'] },
+      en: { n: 'Qalyubia', c: 'Banha', s: 'The gate to the Delta north of Cairo, where the Nile splits into the Damietta and Rosetta branches at the Delta Barrage.', p: ['Delta Barrage', 'Banha', 'Shebin El Qanater'] } },
+    sharqia: { city: '',
+      ar: { n: 'الشرقية', c: 'الزقازيق', s: 'فيها بوبسطة القديمة (تل بسطة) وتانيس، ومن قرى الشرقية خرج أحمد عرابي على الخديوي.', p: ['تل بسطة', 'صان الحجر (تانيس)', 'الزقازيق'] },
+      en: { n: 'Sharqia', c: 'Zagazig', s: 'Home of ancient Bubastis (Tell Basta) and Tanis, and the villages that produced Ahmed Orabi and his stand against the Khedive.', p: ['Tell Basta', 'San el-Hagar (Tanis)', 'Zagazig'] } },
+    dakahlia: { city: '',
+      ar: { n: 'الدقهلية', c: 'المنصورة', s: 'على فرع دمياط من النيل، والمنصورة اسمها محفور في تاريخ مصر بانتصار 1250 على الصليبيين.', p: ['المنصورة', 'طلخا', 'ميت غمر'] },
+      en: { n: 'Dakahlia', c: 'Mansoura', s: 'On the Damietta branch of the Nile. Mansoura carries the 1250 victory over the Crusaders in its name and its memory.', p: ['Mansoura', 'Talkha', 'Mit Ghamr'] } },
+    damietta: { city: '',
+      ar: { n: 'دمياط', c: 'دمياط', s: 'عند مصب فرع دمياط، مشهورة بصناعة الأثاث وبالحلويات، ورأس البر في آخرها.', p: ['رأس البر', 'سوق الأثاث', 'مصب النيل'] },
+      en: { n: 'Damietta', c: 'Damietta', s: 'At the mouth of the Damietta branch, famous for furniture workshops and sweets, with Ras El Bar at the tip.', p: ['Ras El Bar', 'Furniture market', 'Nile mouth'] } },
+    portsaid: { city: '',
+      ar: { n: 'بورسعيد', c: 'بورسعيد', s: 'اتأسست سنة 1859 مع حفر قناة السويس، وهي مدخل القناة من البحر المتوسط.', p: ['مدخل القناة', 'فنار بورسعيد', 'الممشى السياحي'] },
+      en: { n: 'Port Said', c: 'Port Said', s: 'Founded in 1859 with the digging of the Suez Canal, it is the canal entrance from the Mediterranean.', p: ['Canal entrance', 'Port Said lighthouse', 'The waterfront walk'] } },
+    ismailia: { city: '',
+      ar: { n: 'الإسماعيلية', c: 'الإسماعيلية', s: 'اتسمت على اسم الخديوي إسماعيل، وفيها بحيرة التمساح في نص القناة.', p: ['بحيرة التمساح', 'متحف قناة السويس', 'نادي القناة'] },
+      en: { n: 'Ismailia', c: 'Ismailia', s: 'Named after Khedive Ismail, it sits halfway along the canal beside Lake Timsah.', p: ['Lake Timsah', 'Suez Canal Museum', 'Canal Club'] } },
+    suez: { city: '',
+      ar: { n: 'السويس', c: 'السويس', s: 'مدخل القناة من البحر الأحمر، ومنها نفق أحمد حمدي اللي بيربط سيناء بالوادي.', p: ['نفق أحمد حمدي', 'ميناء السويس', 'عين السخنة'] },
+      en: { n: 'Suez', c: 'Suez', s: 'The canal entrance from the Red Sea, and the start of the Ahmed Hamdi tunnel that links Sinai to the mainland.', p: ['Ahmed Hamdi Tunnel', 'Suez port', 'Ain Sokhna'] } },
+    nsinai: { city: '',
+      ar: { n: 'شمال سيناء', c: 'العريش', s: 'ساحل المتوسط في سيناء: شواطئ طويلة وأرض بدوية وحياة قايمة على الرعي والصيد.', p: ['العريش', 'رفح', 'بئر العبد'] },
+      en: { n: 'North Sinai', c: 'El Arish', s: 'The Mediterranean coast of Sinai: long beaches, Bedouin life, herding and fishing.', p: ['El Arish', 'Rafah', 'Bir el-Abd'] } },
+    ssinai: { city: 'sharm',
+      ar: { n: 'جنوب سيناء', c: 'الطور', s: 'فيها شرم الشيخ ودهب وجبل موسى ودير سانت كاترين، وأحسن شعاب مرجانية في العالم.', p: ['شرم الشيخ', 'دهب', 'دير سانت كاترين', 'محمية رأس محمد', 'جبل موسى'] },
+      en: { n: 'South Sinai', c: 'El Tor', s: 'Sharm El-Sheikh, Dahab, Mount Sinai and St Catherine monastery, with some of the best coral reefs anywhere.', p: ['Sharm El-Sheikh', 'Dahab', 'St Catherine Monastery', 'Ras Mohammed', 'Mount Sinai'] } },
+    fayoum: { city: '',
+      ar: { n: 'الفيوم', c: 'الفيوم', s: 'من أقدم مناطق مصر الزراعية، فيها بحيرة قارون وشلالات وادي الريان، وبورتريهات الفيوم الشهيرة اللي بتحكي وشوش من ألفي سنة.', p: ['بحيرة قارون', 'وادي الريان', 'قرية تونس', 'كوم أوشيم'] },
+      en: { n: 'Fayoum', c: 'Fayoum', s: 'One of Egypt\u2019s oldest farming regions, with Lake Qarun, the Wadi El Rayan waterfalls, and the Fayoum portraits that keep faces from two thousand years ago.', p: ['Lake Qarun', 'Wadi El Rayan', 'Tunis village', 'Karanis'] } },
+    benisuef: { city: '',
+      ar: { n: 'بني سويف', c: 'بني سويف', s: 'في شمال الصعيد، وفيها هرم ميدوم اللي بيعتبر أول محاولة لهرم كامل.', p: ['هرم ميدوم', 'بني سويف', 'إهناسيا'] },
+      en: { n: 'Beni Suef', c: 'Beni Suef', s: 'In northern Upper Egypt, home of the Meidum pyramid, often called the first real attempt at a true pyramid.', p: ['Meidum pyramid', 'Beni Suef', 'Ihnasya'] } },
+    minya: { city: '',
+      ar: { n: 'المنيا', c: 'المنيا', s: 'فيها تل العمارنة عاصمة أخناتون، ومقابر بني حسن المنحوتة في الجبل.', p: ['تل العمارنة', 'بني حسن', 'ملوي'] },
+      en: { n: 'Minya', c: 'Minya', s: 'Home of Tell el-Amarna, Akhenaten\u2019s capital, and the rock-cut tombs of Beni Hassan.', p: ['Tell el-Amarna', 'Beni Hassan', 'Mallawi'] } },
+    asyut: { city: '',
+      ar: { n: 'أسيوط', c: 'أسيوط', s: 'مدينة قديمة اسمها القديم ليكوبوليس، وفيها قناطر أسيوط على النيل ودير المحرق.', p: ['قناطر أسيوط', 'دير المحرق', 'أسيوط'] },
+      en: { n: 'Asyut', c: 'Asyut', s: 'An ancient city known in Greek as Lycopolis, with the Asyut barrage on the Nile and the monastery of Deir el-Muharraq.', p: ['Asyut barrage', 'Deir el-Muharraq', 'Asyut'] } },
+    sohag: { city: '',
+      ar: { n: 'سوهاج', c: 'سوهاج', s: 'فيها أبيدوس ومعبد سيتي الأول، والأديرة البيضا والحمرا من أقدم أديرة مصر.', p: ['أبيدوس', 'الدير الأبيض', 'أخميم'] },
+      en: { n: 'Sohag', c: 'Sohag', s: 'Home of Abydos and the temple of Seti I, plus the White and Red monasteries, among Egypt\u2019s oldest.', p: ['Abydos', 'White Monastery', 'Akhmim'] } },
+    qena: { city: '',
+      ar: { n: 'قنا', c: 'قنا', s: 'فيها معبد دندرة للإلهة حتحور، وسقفه لسه محتفظ بالألوان والزخارف.', p: ['دندرة', 'قنا', 'نقادة'] },
+      en: { n: 'Qena', c: 'Qena', s: 'Home of the temple of Dendera, dedicated to Hathor, whose painted ceiling still keeps its colours.', p: ['Dendera', 'Qena', 'Naqada'] } },
+    luxor: { city: 'luxor',
+      ar: { n: 'الأقصر', c: 'الأقصر', s: 'أكبر متحف مفتوح في العالم: الكرنك ومعبد الأقصر في البر الشرقي، ووادي الملوك والمعابد الجنائزية في الغربي.', p: ['معبد الكرنك', 'معبد الأقصر', 'وادي الملوك', 'معبد حتشبسوت'] },
+      en: { n: 'Luxor', c: 'Luxor', s: 'The world\u2019s largest open-air museum: Karnak and Luxor temple on the east bank, the Valley of the Kings and the mortuary temples on the west.', p: ['Karnak Temple', 'Luxor Temple', 'Valley of the Kings', 'Hatshepsut Temple'] } },
+    aswan: { city: 'aswan',
+      ar: { n: 'أسوان', c: 'أسوان', s: 'بوابة مصر الجنوبية وأرض النوبة، فيها السد العالي ومعبد فيلة وأبو سمبل، وأحلى غروب على النيل.', p: ['معبد فيلة', 'السد العالي', 'أبو سمبل', 'القرية النوبية', 'معبد كوم أمبو'] },
+      en: { n: 'Aswan', c: 'Aswan', s: 'Egypt\u2019s southern gate and the land of Nubia: the High Dam, Philae and Abu Simbel, and the best sunset on the Nile.', p: ['Philae Temple', 'High Dam', 'Abu Simbel', 'Nubian village', 'Kom Ombo'] } },
+    redsea: { city: 'hurghada',
+      ar: { n: 'البحر الأحمر', c: 'الغردقة', s: 'حوالي ألف كيلومتر ساحل على البحر الأحمر: شعاب وجزر وشواطئ، والغطس هنا من أفضل حاجة في مصر.', p: ['الغردقة', 'الجونة', 'مرسى علم', 'جزيرة الجفتون'] },
+      en: { n: 'Red Sea', c: 'Hurghada', s: 'About a thousand kilometres of Red Sea coast: reefs, islands and beaches, and the best diving in Egypt.', p: ['Hurghada', 'El Gouna', 'Marsa Alam', 'Giftun Island'] } },
+    newvalley: { city: '',
+      ar: { n: 'الوادي الجديد', c: 'الخارجة', s: 'أكبر محافظة في مصر مساحة، واحات الخارجة والداخلة والفرافرة، والصحرا البيضا والسودا على بعد ساعات.', p: ['الخارجة', 'الداخلة', 'الصحرا البيضا', 'الفرافرة'] },
+      en: { n: 'New Valley', c: 'Kharga', s: 'Egypt\u2019s largest governorate by area: the Kharga, Dakhla and Farafra oases, with the White and Black deserts a few hours away.', p: ['Kharga', 'Dakhla', 'White Desert', 'Farafra'] } },
+    matrouh: { city: 'siwa',
+      ar: { n: 'مطروح', c: 'مرسى مطروح', s: 'ساحل المتوسط الغربي: شواطئ عجيبة ورمال بيضا، وفيها واحة سيوة بمعبد آمون وعيونها.', p: ['مرسى مطروح', 'شاطئ عجيبة', 'واحة سيوة', 'معبد آمون'] },
+      en: { n: 'Matrouh', c: 'Marsa Matrouh', s: 'The western Mediterranean coast: Agiba beach and white sand, plus Siwa oasis with the temple of Amun and its springs.', p: ['Marsa Matrouh', 'Agiba Beach', 'Siwa Oasis', 'Temple of Amun'] } }
+  };
+  const GOV_ORDER = Object.keys(GOV);
+  const REGION_ORDER = ['greater', 'delta', 'canal', 'upper', 'desert'];
+  // ---------- ready tours, day by day ----------
+  const TRIPS = [
+    { id: 'tr-cairo3', im: 'giza', city: 'cairo', price: 260, plan: [
+      { ar: { c: 'الجيزة', m: 'الأهرامات وأبو الهول', a: 'سقارة ودهشور', e: 'عشاء على النيل' }, en: { c: 'Giza', m: 'Pyramids and the Sphinx', a: 'Saqqara and Dahshur', e: 'Dinner on the Nile' } },
+      { ar: { c: 'القاهرة', m: 'المتحف المصري', a: 'مصر القديمة والكنيسة المعلقة', e: 'خان الخليلي بالليل' }, en: { c: 'Cairo', m: 'The Egyptian Museum', a: 'Old Cairo and the Hanging Church', e: 'Khan el-Khalili after dark' } },
+      { ar: { c: 'القاهرة', m: 'قلعة صلاح الدين', a: 'شارع المعز ومتحف الفن الإسلامي', e: 'وقت حر ورجوع' }, en: { c: 'Cairo', m: 'The Citadel of Saladin', a: 'Al-Muizz Street and the Islamic Art Museum', e: 'Free time and departure' } } ],
+      ar: { t: 'القاهرة والجيزة في 3 أيام', s: 'الأهرامات والمتحف والقاهرة القديمة على راحتك.', inc: ['مرشد', 'تذاكر الدخول', 'انتقالات', 'فطار'] },
+      en: { t: 'Cairo and Giza in 3 days', s: 'Pyramids, museum and the old city at an easy pace.', inc: ['Guide', 'Entry tickets', 'Transfers', 'Breakfast'] } },
+    { id: 'tr-nile5', im: 'karnak', city: 'luxor', price: 520, plan: [
+      { ar: { c: 'الأقصر', m: 'معبد الكرنك', a: 'معبد الأقصر', e: 'مشي على كورنيش النيل' }, en: { c: 'Luxor', m: 'Karnak Temple', a: 'Luxor Temple', e: 'Walk along the Nile corniche' } },
+      { ar: { c: 'الأقصر', m: 'وادي الملوك', a: 'معبد حتشبسوت', e: 'إبحار ناحية إسنا' }, en: { c: 'Luxor', m: 'Valley of the Kings', a: 'Hatshepsut Temple', e: 'Sail towards Esna' } },
+      { ar: { c: 'إدفو وكوم أمبو', m: 'معبد إدفو', a: 'معبد كوم أمبو', e: 'سهرة نوبية على المركب' }, en: { c: 'Edfu and Kom Ombo', m: 'Temple of Edfu', a: 'Kom Ombo temple', e: 'Nubian night on board' } },
+      { ar: { c: 'أسوان', m: 'معبد فيلة', a: 'السد العالي والمسلة الناقصة', e: 'فلوكة وقت الغروب' }, en: { c: 'Aswan', m: 'Philae Temple', a: 'High Dam and the unfinished obelisk', e: 'Felucca at sunset' } },
+      { ar: { c: 'أسوان', m: 'أبو سمبل', a: 'رجوع ووقت حر', e: 'السفر' }, en: { c: 'Aswan', m: 'Abu Simbel', a: 'Back and free time', e: 'Departure' } } ],
+      ar: { t: 'رحلة نيلية: الأقصر وأسوان 5 أيام', s: 'من الكرنك لفيلة على المركب، والمعابد في النص.', inc: ['مركب 5 نجوم', 'مرشد', 'تذاكر المعابد', 'وجبات كاملة'] },
+      en: { t: 'Nile cruise: Luxor to Aswan, 5 days', s: 'From Karnak to Philae on the water, with the temples in between.', inc: ['5-star boat', 'Guide', 'Temple tickets', 'Full board'] } },
+    { id: 'tr-alex2', im: 'qaitbay', city: 'alex', price: 150, plan: [
+      { ar: { c: 'الإسكندرية', m: 'مكتبة الإسكندرية', a: 'قلعة قايتباي', e: 'عشاء سمك على الكورنيش' }, en: { c: 'Alexandria', m: 'Bibliotheca Alexandrina', a: 'Qaitbay Citadel', e: 'Seafood dinner on the Corniche' } },
+      { ar: { c: 'الإسكندرية', m: 'المسرح الروماني وعمود السواري', a: 'حدائق المنتزه', e: 'القطر للرجوع' }, en: { c: 'Alexandria', m: 'Roman amphitheatre and Pompey\u2019s Pillar', a: 'Montazah Gardens', e: 'Train back' } } ],
+      ar: { t: 'ويك إند في الإسكندرية، يومين', s: 'بحر ومكتبة وقلعة في يومين.', inc: ['فندق ليلة', 'مرشد', 'تذاكر الدخول', 'فطار'] },
+      en: { t: 'Alexandria weekend, 2 days', s: 'Sea, library and citadel in two days.', inc: ['One hotel night', 'Guide', 'Entry tickets', 'Breakfast'] } },
+    { id: 'tr-red4', im: 'hurghada', city: 'hurghada', price: 380, plan: [
+      { ar: { c: 'الغردقة', m: 'وصول وتسكين', a: 'المارينا', e: 'عشاء على البحر' }, en: { c: 'Hurghada', m: 'Arrival and check-in', a: 'The marina', e: 'Dinner by the sea' } },
+      { ar: { c: 'الغردقة', m: 'مركب لجزيرة الجفتون', a: 'غطستين على الشعاب', e: 'وقت حر' }, en: { c: 'Hurghada', m: 'Boat to Giftun Island', a: 'Two reef dives', e: 'Free evening' } },
+      { ar: { c: 'الغردقة', m: 'أورانج باي وسنوركل', a: 'شاطئ وسباحة', e: 'السوق القديم' }, en: { c: 'Hurghada', m: 'Orange Bay snorkelling', a: 'Beach and swimming', e: 'Old town market' } },
+      { ar: { c: 'الغردقة', m: 'وقت حر', a: 'سفاري صحرا (اختياري)', e: 'السفر' }, en: { c: 'Hurghada', m: 'Free morning', a: 'Desert safari (optional)', e: 'Departure' } } ],
+      ar: { t: 'البحر الأحمر والغطس، 4 أيام', s: 'شعاب وجزر ومنطقة غطس للمبتدئين.', inc: ['فندق 4 ليالي', 'مركب غطس', 'معدات', 'وجبات'] },
+      en: { t: 'Red Sea diving, 4 days', s: 'Reefs, islands and a beginner-friendly dive site.', inc: ['4 hotel nights', 'Dive boat', 'Equipment', 'Meals'] } },
+    { id: 'tr-siwa3', im: 'siwa', city: 'siwa', price: 300, plan: [
+      { ar: { c: 'سيوة', m: 'الطريق من القاهرة', a: 'مدينة شالي القديمة', e: 'غروب على فطنس' }, en: { c: 'Siwa', m: 'Drive from Cairo', a: 'Old town of Shali', e: 'Sunset at Fatnas' } },
+      { ar: { c: 'سيوة', m: 'بحيرات الملح والعيون', a: 'الكثبان بسيارة دفع رباعي', e: 'عشاء في مخيم صحراوي' }, en: { c: 'Siwa', m: 'Salt lakes and springs', a: 'Dunes by 4x4', e: 'Dinner in a desert camp' } },
+      { ar: { c: 'سيوة', m: 'معبد آمون (معبد الوحي)', a: 'عين كليوباترا', e: 'الرجوع' }, en: { c: 'Siwa', m: 'Temple of the Oracle (Amun)', a: 'Cleopatra\u2019s spring', e: 'Drive back' } } ],
+      ar: { t: 'واحة سيوة، 3 أيام', s: 'ملح وعيون وكثبان ونجوم.', inc: ['إيكو لودج ليلتين', 'سيارة دفع رباعي', 'مرشد محلي', 'وجبات'] },
+      en: { t: 'Siwa oasis, 3 days', s: 'Salt, springs, dunes and stars.', inc: ['Two eco-lodge nights', '4x4', 'Local guide', 'Meals'] } },
+    { id: 'tr-grand8', im: 'museum', city: 'cairo', price: 900, plan: [
+      { ar: { c: 'القاهرة', m: 'وصول', a: 'خان الخليلي', e: 'عشاء على النيل' }, en: { c: 'Cairo', m: 'Arrival', a: 'Khan el-Khalili', e: 'Dinner on the Nile' } },
+      { ar: { c: 'الجيزة', m: 'الأهرامات وأبو الهول', a: 'المتحف المصري الكبير', e: 'وقت حر' }, en: { c: 'Giza', m: 'Pyramids and the Sphinx', a: 'Grand Egyptian Museum', e: 'Free evening' } },
+      { ar: { c: 'الأقصر', m: 'طيران للأقصر', a: 'الكرنك', e: 'معبد الأقصر' }, en: { c: 'Luxor', m: 'Fly to Luxor', a: 'Karnak', e: 'Luxor Temple' } },
+      { ar: { c: 'الأقصر', m: 'وادي الملوك', a: 'حتشبسوت', e: 'وقت حر' }, en: { c: 'Luxor', m: 'Valley of the Kings', a: 'Hatshepsut', e: 'Free evening' } },
+      { ar: { c: 'إدفو وكوم أمبو', m: 'معبد إدفو', a: 'كوم أمبو', e: 'الوصول لأسوان' }, en: { c: 'Edfu and Kom Ombo', m: 'Edfu temple', a: 'Kom Ombo', e: 'Arrive in Aswan' } },
+      { ar: { c: 'أسوان', m: 'فيلة', a: 'فلوكة وقرية نوبية', e: 'سوق أسوان' }, en: { c: 'Aswan', m: 'Philae', a: 'Felucca and a Nubian village', e: 'Aswan market' } },
+      { ar: { c: 'أسوان', m: 'أبو سمبل', a: 'طيران للقاهرة', e: 'وقت حر' }, en: { c: 'Aswan', m: 'Abu Simbel', a: 'Fly back to Cairo', e: 'Free evening' } },
+      { ar: { c: 'القاهرة', m: 'مصر القديمة', a: 'تسوق', e: 'السفر' }, en: { c: 'Cairo', m: 'Old Cairo', a: 'Shopping', e: 'Departure' } } ],
+      ar: { t: 'مصر كلها في 8 أيام', s: 'القاهرة والأقصر وأسوان في رحلة واحدة.', inc: ['فنادق 7 ليالي', 'طيران داخلي', 'مرشد', 'تذاكر المعابد'] },
+      en: { t: 'Grand Egypt in 8 days', s: 'Cairo, Luxor and Aswan in one trip.', inc: ['7 hotel nights', 'Domestic flights', 'Guide', 'Temple tickets'] } }
+  ];
+  const TRIPBY = {}; TRIPS.forEach(x => TRIPBY[x.id] = x);
+  const lang = () => (T[document.documentElement.lang] ? document.documentElement.lang : 'en');
+  const t = () => T[lang()];
+  const L = d => d[lang()], title = d => d[lang()], desc = d => d[lang() === 'ar' ? 'dar' : 'den'];
+  const cname = k => CITY[k][lang() === 'ar' ? 1 : 0];
+  let tab = 'tours', sel = null, selTrip = null, selGov = '', mapMode = 'gov', done = null, f = { q: '', city: '', price: 0, sort: 'rate' }, mapKind = '', map = null, bookings = [], chat = null, planOpt = { days: 3, city: '', ints: [] };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const fld = (id, label, type, extra) => '<label for="' + id + '">' + label + '</label><input id="' + id + '" type="' + (type || 'text') + '" ' + (extra || '') + '>';
+  const dur = d => d.dur ? (parseInt(d.dur) + ' ' + (d.dur.slice(-1) === 'h' ? t().h : t().d)) : '';
+  const priceTxt = d => { const x = t(); return x.from + ' ' + d.price + ' ' + x.cur + ' ' + (d.kind === 'car' ? x.perDay : d.kind === 'stay' ? x.perNight : d.kind === 'eat' ? x.perMeal : x.per); };
+  const pic = d => '<div class="pic"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" width="' + imw(d.im) + '" height="' + imh(d.im) + '" alt="' + esc(title(d)) + '" src="' + img(d.im) + '" data-img></div>';
+  const stars = r => '<span>⭐ ' + r.toFixed(1) + '</span>';
+  function card(d, btn) {
+    const x = t();
+    let m = '<span>📍 ' + esc(cname(d.city)) + '</span>' + stars(d.rating);
+    if (d.dur) m += '<span>⏱ ' + dur(d) + '</span>';
+    if (d.kind === 'pk') m += '<span>👥 ' + d.min + '-' + d.max + ' ' + x.persons + '</span>';
+    m += '<span>💲 ' + priceTxt(d) + '</span>';
+    return '<div class="card">' + pic(d) + '<span class="tag">' + x.sample + '</span><h3>' + esc(title(d)) + '</h3><p>' + esc(desc(d)) + '</p><div class="meta">' + m + '</div><button type="button" class="send" data-book="' + d.id + '">' + (btn || (d.kind === 'eat' ? x.table : x.book)) + '</button></div>';
+  }
+  function adCard(i) {
+    const a = ADS[i % ADS.length], l = lang();
+    return '<div class="card ad"><div class="pic"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" width="' + imw(a.im) + '" height="' + imh(a.im) + '" alt="" src="' + img(a.im) + '" data-img></div><span class="tag">' + t().sponsored + '</span><h3>' + esc(a[l][0]) + '</h3><p>' + esc(a[l][1]) + '</p><button type="button" class="x" data-ad>' + t().adCta + '</button></div>';
+  }
+  function form(d) {
+    const x = t(), kind = d.kind; let h = '<form id="svc-form" novalidate>';
+    h += fld('f-name', x.name, 'text', 'required autocomplete="off"') + fld('f-phone', x.phone, 'tel', 'inputmode="tel" autocomplete="off"');
+    if (kind === 'car') h += fld('f-d1', x.pickup, 'date') + fld('f-d2', x.ret, 'date');
+    else if (kind === 'stay') h += fld('f-d1', x.checkin, 'date') + fld('f-d2', x.checkout, 'date') + fld('f-n', x.rooms, 'number', 'min="1" max="6" value="1"') + fld('f-g', x.guestsN, 'number', 'min="1" max="20" value="2"');
+    else if (kind === 'trip') h += fld('f-d1', x.date, 'date') + fld('f-n', x.people, 'number', 'min="1" max="40" value="2"');
+    else h += fld('f-d1', x.date, 'date');
+    if (kind === 'eat') h += fld('f-time', x.time, 'time');
+    if (kind === 'pk') h += fld('f-n', x.people + ' (' + d.min + '-' + d.max + ')', 'number', 'min="' + d.min + '" max="' + d.max + '" value="' + d.min + '"');
+    else if (kind !== 'car' && kind !== 'stay' && kind !== 'trip') h += fld('f-n', x.people, 'number', 'min="1" max="20" value="2"');
+    return h + fld('f-note', x.note) + '<button type="submit" class="send">' + x.confirm + '</button><button type="button" class="x" data-back style="margin-top:.5rem">' + x.back + '</button></form>';
+  }
+  function filterBar() {
+    const x = t(), cities = [...new Set(D.filter(d => d.kind === tab).map(d => d.city))];
+    return '<div class="fbar"><input id="f-q" type="search" placeholder="' + x.search + '" value="' + esc(f.q) + '"><div class="frow"><select id="f-city"><option value="">' + x.allCities + '</option>' + cities.map(c => '<option value="' + c + '"' + (f.city === c ? ' selected' : '') + '>' + esc(cname(c)) + '</option>').join('') + '</select>' +
+      '<select id="f-price"><option value="0">' + x.anyPrice + '</option>' + (tab === 'eat' ? [5, 10, 15] : tab === 'car' ? [20, 35, 50] : tab === 'stay' ? [50, 80, 120] : tab === 'pk' ? [100, 200, 250] : [30, 50, 60]).map(p => '<option value="' + p + '"' + (f.price === p ? ' selected' : '') + '>' + x.upTo + ' ' + p + ' ' + x.cur + '</option>').join('') + '</select>' +
+      '<select id="f-sort"><option value="rate"' + (f.sort === 'rate' ? ' selected' : '') + '>' + x.sortRate + '</option><option value="price"' + (f.sort === 'price' ? ' selected' : '') + '>' + x.sortPrice + '</option></select></div><div class="cnt" id="f-cnt"></div></div><div id="svc-list"></div>';
+  }
+  function renderList() {
+    const x = t(), q = f.q.trim().toLowerCase();
+    let a = D.filter(d => d.kind === tab && (!f.city || d.city === f.city) && (!f.price || d.price <= f.price) && (!q || (d.en + ' ' + d.ar + ' ' + cname(d.city)).toLowerCase().includes(q)));
+    a.sort((p, r) => f.sort === 'price' ? p.price - r.price : r.rating - p.rating);
+    $('f-cnt').textContent = a.length + ' ' + x.count;
+    let h = '', k = 0;
+    a.forEach((d, i) => { if (i % 4 === 0) h += adCard(k++ + (tab === 'eat' ? 0 : 1)); h += card(d); });
+    if (!a.length) h = '<p class="none">' + x.none + '</p>';
+    $('svc-list').innerHTML = h;
+  }
+  // Leaflet loads only when the map tab is opened. Two CDNs and a hard timeout,
+  // so a slow or blocked CDN shows the error message instead of a blank panel.
+  const LF_CDN = ['https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/', 'https://unpkg.com/leaflet@1.9.4/dist/'];
+  function loadLeaflet(cb, fail) {
+    if (window.L) return cb();
+    let settled = false;
+    const done = fn => { if (settled) return; settled = true; clearTimeout(timer); fn(); };
+    const timer = setTimeout(() => done(fail), 12000);
+    if (!document.getElementById('lf-css')) {
+      const l = document.createElement('link'); l.id = 'lf-css'; l.rel = 'stylesheet'; l.href = LF_CDN[0] + 'leaflet.css';
+      l.onerror = () => { l.onerror = null; l.href = LF_CDN[1] + 'leaflet.css'; };
+      document.head.appendChild(l);
+    }
+    const tryAt = i => {
+      if (i >= LF_CDN.length) return done(fail);
+      const s = document.createElement('script'); s.src = LF_CDN[i] + 'leaflet.js'; s.async = true;
+      s.onload = () => done(cb); s.onerror = () => tryAt(i + 1);
+      document.head.appendChild(s);
+    };
+    tryAt(0);
+  }
+  function drawMap() {
+    const x = t();
+    loadLeaflet(() => {
+      const el = $('svc-map'); if (!el) return;
+      if (map) { map.remove(); map = null; }
+      map = window.L.map(el).setView([27.0, 31.0], 5);
+      window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+      const seen = {};
+      D.filter(d => !mapKind || d.kind === mapKind).forEach(d => {
+        const c = CITY[d.city], j = seen[d.city] = (seen[d.city] || 0) + 1, a = j * 1.9, r = 0.012 * Math.ceil(j / 6);
+        const m = window.L.marker([c[2] + Math.sin(a) * r * (j > 1 ? 1 : 0), c[3] + Math.cos(a) * r * (j > 1 ? 1 : 0)]).addTo(map);
+        m.bindPopup('<b>' + esc(title(d)) + '</b><br>' + esc(cname(d.city)) + ' · ⭐ ' + d.rating.toFixed(1) + '<br>' + priceTxt(d) + '<br><button type="button" class="send" data-book="' + d.id + '">' + x.view + '</button>');
+      });
+      setTimeout(() => map && map.invalidateSize(), 150);
+    }, () => { const el = $('svc-map'); if (el) el.textContent = x.mapFail; });
+  }
+  function mapView() {
+    const x = t(), kinds = ['', 'tours', 'trips', 'pk', 'eat', 'stay', 'car'], names = { '': x.mapAll, tours: x.tabs.tours, trips: x.tabs.trips, pk: x.tabs.pk, eat: x.tabs.eat, stay: x.tabs.stay, car: x.tabs.car };
+    const seg = '<div class="seg"><button type="button" data-mapmode="gov" class="' + (mapMode === 'gov' ? 'on' : '') + '">' + x.mapGov + '</button><button type="button" data-mapmode="svc" class="' + (mapMode === 'svc' ? 'on' : '') + '">' + x.mapSvc + '</button></div>';
+    if (mapMode === 'svc') return seg + '<p class="hint">' + x.mapHint + '</p><select id="map-kind">' + kinds.map(k => '<option value="' + k + '"' + (mapKind === k ? ' selected' : '') + '>' + names[k] + '</option>').join('') + '</select><div id="svc-map" class="svcmap"></div>';
+    return seg + govView();
+  }
+  function planForm() {
+    const x = t(), p = planOpt;
+    return '<div class="card"><h3>' + x.planTitle + '</h3><label for="p-days">' + x.days + '</label><select id="p-days">' + [1, 2, 3, 4, 5, 6, 7].map(i => '<option' + (p.days === i ? ' selected' : '') + '>' + i + '</option>').join('') + '</select>' +
+      '<label for="p-city">' + x.city + '</label><select id="p-city"><option value="">' + x.anyCity + '</option>' + Object.keys(CITY).filter(c => c !== 'abu').map(c => '<option value="' + c + '"' + (p.city === c ? ' selected' : '') + '>' + esc(cname(c)) + '</option>').join('') + '</select>' +
+      '<label>' + x.interests + '</label><div class="chips">' + Object.keys(x.ints).map(k => '<label class="chip"><input type="checkbox" value="' + k + '"' + (p.ints.includes(k) ? ' checked' : '') + '> ' + x.ints[k] + '</label>').join('') + '</div>' +
+      '<button type="button" class="send" data-plan>' + x.build + '</button></div><div id="plan-chat" class="planchat">' + (chat || '<div class="bub bot">🤖 ' + x.botHi + '</div>') + '</div>';
+  }
+  function buildPlan() {
+    const x = t(), days = +$('p-days').value, city = $('p-city').value, ints = [...document.querySelectorAll('.chips input:checked')].map(i => i.value);
+    planOpt = { days, city, ints };
+    const route = city ? [city] : ROUTE, used = {};
+    const score = d => ints.length ? ints.filter(i => d.tags.includes(i)).length : 0;
+    const pick = (kind, c, extra) => {
+      let a = D.filter(d => d.kind === kind && (c === 'cairo' ? ['cairo', 'giza'].includes(d.city) : d.city === c || (c === 'aswan' && kind === 'tours' && d.city === 'abu')));
+      if (!a.length) a = D.filter(d => d.kind === kind);
+      a.sort((p, q) => (used[p.id] || 0) - (used[q.id] || 0) || score(q) - score(p) || q.rating - p.rating);
+      const r = a[0]; used[r.id] = (used[r.id] || 0) + 1; return r;
+    };
+    let total = 0, h = '<div class="bub me">' + esc(x.youAsk(days, city ? cname(city) : x.anyCity, ints.map(i => x.ints[i]).join(', '))) + '</div><div class="bub bot">🤖 ' + x.botPlan(days) + '</div>';
+    const per = Math.max(1, Math.ceil(days / route.length));
+    for (let i = 0; i < days; i++) {
+      const c = route[Math.min(route.length - 1, Math.floor(i / per))];
+      const t1 = pick('tours', c), e = pick('eat', c), t2 = pick('tours', c);
+      total += t1.price + e.price + (t2.id !== t1.id ? t2.price : 0);
+      const row = (lbl, d) => '<li><b>' + lbl + ':</b> ' + esc(title(d)) + ' (' + d.price + ' ' + x.cur + ') <button type="button" class="x" data-book="' + d.id + '">' + x.bookIt + '</button></li>';
+      h += '<div class="bub bot"><b>' + x.day + ' ' + (i + 1) + ' · ' + esc(cname(c)) + '</b><ul>' + row(x.morning, t1) + row(x.lunch, e) + (t2.id !== t1.id ? row(x.evening, t2) : '') + '</ul></div>';
+    }
+    h += '<div class="bub bot">💲 ' + x.est + ': ~' + total + ' ' + x.cur + '</div>';
+    chat = h; $('plan-chat').innerHTML = h; $('plan-chat').lastElementChild.scrollIntoView({ block: 'nearest' });
+  }
+  function mineView() {
+    const x = t();
+    if (!bookings.length) return '<p class="none">' + x.mineEmpty + '</p>';
+    return '<button type="button" class="x" data-clear>' + x.clear + '</button>' + bookings.map((b, i) => '<div class="card"><span class="tag">DEMO-' + b.ref + '</span><h3>' + esc(b.title) + '</h3><div class="meta"><span>🧑 ' + x.bookedFor + ' ' + esc(b.name) + '</span>' + (b.date ? '<span>📅 ' + esc(b.date) + '</span>' : '') + (b.n ? '<span>👥 ' + esc(b.n) + ' ' + x.guests + '</span>' : '') + '</div><button type="button" class="x" data-rm="' + i + '">' + x.remove + '</button></div>').join('');
+  }
+  function render() {
+    const x = t(), b = $('svc-body'), root = $('svc');
+    if (map) { map.remove(); map = null; }
+    root.dir = lang() === 'ar' ? 'rtl' : 'ltr';
+    $('svc-title').textContent = x.title; $('svc-close').textContent = x.close; $('svc-demo').textContent = x.demo; $('svc-foot').textContent = x.foot;
+    $('svc-tabs').innerHTML = Object.keys(x.tabs).map(k => '<button type="button" data-tab="' + k + '" class="' + (k === tab ? 'on' : '') + '">' + x.tabs[k] + (k === 'mine' && bookings.length ? ' (' + bookings.length + ')' : '') + '</button>').join('');
+    if (done) { b.innerHTML = '<div class="ok"><strong>✅ ' + x.done + '</strong><p>' + x.doneTxt + '</p><p>' + x.ref + ': DEMO-' + done + '</p></div><button type="button" class="x" data-back>' + x.back + '</button>' + adCard(0); return; }
+    if (sel) { b.innerHTML = '<div class="card">' + pic(sel) + '<h3>' + esc(title(sel)) + '</h3><p>' + esc(desc(sel)) + '</p><div class="meta"><span>📍 ' + esc(cname(sel.city)) + '</span>' + stars(sel.rating) + '<span>💲 ' + priceTxt(sel) + '</span></div></div>' + form(sel); return; }
+    if (tab === 'trips') { b.innerHTML = selTrip ? tripDetail(selTrip) : tripList(); return; }
+    if (tab === 'map') { b.innerHTML = mapView(); if (mapMode === 'svc') drawMap(); return; }
+    if (tab === 'plan') { b.innerHTML = planForm(); return; }
+    if (tab === 'mine') { b.innerHTML = mineView(); return; }
+    b.innerHTML = filterBar(); renderList();
+  }
+  // ---------- governorate map (added) ----------
+  function govOf(k) { return GOV[k] ? (GOV[k][lang()] || GOV[k].en) : null; }
+  function govSvg() {
+    const paths = GOV_ORDER.filter(k => window.GOVGEO && window.GOVGEO[k]).map(k => {
+      const g = GOV[k][lang()] || GOV[k].en, on = selGov === k;
+      return '<path d="' + window.GOVGEO[k] + '" data-gov="' + k + '" class="' + (on ? 'on' : '') + '" fill="' + RCOLOR[REGION[k]] + '" role="button" tabindex="0" aria-label="' + esc(g.n) + '"></path>';
+    }).join('');
+    return '<div class="govwrap"><svg viewBox="' + (window.GOVVB || '0 0 1000 890') + '" role="group" aria-label="Egypt governorates">' + paths + '</svg></div>';
+  }
+  function govPanel() {
+    const x = t();
+    if (!selGov || !GOV[selGov]) return '<p class="hint">' + x.govHint + '</p>';
+    const g = govOf(selGov), gov = GOV[selGov];
+    let h = '<div class="card govcard"><span class="tag" style="background:' + RCOLOR[REGION[selGov]] + ';color:#2b2118">' + x.regions[REGION[selGov]] + '</span><h3>' + esc(g.n) + '</h3><div class="meta"><span>🏛 ' + x.govCapital + ': ' + esc(g.c) + '</span></div><p>' + esc(g.s) + '</p>';
+    h += '<p class="small"><b>' + x.govPlaces + ':</b></p><div class="chips">' + g.p.map(pl => '<button type="button" class="chip" data-ask="' + esc(pl) + '">🗣 ' + esc(pl) + '</button>').join('') + '</div>';
+    h += gov.city ? '<button type="button" class="send" data-govsvc="' + selGov + '">' + x.govSvc + ' · ' + esc(cname(gov.city)) + '</button>' : '<p class="small" style="opacity:.7">' + x.govNoSvc + '</p>';
+    return h + '</div>';
+  }
+  function govView() {
+    const x = t();
+    const legend = REGION_ORDER.map(r => '<span><i style="background:' + RCOLOR[r] + '"></i>' + x.regions[r] + '</span>').join('');
+    const list = GOV_ORDER.map(k => { const g = GOV[k][lang()] || GOV[k].en; return '<button type="button" data-gov="' + k + '" class="' + (selGov === k ? 'on' : '') + '">' + esc(g.n) + '</button>'; }).join('');
+    return govSvg() + '<div class="legend">' + legend + '</div>' + govPanel() + '<p class="small"><b>' + x.govList + '</b></p><div class="govlist">' + list + '</div>';
+  }
+
+  // ---------- ready tours, day by day (added) ----------
+  function tripList() {
+    const x = t(), l = lang();
+    return '<p class="hint">' + x.tripTitle + '</p>' + TRIPS.map(tr => {
+      const d = tr[l] || tr.en;
+      return '<div class="card"><div class="pic"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="' + img(tr.im) + '"></div><span class="tag">' + x.sample + '</span><h3>' + esc(d.t) + '</h3><p>' + esc(d.s) + '</p><div class="meta"><span>🗓 ' + tr.plan.length + ' ' + x.tripDays + '</span><span>💲 ' + tr.price + ' ' + x.cur + ' ' + x.perPerson + '</span><span>📍 ' + esc(cname(tr.city)) + '</span></div><button type="button" class="send" data-trip="' + tr.id + '">' + x.details + '</button></div>';
+    }).join('');
+  }
+  function tripDetail(tr) {
+    const x = t(), l = lang(), d = tr[l] || tr.en;
+    let h = '<div class="card"><div class="pic"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="' + img(tr.im) + '"></div><span class="tag">' + x.sample + '</span><h3>' + esc(d.t) + '</h3><p>' + esc(d.s) + '</p><div class="meta"><span>🗓 ' + tr.plan.length + ' ' + x.tripDays + '</span><span>💲 ' + tr.price + ' ' + x.cur + ' ' + x.perPerson + '</span></div>';
+    h += tr.plan.map((day, i) => { const dd = day[l] || day.en; return '<div class="tday"><b>' + x.day + ' ' + (i + 1) + ' · ' + esc(dd.c) + '</b><ul><li><b>' + x.morning + ':</b> ' + esc(dd.m) + '</li><li><b>' + x.afternoon + ':</b> ' + esc(dd.a) + '</li><li><b>' + x.evening + ':</b> ' + esc(dd.e) + '</li></ul></div>'; }).join('');
+    h += '<p class="small"><b>' + x.includes + ':</b> ' + esc((d.inc || []).join(' · ')) + '</p>';
+    h += '<button type="button" class="send" data-booktrip="' + tr.id + '">' + x.bookTrip + '</button><button type="button" class="x" data-back style="margin-top:.5rem">' + x.back + '</button></div>';
+    return h;
+  }
+  function askGuide(q) {
+    close();
+    try { window.dispatchEvent(new CustomEvent('ask-guide', { detail: { q: q } })); } catch (e) {}
+  }
+  function open() { $('svc').hidden = false; document.body.style.overflow = 'hidden'; render(); $('svc').scrollTop = 0; }
+  function close() { $('svc').hidden = true; document.body.style.overflow = ''; sel = null; selTrip = null; done = null; if (map) { map.remove(); map = null; } }
+  const mount = document.querySelector('.tools');
+  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'svc-btn'; btn.id = 'svc-open';
+  mount.insertBefore(btn, mount.firstChild);
+  const setBtn = () => { btn.textContent = t().btn; };
+  setBtn();
+  btn.addEventListener('click', open);
+  $('svc-close').addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('svc').hidden) close(); });
+  $('lang').addEventListener('change', () => { chat = null; setBtn(); if (!$('svc').hidden) render(); });
+  $('svc').addEventListener('error', e => { if (e.target.dataset && e.target.dataset.img !== undefined) e.target.parentNode.classList.add('noimg'); }, true);
+  $('svc').addEventListener('input', e => { if (e.target.id === 'f-q') { f.q = e.target.value; renderList(); } });
+  $('svc').addEventListener('change', e => {
+    const id = e.target.id;
+    if (id === 'f-city') { f.city = e.target.value; renderList(); }
+    else if (id === 'f-price') { f.price = +e.target.value; renderList(); }
+    else if (id === 'f-sort') { f.sort = e.target.value; renderList(); }
+    else if (id === 'map-kind') { mapKind = e.target.value; drawMap(); }
+  });
+  $('svc').addEventListener('click', e => {
+    const el = e.target.closest('button'); if (!el) return;
+    if (el.dataset.tab) { tab = el.dataset.tab; sel = null; done = null; f = { q: '', city: '', price: 0, sort: 'rate' }; render(); $('svc').scrollTop = 0; }
+    else if (el.dataset.book) { sel = BYID[el.dataset.book]; render(); $('svc').scrollTop = 0; }
+    else if (el.dataset.back !== undefined) { sel = null; done = null; render(); }
+    else if (el.dataset.ad !== undefined) { done = String(Math.floor(1000 + Math.random() * 9000)); sel = null; render(); $('svc').scrollTop = 0; }
+    else if (el.dataset.plan !== undefined) buildPlan();
+    else if (el.dataset.trip) { selTrip = TRIPBY[el.dataset.trip]; sel = null; done = null; render(); $('svc').scrollTop = 0; }
+    else if (el.dataset.booktrip) { const tr = TRIPBY[el.dataset.booktrip]; if (tr) { selTrip = null; sel = { id: tr.id, kind: 'trip', city: tr.city, im: tr.im, rating: 5, price: tr.price, dur: '', tags: '', en: tr.en.t, ar: tr.ar.t, den: tr.en.s, dar: tr.ar.s }; render(); $('svc').scrollTop = 0; } }
+    else if (el.dataset.mapmode) { mapMode = el.dataset.mapmode; render(); }
+    else if (el.dataset.ask) { askGuide(el.dataset.ask); }
+    else if (el.dataset.govsvc) { const g = GOV[el.dataset.govsvc]; if (g && g.city) { tab = 'tours'; sel = null; done = null; selTrip = null; f = { q: '', city: g.city, price: 0, sort: 'rate' }; render(); $('svc').scrollTop = 0; } }
+    else if (el.dataset.rm !== undefined) { bookings.splice(+el.dataset.rm, 1); render(); }
+    else if (el.dataset.clear !== undefined) { bookings = []; render(); }
+  });
+  // The governorate map: SVG paths and the governorate list share one selector.
+  $('svc').addEventListener('click', e => {
+    const p = e.target.closest ? e.target.closest('[data-gov]') : null;
+    if (!p) return;
+    selGov = p.getAttribute('data-gov');
+    render();
+  });
+  $('svc').addEventListener('submit', e => {
+    e.preventDefault();
+    const nm = $('f-name').value.trim(); if (!nm) { $('f-name').focus(); return; }
+    done = String(Math.floor(1000 + Math.random() * 9000));
+    const g = id => ($(id) ? $(id).value : '');
+    bookings.unshift({ ref: done, title: title(sel), name: nm, date: g('f-d1') + (g('f-d2') ? ' → ' + g('f-d2') : ''), n: g('f-n') });
+    sel = null; render(); $('svc').scrollTop = 0;
+  });
+})();
+</script>
+</body>
+</html>
