@@ -624,6 +624,35 @@ keyTitle: 'Eigener Gemini-Schlüssel (optional)',
   }
   function clearImage() { state.image = null; $('preview').hidden = true; $('preview-img').removeAttribute('src'); }
 
+
+  // ---------- link a chat answer to the page that covers it ----------
+  function pageIndex() {
+    if (window.__PAGE_INDEX) return window.__PAGE_INDEX;
+    const out = [];
+    Object.keys(LMS).forEach(g => LMS[g].forEach(a => out.push({ href: 'landmarks/' + a[0] + '.html', label: a[1], names: [a[1], a[2]] })));
+    return (window.__PAGE_INDEX = out);
+  }
+  function pageLinks(text) {
+    const t = (text || '').toLowerCase(), seen = {};
+    const hits = pageIndex().filter(p => p.names.some(n => n && n.length > 2 && t.indexOf(n.toLowerCase()) >= 0)).filter(p => (seen[p.href] ? false : (seen[p.href] = 1)));
+    if (!hits.length) {
+      const k = Object.keys(GOV).find(k => { const g = GOV[k]; return [g.ar && g.ar.n, g.en && g.en.n].some(n => n && n.length > 3 && t.indexOf(n.toLowerCase()) >= 0); });
+      if (!k) return null;
+      hits.push({ href: 'governorates/' + k + '.html', label: (GOV[k].ar || {}).n || (GOV[k].en || {}).n });
+    }
+    const box = document.createElement('div');
+    box.className = 'chips';
+    box.style.marginTop = '.5rem';
+    hits.slice(0, 3).forEach(h => {
+      const a = document.createElement('a');
+      a.className = 'chip';
+      a.style.cssText = 'text-decoration:none;color:#7a4b1e';
+      a.href = h.href;
+      a.textContent = '📄 ' + h.label;
+      box.appendChild(a);
+    });
+    return box;
+  }
   // ---------- send ----------
   function updateCounter() { $('counter').textContent = tr('counter', { n: input.value.length, max: state.maxText }); }
   function autosize() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; }
@@ -644,7 +673,8 @@ keyTitle: 'Eigener Gemini-Schlüssel (optional)',
       $('typing') && $('typing').remove();
       state.history.push({ role: 'user', text: text || tr('photoAttached') }, { role: 'model', text: reply });
       state.history = state.history.slice(-24);
-      addMsg('guide', reply);
+      const replyEl = addMsg('guide', reply);
+      const pl = pageLinks(reply); if (pl && replyEl) replyEl.appendChild(pl);
     } catch (e) {
       $('typing') && $('typing').remove();
       const map = { rate_limited: 'errRate', bad_key: 'errKey', model: 'errModel', blocked: 'errBlocked', network: 'errNetwork', no_key: 'errNoKey', proxy_down: 'errNetwork' };
