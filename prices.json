@@ -1,0 +1,337 @@
+{
+ "updated": "2026-12-09",
+ "note": "Prices are USD guide prices. rates = units of each currency per 1 USD.",
+ "rates": {
+  "EGP": 54,
+  "EUR": 0.92,
+  "SAR": 3.75
+ },
+ "items": [
+  {
+   "key": "Pyramids & Sphinx half day",
+   "kind": "tours",
+   "ar": "الأهرامات وأبو الهول (نصف يوم)",
+   "price": 50
+  },
+  {
+   "key": "Egyptian Museum & Old Cairo",
+   "kind": "tours",
+   "ar": "المتحف المصري والقاهرة القديمة",
+   "price": 45
+  },
+  {
+   "key": "Khan el-Khalili evening walk",
+   "kind": "tours",
+   "ar": "جولة مسائية في خان الخليلي",
+   "price": 25
+  },
+  {
+   "key": "Nile night cruise",
+   "kind": "tours",
+   "ar": "رحلة نيلية ليلية",
+   "price": 35
+  },
+  {
+   "key": "Alexandria: Qaitbay Citadel & Corniche",
+   "kind": "tours",
+   "ar": "الإسكندرية: قلعة قايتباي والكورنيش",
+   "price": 40
+  },
+  {
+   "key": "Karnak & Luxor temples",
+   "kind": "tours",
+   "ar": "معابد الكرنك والأقصر",
+   "price": 60
+  },
+  {
+   "key": "Felucca sunset on the Nile",
+   "kind": "tours",
+   "ar": "فلوكة وقت الغروب في أسوان",
+   "price": 18
+  },
+  {
+   "key": "Abu Simbel temples day trip",
+   "kind": "tours",
+   "ar": "رحلة يوم لمعابد أبو سمبل",
+   "price": 85
+  },
+  {
+   "key": "Red Sea snorkeling boat trip",
+   "kind": "tours",
+   "ar": "رحلة غطس بالمركب في البحر الأحمر",
+   "price": 40
+  },
+  {
+   "key": "Ras Mohammed National Park",
+   "kind": "tours",
+   "ar": "محمية رأس محمد",
+   "price": 70
+  },
+  {
+   "key": "Blue Hole snorkel & coast walk",
+   "kind": "tours",
+   "ar": "غطس الجحر الأزرق وجولة ساحلية",
+   "price": 45
+  },
+  {
+   "key": "Siwa oasis & desert sunset",
+   "kind": "tours",
+   "ar": "واحة سيوة وغروب الصحراء",
+   "price": 60
+  },
+  {
+   "key": "Student package: Cairo & Giza",
+   "kind": "pk",
+   "ar": "باقة طلاب: القاهرة والجيزة",
+   "price": 220
+  },
+  {
+   "key": "Researchers: Luxor & Aswan",
+   "kind": "pk",
+   "ar": "باحثين: الأقصر وأسوان",
+   "price": 480
+  },
+  {
+   "key": "Conference side trip: Alexandria",
+   "kind": "pk",
+   "ar": "رحلة جانبية للمؤتمرات: الإسكندرية",
+   "price": 55
+  },
+  {
+   "key": "School trip: Red Sea",
+   "kind": "pk",
+   "ar": "رحلة مدرسية: البحر الأحمر",
+   "price": 130
+  },
+  {
+   "key": "Archaeology study tour: Nubia",
+   "kind": "pk",
+   "ar": "جولة دراسة آثار: النوبة",
+   "price": 420
+  },
+  {
+   "key": "Photography group: Siwa",
+   "kind": "pk",
+   "ar": "مجموعة تصوير: سيوة",
+   "price": 380
+  },
+  {
+   "key": "Diving club: Dahab",
+   "kind": "pk",
+   "ar": "نادي غوص: دهب",
+   "price": 270
+  },
+  {
+   "key": "Family reunion Nile cruise",
+   "kind": "pk",
+   "ar": "رحلة نيلية لتجمع عائلي",
+   "price": 400
+  },
+  {
+   "key": "Koshari Corner",
+   "kind": "eat",
+   "ar": "ركن الكشري",
+   "price": 2
+  },
+  {
+   "key": "Ful & Ta'amiya Breakfast",
+   "kind": "eat",
+   "ar": "فطار فول وطعمية",
+   "price": 2
+  },
+  {
+   "key": "Shawarma House",
+   "kind": "eat",
+   "ar": "بيت الشاورما",
+   "price": 4
+  },
+  {
+   "key": "Lantern Cafe",
+   "kind": "eat",
+   "ar": "كافيه الفانوس",
+   "price": 8
+  },
+  {
+   "key": "Corniche Seafood Grill",
+   "kind": "eat",
+   "ar": "مشويات وسمك الكورنيش",
+   "price": 22
+  },
+  {
+   "key": "Nile View Grills",
+   "kind": "eat",
+   "ar": "مشويات على النيل",
+   "price": 15
+  },
+  {
+   "key": "Nubian House Lunch",
+   "kind": "eat",
+   "ar": "غداء في بيت نوبي",
+   "price": 12
+  },
+  {
+   "key": "Marina Fish Place",
+   "kind": "eat",
+   "ar": "سمك المارينا",
+   "price": 18
+  },
+  {
+   "key": "Beach Cafe Dahab",
+   "kind": "eat",
+   "ar": "كافيه شاطئ دهب",
+   "price": 9
+  },
+  {
+   "key": "Dates & Olive Cafe",
+   "kind": "eat",
+   "ar": "كافيه البلح والزيتون",
+   "price": 5
+  },
+  {
+   "key": "Economy sedan",
+   "kind": "car",
+   "ar": "سيدان اقتصادية",
+   "price": 35
+  },
+  {
+   "key": "Family SUV",
+   "kind": "car",
+   "ar": "SUV عائلية",
+   "price": 70
+  },
+  {
+   "key": "14-seat minibus with driver",
+   "kind": "car",
+   "ar": "ميني باص 14 راكب مع سواق",
+   "price": 120
+  },
+  {
+   "key": "Sedan for the coast",
+   "kind": "car",
+   "ar": "سيدان للساحل",
+   "price": 35
+  },
+  {
+   "key": "SUV for west bank",
+   "kind": "car",
+   "ar": "SUV للبر الغربي",
+   "price": 65
+  },
+  {
+   "key": "Minibus for Red Sea groups",
+   "kind": "car",
+   "ar": "ميني باص لمجموعات البحر الأحمر",
+   "price": 110
+  },
+  {
+   "key": "SUV for Sinai roads",
+   "kind": "car",
+   "ar": "SUV لطرق سيناء",
+   "price": 70
+  },
+  {
+   "key": "Sedan in Aswan",
+   "kind": "car",
+   "ar": "سيدان في أسوان",
+   "price": 35
+  },
+  {
+   "key": "Downtown Nile Hotel",
+   "kind": "stay",
+   "ar": "فندق وسط البلد على النيل",
+   "price": 90
+  },
+  {
+   "key": "Old Cairo Boutique Stay",
+   "kind": "stay",
+   "ar": "بيت boutique في مصر القديمة",
+   "price": 60
+  },
+  {
+   "key": "Pyramids View Hotel",
+   "kind": "stay",
+   "ar": "فندق بإطلالة على الأهرامات",
+   "price": 95
+  },
+  {
+   "key": "Corniche Sea Hotel",
+   "kind": "stay",
+   "ar": "فندق على كورنيش البحر",
+   "price": 75
+  },
+  {
+   "key": "Nile Temple Hotel",
+   "kind": "stay",
+   "ar": "فندق معبد النيل",
+   "price": 70
+  },
+  {
+   "key": "Nubian Nile Lodge",
+   "kind": "stay",
+   "ar": "لودج نوبي على النيل",
+   "price": 65
+  },
+  {
+   "key": "Red Sea Beach Resort",
+   "kind": "stay",
+   "ar": "منتجع شاطئ البحر الأحمر",
+   "price": 140
+  },
+  {
+   "key": "Naama Bay Resort",
+   "kind": "stay",
+   "ar": "منتجع خليج نعمة",
+   "price": 150
+  },
+  {
+   "key": "Dahab Blue Hole Lodge",
+   "kind": "stay",
+   "ar": "لودج الجحر الأزرق",
+   "price": 40
+  },
+  {
+   "key": "Siwa Oasis Eco-Lodge",
+   "kind": "stay",
+   "ar": "إيكو لودج واحة سيوة",
+   "price": 70
+  }
+ ],
+ "trips": [
+  {
+   "key": "tr-cairo3",
+   "ar": "القاهرة والجيزة في 3 أيام",
+   "en": "Cairo and Giza in 3 days",
+   "price": 240
+  },
+  {
+   "key": "tr-nile5",
+   "ar": "رحلة نيلية: الأقصر وأسوان 5 أيام",
+   "en": "Nile cruise: Luxor to Aswan, 5 days",
+   "price": 520
+  },
+  {
+   "key": "tr-alex2",
+   "ar": "ويك إند في الإسكندرية، يومين",
+   "en": "Alexandria weekend, 2 days",
+   "price": 120
+  },
+  {
+   "key": "tr-red4",
+   "ar": "البحر الأحمر والغطس، 4 أيام",
+   "en": "Red Sea diving, 4 days",
+   "price": 420
+  },
+  {
+   "key": "tr-siwa3",
+   "ar": "واحة سيوة، 3 أيام",
+   "en": "Siwa oasis, 3 days",
+   "price": 280
+  },
+  {
+   "key": "tr-grand8",
+   "ar": "مصر كلها في 8 أيام",
+   "en": "Grand Egypt in 8 days",
+   "price": 1250
+  }
+ ]
+}
