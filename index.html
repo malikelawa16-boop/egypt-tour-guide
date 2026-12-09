@@ -626,20 +626,12 @@ keyTitle: 'Eigener Gemini-Schlüssel (optional)',
 
 
   // ---------- link a chat answer to the page that covers it ----------
-  function pageIndex() {
-    if (window.__PAGE_INDEX) return window.__PAGE_INDEX;
-    const out = [];
-    Object.keys(LMS).forEach(g => LMS[g].forEach(a => out.push({ href: 'landmarks/' + a[0] + '.html', label: a[1], names: [a[1], a[2]] })));
-    return (window.__PAGE_INDEX = out);
-  }
+  const PAGE_NAMES = [{"h":"landmarks/great-pyramid-of-khufu.html","k":"l","n":["الهرم الأكبر (هرم خوفو)","Great Pyramid of Khufu"]},{"h":"landmarks/great-sphinx.html","k":"l","n":["أبو الهول","Great Sphinx of Giza"]},{"h":"landmarks/khan-el-khalili.html","k":"l","n":["خان الخليلي","Khan el-Khalili"]},{"h":"landmarks/citadel-of-saladin.html","k":"l","n":["قلعة صلاح الدين","Citadel of Saladin"]},{"h":"landmarks/egyptian-museum-tahrir.html","k":"l","n":["المتحف المصري بالتحرير","Egyptian Museum, Tahrir"]},{"h":"landmarks/karnak-temple.html","k":"l","n":["معبد الكرنك","Karnak Temple"]},{"h":"landmarks/valley-of-the-kings.html","k":"l","n":["وادي الملوك","Valley of the Kings"]},{"h":"landmarks/luxor-temple.html","k":"l","n":["معبد الأقصر","Luxor Temple"]},{"h":"landmarks/philae-temple.html","k":"l","n":["معبد فيلة","Philae Temple"]},{"h":"landmarks/abu-simbel.html","k":"l","n":["معبدا أبو سمبل","Abu Simbel Temples"]},{"h":"landmarks/qaitbay-citadel.html","k":"l","n":["قلعة قايتباي","Qaitbay Citadel"]},{"h":"landmarks/bibliotheca-alexandrina.html","k":"l","n":["مكتبة الإسكندرية","Bibliotheca Alexandrina"]},{"h":"landmarks/siwa-oracle.html","k":"l","n":["معبد الوحي (معبد آمون) في سيوة","Temple of the Oracle of Amun, Siwa"]},{"h":"landmarks/wadi-al-hitan.html","k":"l","n":["وادي الحيتان","Wadi al-Hitan (Valley of the Whales)"]},{"h":"landmarks/hurghada-reefs.html","k":"l","n":["شعاب الغردقة وجزيرة جفتون","Hurghada reefs and Giftun Island"]},{"h":"landmarks/saint-catherine.html","k":"l","n":["دير سانت كاترين وجبل موسى","Saint Catherine Monastery and Mount Sinai"]},{"h":"landmarks/beni-hasan.html","k":"l","n":["مقابر بني حسن وتل العمارنة","Beni Hasan tombs and Amarna"]},{"h":"landmarks/abydos.html","k":"l","n":["معبد أبيدوس","Abydos"]},{"h":"landmarks/dendera.html","k":"l","n":["معبد دندرة","Dendera Temple"]},{"h":"landmarks/white-desert.html","k":"l","n":["الصحرا البيضاء","White Desert"]},{"h":"landmarks/meidum.html","k":"l","n":["هرم ميدوم","Meidum Pyramid"]},{"h":"landmarks/asyut-tombs.html","k":"l","n":["مقابر أسيوط ودير المحرق","Asyut rock tombs and Deir el-Muharraq"]},{"h":"governorates/cairo.html","k":"g","n":["القاهرة","Cairo"]},{"h":"governorates/giza.html","k":"g","n":["الجيزة","Giza"]},{"h":"governorates/alexandria.html","k":"g","n":["الإسكندرية","Alexandria"]},{"h":"governorates/beheira.html","k":"g","n":["البحيرة","Beheira"]},{"h":"governorates/kafrelsheikh.html","k":"g","n":["كفر الشيخ","Kafr El Sheikh"]},{"h":"governorates/gharbia.html","k":"g","n":["الغربية","Gharbia"]},{"h":"governorates/menoufia.html","k":"g","n":["المنوفية","Menoufia"]},{"h":"governorates/qalyubia.html","k":"g","n":["القليوبية","Qalyubia"]},{"h":"governorates/sharqia.html","k":"g","n":["الشرقية","Sharqia"]},{"h":"governorates/dakahlia.html","k":"g","n":["الدقهلية","Dakahlia"]},{"h":"governorates/damietta.html","k":"g","n":["دمياط","Damietta"]},{"h":"governorates/portsaid.html","k":"g","n":["بورسعيد","Port Said"]},{"h":"governorates/ismailia.html","k":"g","n":["الإسماعيلية","Ismailia"]},{"h":"governorates/suez.html","k":"g","n":["السويس","Suez"]},{"h":"governorates/nsinai.html","k":"g","n":["شمال سيناء","North Sinai"]},{"h":"governorates/ssinai.html","k":"g","n":["جنوب سيناء","South Sinai"]},{"h":"governorates/fayoum.html","k":"g","n":["الفيوم","Fayoum"]},{"h":"governorates/benisuef.html","k":"g","n":["بني سويف","Beni Suef"]},{"h":"governorates/minya.html","k":"g","n":["المنيا","Minya"]},{"h":"governorates/asyut.html","k":"g","n":["أسيوط","Asyut"]},{"h":"governorates/sohag.html","k":"g","n":["سوهاج","Sohag"]},{"h":"governorates/qena.html","k":"g","n":["قنا","Qena"]},{"h":"governorates/luxor.html","k":"g","n":["الأقصر","Luxor"]},{"h":"governorates/aswan.html","k":"g","n":["أسوان","Aswan"]},{"h":"governorates/redsea.html","k":"g","n":["البحر الأحمر","Red Sea"]},{"h":"governorates/newvalley.html","k":"g","n":["الوادي الجديد","New Valley"]},{"h":"governorates/matrouh.html","k":"g","n":["مطروح","Matrouh"]}];
   function pageLinks(text) {
     const t = (text || '').toLowerCase(), seen = {};
-    const hits = pageIndex().filter(p => p.names.some(n => n && n.length > 2 && t.indexOf(n.toLowerCase()) >= 0)).filter(p => (seen[p.href] ? false : (seen[p.href] = 1)));
-    if (!hits.length) {
-      const k = Object.keys(GOV).find(k => { const g = GOV[k]; return [g.ar && g.ar.n, g.en && g.en.n].some(n => n && n.length > 3 && t.indexOf(n.toLowerCase()) >= 0); });
-      if (!k) return null;
-      hits.push({ href: 'governorates/' + k + '.html', label: (GOV[k].ar || {}).n || (GOV[k].en || {}).n });
-    }
+    let hits = PAGE_NAMES.filter(p => p.k === 'l' && !seen[p.h] && p.n.some(n => n && n.length > 3 && t.indexOf(n.toLowerCase()) >= 0) && (seen[p.h] = 1));
+    if (!hits.length) hits = PAGE_NAMES.filter(p => p.k === 'g' && !seen[p.h] && p.n.some(n => n && n.length > 3 && t.indexOf(n.toLowerCase()) >= 0) && (seen[p.h] = 1)).slice(0, 1);
+    if (!hits.length) return null;
     const box = document.createElement('div');
     box.className = 'chips';
     box.style.marginTop = '.5rem';
@@ -647,8 +639,8 @@ keyTitle: 'Eigener Gemini-Schlüssel (optional)',
       const a = document.createElement('a');
       a.className = 'chip';
       a.style.cssText = 'text-decoration:none;color:#7a4b1e';
-      a.href = h.href;
-      a.textContent = '📄 ' + h.label;
+      a.href = h.h;
+      a.textContent = '📄 ' + h.n[0];
       box.appendChild(a);
     });
     return box;
