@@ -1008,7 +1008,7 @@ window.GOVGEO = {"nsinai":"M645.9,56 650.1,106.8 659.9,121 662.3,128.2 664.6,136
       perNight: 'لليلة', checkin: 'تاريخ الوصول', checkout: 'تاريخ المغادرة', rooms: 'عدد الغرف', guestsN: 'عدد الأفراد',
       tripDays: 'أيام', perPerson: 'للفرد', includes: 'الرحلة تشمل', details: 'التفاصيل', bookTrip: 'اطلب الرحلة', tripTitle: 'رحلات جاهزة يوم بيوم',
       mapGov: 'المحافظات', mapSvc: 'الخدمات على الخريطة', govHint: 'دوس على أي محافظة تشوف حكايتها وأماكنها.', govList: 'كل المحافظات',
-      govCapital: 'العاصمة', govPlaces: 'أماكن تستاهل', govAsk: 'اسأل الحكواتي', govSvc: 'شوف الخدمات هنا', govNoSvc: 'مفيش خدمات مسجلة في المحافظة دي لسه',
+      govCapital: 'العاصمة', govPlaces: 'أماكن تستاهل', govPage: 'افتح صفحة المحافظة بالتفاصيل', govLm: 'معالم بشرح صوتي', govAsk: 'اسأل الحكواتي', govSvc: 'شوف الخدمات هنا', govNoSvc: 'مفيش خدمات مسجلة في المحافظة دي لسه',
       regions: { greater: 'القاهرة الكبرى', delta: 'الدلتا', canal: 'القناة وسيناء', upper: 'الصعيد', desert: 'الصحاري والسواحل' } },
     en: { btn: '🧭 Services', title: 'Tourism services', close: '✕ Close',
       demo: 'Prices are guide prices close to today\'s market. We confirm the final price with you before any booking. No payment on this site.',
@@ -1030,7 +1030,7 @@ window.GOVGEO = {"nsinai":"M645.9,56 650.1,106.8 659.9,121 662.3,128.2 664.6,136
       perNight: 'per night', checkin: 'Check-in', checkout: 'Check-out', rooms: 'Rooms', guestsN: 'Guests',
       tripDays: 'days', perPerson: 'per person', includes: 'The tour includes', details: 'Details', bookTrip: 'Request this tour', tripTitle: 'Ready tours, day by day',
       mapGov: 'Governorates', mapSvc: 'Services map', govHint: 'Tap a governorate to see its story and places.', govList: 'All governorates',
-      govCapital: 'Capital', govPlaces: 'Worth seeing', govAsk: 'Ask the guide', govSvc: 'Services here', govNoSvc: 'No services listed here yet',
+      govCapital: 'Capital', govPlaces: 'Worth seeing', govPage: 'Open the full governorate page', govLm: 'Landmarks with audio', govAsk: 'Ask the guide', govSvc: 'Services here', govNoSvc: 'No services listed here yet',
       regions: { greater: 'Greater Cairo', delta: 'Delta', canal: 'Canal & Sinai', upper: 'Upper Egypt', desert: 'Deserts & coast' } }
   };
   // ---------- governorates: interactive map ----------
@@ -1329,12 +1329,27 @@ window.GOVGEO = {"nsinai":"M645.9,56 650.1,106.8 659.9,121 662.3,128.2 664.6,136
     }).join('');
     return '<div class="govwrap"><svg viewBox="' + (window.GOVVB || '0 0 1000 890') + '" role="group" aria-label="Egypt governorates">' + paths + '</svg></div>';
   }
+  const LMS = {
+    cairo: [['khan-el-khalili','خان الخليلي','Khan el-Khalili'],['citadel-of-saladin','قلعة صلاح الدين','Citadel of Saladin'],['egyptian-museum-tahrir','المتحف المصري بالتحرير','Egyptian Museum, Tahrir']],
+    giza: [['great-pyramid-of-khufu','الهرم الأكبر','Great Pyramid of Khufu'],['great-sphinx','أبو الهول','Great Sphinx']],
+    luxor: [['karnak-temple','معبد الكرنك','Karnak Temple'],['valley-of-the-kings','وادي الملوك','Valley of the Kings'],['luxor-temple','معبد الأقصر','Luxor Temple']],
+    aswan: [['philae-temple','معبد فيلة','Philae Temple'],['abu-simbel','أبو سمبل','Abu Simbel']],
+    alexandria: [['qaitbay-citadel','قلعة قايتباي','Qaitbay Citadel'],['bibliotheca-alexandrina','مكتبة الإسكندرية','Bibliotheca Alexandrina']],
+    matrouh: [['siwa-oracle','معبد الوحي في سيوة','Oracle of Amun, Siwa']],
+    fayoum: [['wadi-al-hitan','وادي الحيتان','Wadi al-Hitan']],
+    redsea: [['hurghada-reefs','شعاب الغردقة','Hurghada reefs']],
+    ssinai: [['saint-catherine','دير سانت كاترين','Saint Catherine Monastery']],
+    minya: [['beni-hasan','بني حسن والعمارنة','Beni Hasan and Amarna']]
+  };
   function govPanel() {
     const x = t();
     if (!selGov || !GOV[selGov]) return '<p class="hint">' + x.govHint + '</p>';
     const g = govOf(selGov), gov = GOV[selGov];
     let h = '<div class="card govcard"><span class="tag" style="background:' + RCOLOR[REGION[selGov]] + ';color:#2b2118">' + x.regions[REGION[selGov]] + '</span><h3>' + esc(g.n) + '</h3><div class="meta"><span>🏛 ' + x.govCapital + ': ' + esc(g.c) + '</span></div><p>' + esc(g.s) + '</p>';
     h += '<p class="small"><b>' + x.govPlaces + ':</b></p><div class="chips">' + g.p.map(pl => '<button type="button" class="chip" data-ask="' + esc(pl) + '">🗣 ' + esc(pl) + '</button>').join('') + '</div>';
+    const lmk = LMS[selGov] || [];
+    if (lmk.length) h += '<p class="small"><b>' + x.govLm + ':</b></p><div class="chips">' + lmk.map(a => '<a class="chip" href="landmarks/' + a[0] + '.html">🏛 ' + esc(lang() === 'ar' ? a[1] : a[2]) + '</a>').join('') + '</div>';
+    h += '<p class="small"><a href="governorates/' + selGov + '.html" style="color:#7a4b1e;font-weight:600">' + x.govPage + ' →</a></p>';
     h += gov.city ? '<button type="button" class="send" data-govsvc="' + selGov + '">' + x.govSvc + ' · ' + esc(cname(gov.city)) + '</button>' : '<p class="small" style="opacity:.7">' + x.govNoSvc + '</p>';
     return h + '</div>';
   }
