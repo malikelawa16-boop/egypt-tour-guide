@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#7a4b1e">
-<title>Egypt Digital Guide</title>
+<meta name="description" content="دليل مصر الرقمي: رحلات وفنادق ومطاعم وتأجير عربيات بأسعار قريبة من السوق، وطلب الحجز بالإيميل. مقالات سفر عن الأهرامات والأقصر وأسوان وسيوة والبحر الأحمر.">
+<link rel="canonical" href="https://malikelawa16-boop.github.io/egypt-tour-guide/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADO0lEQVR42u3cMU4cQRBAUba1F7BzIyFLPoVlQgfEBEQcgRxiTsMpQNzDgXO4AoEzS8Aws3R1V72f2mhWs09Vs1ro3fXZ8ZG0tuYWCCABJIAEkASQABJAAkgCSAAJIAEkASSABJAAkgASQAJIAAkgCSABJIAEkASQABJAAkgCSAAJIAEkASSABJBmb+8WjNbt3f1r/3Rzfjraq9055nd8NyNLAmgyOqMx8gw0q56NP2sClaYzzigygabXEzuKAJpeT6whgDLoCTQEkAAyfuKGEEB59IQYAkgAGT9x1wJIAAkg+2vSKwIkgASQAMrZr59f3ASAVnZ58Z0hgARQ3PixyADaqochgILr/zvL3a4I0KLxYwgBtFLPybevDAFUa4v1vBZAi5aXIQTQYfRsMdRnMHR+YAfow3pGfnf7f9wDaGUWGUBbx89oiyzkL+QB6rS8PvudjjpfAaCYRXbY9zvwdI7qx7ssGT9//j69/R8eHp9Xv4CNv7wcfsZUoye2LQJGOKHMIZuHWWRbhtA/B85IzDx+3t1iGxfZwqU24Cmte3pGa0AlnoGG/kQ2dRUBfd74KWio0SOALDKAEo2fUoYaPQLIIgMo3fgpYqjRI4AsMoDGHj///XUYQ1UAWV4ATa8n9xDyDMQQQJYXQOn1ZB1CVhhDAFleABXRk28IWWEMAWR5AVRKT6YhZIUtbfXXYbkNJQE04/LKYajRIxPIJzKAqo6f2Q01emSFWWQA1R4/8xpq9MgKM4QAMn7mNNToUSFAsXoO+3VYjiHkGcgiKwPI8gKInmxDyApjqAAgywsgenIOISuModSALC+A6Mk8hKwwhpICMn6ssIR6OnwdNtcQssIssnSALC8rjJ4qQ8gKYygRIOPHCqOn1hCywhhKAcj4scLoqTiEGj0MeQZSVUAzjp+or8PGHEKNHovMClM9QMZPjiHU6GHIClNY+/6XvL27n/2u/RjyVf2+Oro5PzWB5CFaAEkACSABJIAkgASQRmt3fXbsLsgEEkACSABJAAkgASSAJIAEkAASQBJAAkgACSAJIAEkgASQAJIAEkACSABJAAkgASSAJIAEkAASQBJAAkgACSABJAGk/r0AuJ6v8IL49KsAAAAASUVORK5CYII=">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>دليل مصر الرقمي | Egypt Digital Guide</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2780%27%3E🏺%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://thumb.wikimedia.org" crossorigin>
 <link rel="preconnect" href="https://egypt-guide-proxy.vercel.app" crossorigin>
@@ -111,6 +116,9 @@ textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--teal);o
 .tday ul{margin:.2rem 0 0;padding-inline-start:1.1rem}
 .tday li{margin:.1rem 0}
 .govcard h3{margin-bottom:.2rem}
+.svc-head select{background:#fff7e6;color:#4a3300;border:1px solid #d9a400;border-radius:.5rem;padding:.25rem;font:inherit;font-size:.85rem}
+.svc-links{text-align:center;font-size:.9rem;margin:.4rem 0 1rem}.svc-links a{color:var(--teal)}
+.artbar{text-align:center;font-size:.82rem;padding:.25rem}.artbar a{color:var(--teal);margin:0 .4rem}
 </style>
 </head>
 <body>
@@ -136,6 +144,7 @@ textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--teal);o
   </div>
   <div id="key-bar" class="keybar" hidden><span id="key-saved-text"></span><span><button type="button" id="key-change" class="x"></button> <button type="button" id="key-clear" class="x"></button></span></div>
 </section>
+<nav class="artbar" aria-label="articles"><a href="articles/">📖 مقالات سفر</a><a href="qr.html">🖨️ بطاقة QR</a></nav>
 <main id="chat" class="chat" aria-live="polite"></main>
 <div id="suggestions" class="suggestions"></div>
 <div id="toast" class="toast" role="alert" hidden></div>
@@ -154,11 +163,12 @@ textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--teal);o
   <div id="counter" class="counter"></div>
 </form>
 <div id="svc" class="svc" hidden role="dialog" aria-modal="true">
-  <div class="svc-head"><h2 id="svc-title"></h2><button type="button" id="svc-close" class="ghost"></button></div>
+  <div class="svc-head"><h2 id="svc-title"></h2><select id="svc-cur" aria-label="currency"></select><button type="button" id="svc-close" class="ghost"></button></div>
   <div class="svc-demo" id="svc-demo"></div>
   <div class="svc-tabs" id="svc-tabs"></div>
   <div class="svc-body" id="svc-body"></div>
   <p class="svc-foot" id="svc-foot"></p>
+  <p class="svc-links" id="svc-links"></p>
 </div>
 <script>
 // To add a language: add an entry here (code, name, dir, speech locale, strings). Nothing else to change.
@@ -1170,7 +1180,11 @@ window.GOVGEO = {"nsinai":"M645.9,56 650.1,106.8 659.9,121 662.3,128.2 664.6,136
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fld = (id, label, type, extra) => '<label for="' + id + '">' + label + '</label><input id="' + id + '" type="' + (type || 'text') + '" ' + (extra || '') + '>';
   const dur = d => d.dur ? (parseInt(d.dur) + ' ' + (d.dur.slice(-1) === 'h' ? t().h : t().d)) : '';
-  const priceTxt = d => { const x = t(); return x.from + ' ' + d.price + ' ' + x.cur + ' ' + (d.kind === 'car' ? x.perDay : d.kind === 'stay' ? x.perNight : d.kind === 'eat' ? x.perMeal : x.per); };
+  const CURS = { USD: { r: 1, ar: 'دولار', en: 'USD' }, EGP: { r: 54, ar: 'جنيه', en: 'EGP' }, EUR: { r: 0.92, ar: 'يورو', en: 'EUR' }, SAR: { r: 3.75, ar: 'ريال', en: 'SAR' } };
+  let CUR = 'USD'; try { const c = localStorage.getItem('cur'); if (c && CURS[c]) CUR = c; } catch (e) {}
+  const cv = n => { if (CUR === 'USD') return n; const v = n * CURS[CUR].r; return CUR === 'EGP' && v >= 100 ? Math.round(v / 10) * 10 : (v >= 100 ? Math.round(v) : Math.round(v * 10) / 10); };
+  const cu = () => CURS[CUR][lang() === 'ar' ? 'ar' : 'en'];
+  const priceTxt = d => { const x = t(); return x.from + ' ' + cv(d.price) + ' ' + cu() + ' ' + (d.kind === 'car' ? x.perDay : d.kind === 'stay' ? x.perNight : d.kind === 'eat' ? x.perMeal : x.per); };
   const pic = d => '<div class="pic"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" width="' + imw(d.im) + '" height="' + imh(d.im) + '" alt="' + esc(title(d)) + '" src="' + img(d.im) + '" data-img></div>';
   const stars = r => '<span>⭐ ' + r.toFixed(1) + '</span>';
   function card(d, btn) {
@@ -1201,7 +1215,7 @@ window.GOVGEO = {"nsinai":"M645.9,56 650.1,106.8 659.9,121 662.3,128.2 664.6,136
   function filterBar() {
     const x = t(), cities = [...new Set(D.filter(d => d.kind === tab).map(d => d.city))];
     return '<div class="fbar"><input id="f-q" type="search" placeholder="' + x.search + '" value="' + esc(f.q) + '"><div class="frow"><select id="f-city"><option value="">' + x.allCities + '</option>' + cities.map(c => '<option value="' + c + '"' + (f.city === c ? ' selected' : '') + '>' + esc(cname(c)) + '</option>').join('') + '</select>' +
-      '<select id="f-price"><option value="0">' + x.anyPrice + '</option>' + (tab === 'eat' ? [5, 10, 20] : tab === 'car' ? [40, 70, 120] : tab === 'stay' ? [60, 100, 150] : tab === 'pk' ? [150, 300, 450] : [30, 50, 80]).map(p => '<option value="' + p + '"' + (f.price === p ? ' selected' : '') + '>' + x.upTo + ' ' + p + ' ' + x.cur + '</option>').join('') + '</select>' +
+      '<select id="f-price"><option value="0">' + x.anyPrice + '</option>' + (tab === 'eat' ? [5, 10, 20] : tab === 'car' ? [40, 70, 120] : tab === 'stay' ? [60, 100, 150] : tab === 'pk' ? [150, 300, 450] : [30, 50, 80]).map(p => '<option value="' + p + '"' + (f.price === p ? ' selected' : '') + '>' + x.upTo + ' ' + cv(p) + ' ' + cu() + '</option>').join('') + '</select>' +
       '<select id="f-sort"><option value="rate"' + (f.sort === 'rate' ? ' selected' : '') + '>' + x.sortRate + '</option><option value="price"' + (f.sort === 'price' ? ' selected' : '') + '>' + x.sortPrice + '</option></select></div><div class="cnt" id="f-cnt"></div></div><div id="svc-list"></div>';
   }
   function renderList() {
@@ -1281,10 +1295,10 @@ window.GOVGEO = {"nsinai":"M645.9,56 650.1,106.8 659.9,121 662.3,128.2 664.6,136
       const c = route[Math.min(route.length - 1, Math.floor(i / per))];
       const t1 = pick('tours', c), e = pick('eat', c), t2 = pick('tours', c);
       total += t1.price + e.price + (t2.id !== t1.id ? t2.price : 0);
-      const row = (lbl, d) => '<li><b>' + lbl + ':</b> ' + esc(title(d)) + ' (' + d.price + ' ' + x.cur + ') <button type="button" class="x" data-book="' + d.id + '">' + x.bookIt + '</button></li>';
+      const row = (lbl, d) => '<li><b>' + lbl + ':</b> ' + esc(title(d)) + ' (' + cv(d.price) + ' ' + cu() + ') <button type="button" class="x" data-book="' + d.id + '">' + x.bookIt + '</button></li>';
       h += '<div class="bub bot"><b>' + x.day + ' ' + (i + 1) + ' · ' + esc(cname(c)) + '</b><ul>' + row(x.morning, t1) + row(x.lunch, e) + (t2.id !== t1.id ? row(x.evening, t2) : '') + '</ul></div>';
     }
-    h += '<div class="bub bot">💲 ' + x.est + ': ~' + total + ' ' + x.cur + '</div>';
+    h += '<div class="bub bot">💲 ' + x.est + ': ~' + cv(total) + ' ' + cu() + '</div>';
     chat = h; $('plan-chat').innerHTML = h; $('plan-chat').lastElementChild.scrollIntoView({ block: 'nearest' });
   }
   function mineView() {
@@ -1296,7 +1310,7 @@ window.GOVGEO = {"nsinai":"M645.9,56 650.1,106.8 659.9,121 662.3,128.2 664.6,136
     const x = t(), b = $('svc-body'), root = $('svc');
     if (map) { map.remove(); map = null; }
     root.dir = lang() === 'ar' ? 'rtl' : 'ltr';
-    $('svc-title').textContent = x.title; $('svc-close').textContent = x.close; $('svc-demo').textContent = x.demo; $('svc-foot').textContent = x.foot;
+    $('svc-title').textContent = x.title; $('svc-close').textContent = x.close; $('svc-demo').textContent = x.demo; $('svc-foot').textContent = x.foot; $('svc-cur').innerHTML = Object.keys(CURS).map(k => '<option value="' + k + '"' + (k === CUR ? ' selected' : '') + '>' + k + '</option>').join(''); $('svc-links').innerHTML = '<a href="articles/">' + (lang() === 'ar' ? '📖 مقالات سفر' : '📖 Travel articles (Arabic)') + '</a> · <a href="qr.html">' + (lang() === 'ar' ? '🖨️ بطاقة QR للطباعة' : '🖨️ Printable QR card') + '</a>';
     $('svc-tabs').innerHTML = Object.keys(x.tabs).map(k => '<button type="button" data-tab="' + k + '" class="' + (k === tab ? 'on' : '') + '">' + x.tabs[k] + (k === 'mine' && bookings.length ? ' (' + bookings.length + ')' : '') + '</button>').join('');
     if (done) { b.innerHTML = '<div class="ok"><strong>✅ ' + x.done + '</strong><p>' + x.doneTxt + '</p><p>' + x.ref + ': #' + done + '</p></div><button type="button" class="x" data-back>' + x.back + '</button>' + adCard(0); return; }
     if (sel) { b.innerHTML = '<div class="card">' + pic(sel) + '<h3>' + esc(title(sel)) + '</h3><p>' + esc(desc(sel)) + '</p><div class="meta"><span>📍 ' + esc(cname(sel.city)) + '</span>' + stars(sel.rating) + '<span>💲 ' + priceTxt(sel) + '</span></div></div>' + form(sel); return; }
@@ -1336,12 +1350,12 @@ window.GOVGEO = {"nsinai":"M645.9,56 650.1,106.8 659.9,121 662.3,128.2 664.6,136
     const x = t(), l = lang();
     return '<p class="hint">' + x.tripTitle + '</p>' + TRIPS.map(tr => {
       const d = tr[l] || tr.en;
-      return '<div class="card"><div class="pic"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="' + img(tr.im) + '"></div><span class="tag">' + x.sample + '</span><h3>' + esc(d.t) + '</h3><p>' + esc(d.s) + '</p><div class="meta"><span>🗓 ' + tr.plan.length + ' ' + x.tripDays + '</span><span>💲 ' + tr.price + ' ' + x.cur + ' ' + x.perPerson + '</span><span>📍 ' + esc(cname(tr.city)) + '</span></div><button type="button" class="send" data-trip="' + tr.id + '">' + x.details + '</button></div>';
+      return '<div class="card"><div class="pic"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="' + img(tr.im) + '"></div><span class="tag">' + x.sample + '</span><h3>' + esc(d.t) + '</h3><p>' + esc(d.s) + '</p><div class="meta"><span>🗓 ' + tr.plan.length + ' ' + x.tripDays + '</span><span>💲 ' + cv(tr.price) + ' ' + cu() + ' ' + x.perPerson + '</span><span>📍 ' + esc(cname(tr.city)) + '</span></div><button type="button" class="send" data-trip="' + tr.id + '">' + x.details + '</button></div>';
     }).join('');
   }
   function tripDetail(tr) {
     const x = t(), l = lang(), d = tr[l] || tr.en;
-    let h = '<div class="card"><div class="pic"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="' + img(tr.im) + '"></div><span class="tag">' + x.sample + '</span><h3>' + esc(d.t) + '</h3><p>' + esc(d.s) + '</p><div class="meta"><span>🗓 ' + tr.plan.length + ' ' + x.tripDays + '</span><span>💲 ' + tr.price + ' ' + x.cur + ' ' + x.perPerson + '</span></div>';
+    let h = '<div class="card"><div class="pic"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="' + img(tr.im) + '"></div><span class="tag">' + x.sample + '</span><h3>' + esc(d.t) + '</h3><p>' + esc(d.s) + '</p><div class="meta"><span>🗓 ' + tr.plan.length + ' ' + x.tripDays + '</span><span>💲 ' + cv(tr.price) + ' ' + cu() + ' ' + x.perPerson + '</span></div>';
     h += tr.plan.map((day, i) => { const dd = day[l] || day.en; return '<div class="tday"><b>' + x.day + ' ' + (i + 1) + ' · ' + esc(dd.c) + '</b><ul><li><b>' + x.morning + ':</b> ' + esc(dd.m) + '</li><li><b>' + x.afternoon + ':</b> ' + esc(dd.a) + '</li><li><b>' + x.evening + ':</b> ' + esc(dd.e) + '</li></ul></div>'; }).join('');
     h += '<p class="small"><b>' + x.includes + ':</b> ' + esc((d.inc || []).join(' · ')) + '</p>';
     h += '<button type="button" class="send" data-booktrip="' + tr.id + '">' + x.bookTrip + '</button><button type="button" class="x" data-back style="margin-top:.5rem">' + x.back + '</button></div>';
@@ -1366,6 +1380,7 @@ window.GOVGEO = {"nsinai":"M645.9,56 650.1,106.8 659.9,121 662.3,128.2 664.6,136
   $('svc').addEventListener('input', e => { if (e.target.id === 'f-q') { f.q = e.target.value; renderList(); } });
   $('svc').addEventListener('change', e => {
     const id = e.target.id;
+    if (id === 'svc-cur') { CUR = e.target.value; try { localStorage.setItem('cur', CUR); } catch (er) {} render(); return; }
     if (id === 'f-city') { f.city = e.target.value; renderList(); }
     else if (id === 'f-price') { f.price = +e.target.value; renderList(); }
     else if (id === 'f-sort') { f.sort = e.target.value; renderList(); }
@@ -1402,7 +1417,7 @@ window.GOVGEO = {"nsinai":"M645.9,56 650.1,106.8 659.9,121 662.3,128.2 664.6,136
     const g = id => ($(id) ? $(id).value.trim() : '');
     const ph = g('f-phone'); if (ph.replace(/\D/g, '').length < 7) { $('f-phone').focus(); $('f-phone').setCustomValidity(''); alert(lang() === 'ar' ? 'اكتب رقم تليفون صحيح عشان نتواصل معاك.' : 'Please enter a valid phone number so we can reach you.'); return; }
     const ref = String(Math.floor(1000 + Math.random() * 9000)), what = title(sel), x = t();
-    const lines = ['الخدمة / Service: ' + what, 'النوع / Type: ' + sel.kind, 'المدينة / City: ' + cname(sel.city), 'السعر المعروض / Listed price: ' + priceTxt(sel), '',
+    const lines = ['الخدمة / Service: ' + what, 'النوع / Type: ' + sel.kind, 'المدينة / City: ' + cname(sel.city), 'السعر المعروض / Listed price: USD ' + sel.price, '',
       'الاسم / Name: ' + nm, 'التليفون / Phone: ' + ph];
     const lab = [['f-email', 'Email'], ['f-d1', 'التاريخ-من / Date or start'], ['f-d2', 'التاريخ-إلى / End'], ['f-time', 'الوقت / Time'], ['f-n', 'العدد / People or rooms'], ['f-g', 'الضيوف / Guests'], ['f-note', 'ملاحظات / Notes']];
     lab.forEach(p => { if (g(p[0])) lines.push(p[1] + ': ' + g(p[0])); });
@@ -1427,7 +1442,19 @@ window.GOVGEO = {"nsinai":"M645.9,56 650.1,106.8 659.9,121 662.3,128.2 664.6,136
         alert(lang() === 'ar' ? 'مقدرناش نبعت الطلب. اتأكد من النت وجرب تاني.' : 'We could not send the request. Check your connection and try again.');
       });
   });
+  function applyPrices(j) {
+    if (!j) return;
+    if (j.rates) Object.keys(j.rates).forEach(k => { if (CURS[k] && +j.rates[k] > 0) CURS[k].r = +j.rates[k]; });
+    (j.items || []).forEach(it => { const d = D.find(z => z.en === it.key); if (d && +it.price > 0) d.price = +it.price; });
+    (j.trips || []).forEach(it => { const tr = TRIPS.find(z => z.id === it.key); if (tr && +it.price > 0) tr.price = +it.price; });
+  }
+  fetch('prices.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null).then(j => {
+    applyPrices(j);
+    try { const l = localStorage.getItem('priceOverride'); if (l) applyPrices(JSON.parse(l)); } catch (e) {}
+    if (!$('svc').hidden) render();
+  });
 })();
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 </script>
 </body>
 </html>
