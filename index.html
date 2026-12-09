@@ -465,10 +465,12 @@ keyTitle: 'Eigener Gemini-Schlüssel (optional)',
   function tryLocal(text, lang) {
     return new Promise(resolve => {
       if (!synth) return resolve(false);
+      // No voice for this language on the device: a wrong-language voice
+      // reads Arabic as gibberish, so use a real recording instead.
       const v = pickVoice(lang);
+      if (!v) return resolve(false);
       const u = new SpeechSynthesisUtterance(text);
-      if (v) { u.voice = v; u.lang = v.lang; }
-      else { u.lang = (window.LANGS[lang] || window.LANGS[state.lang]).speech[0]; }
+      u.voice = v; u.lang = v.lang;
       let started = false, settled = false;
       const finish = ok => { if (settled) return; settled = true; clearTimeout(timer); resolve(ok); };
       const timer = setTimeout(() => { if (!started) { try { synth.cancel(); } catch (e) {} finish(false); } }, 1800);
