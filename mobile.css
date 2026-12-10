@@ -1,0 +1,100 @@
+/* ================= Phone fit pass (Dec 2026) ================= */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+/* Fill the visible screen instead of the URL-bar-hidden screen, so the
+   composer and the services panel are never cut off on iOS/Android. */
+@media (max-width:899px){
+  html,body{height:100%}
+  @supports (height:100dvh){
+    html,body{height:100dvh}
+  }
+  .chat{min-height:0}
+  .svc{height:100%}
+  @supports (height:100dvh){
+    .svc{height:100dvh;max-height:100dvh}
+  }
+  body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+  .composer{padding-bottom:calc(.55rem + env(safe-area-inset-bottom))}
+}
+
+/* ---------- phones ---------- */
+@media (max-width:480px){
+  .top{padding:.5rem .55rem;gap:.4rem}
+  .brand{gap:.45rem}
+  #title,h1{font-size:.95rem;line-height:1.3}
+  .brand p{display:none}
+  .top button,.ghost,.svc-btn{font-size:.74rem;padding:.3rem .45rem;min-height:2.2rem}
+
+  /* language row wraps instead of clipping the first word */
+  .langbar{flex-wrap:wrap;overflow:visible;row-gap:.28rem;padding:.35rem .55rem}
+  .langbar button{font-size:.8rem;padding:.24rem .6rem;min-height:2.1rem}
+
+  .artbar{font-size:.76rem;padding:.3rem .4rem;line-height:1.6}
+  .artbar a{margin:0 .25rem}
+
+  .chat{padding:.75rem .6rem;gap:.65rem}
+  .msg{max-width:93%;padding:.6rem .75rem}
+  .msg.guide[data-welcome]::before{width:88px;height:88px;margin:.1rem auto .5rem}
+  .msg.guide[data-welcome]{padding:.85rem .8rem}
+  .msg img{max-height:180px}
+
+  #suggestions,.suggestions{padding:.2rem .55rem .45rem}
+  #suggestions button,.suggestions button{font-size:.82rem;padding:.4rem .7rem;min-height:2.2rem}
+
+  .composer{padding:.45rem .55rem calc(.5rem + env(safe-area-inset-bottom))}
+  .row{gap:.35rem}
+  textarea{font-size:16px;padding:.5rem .7rem}
+  .icon{width:2.5rem;height:2.5rem;font-size:1.1rem}
+  .send{height:2.5rem;padding:0 .9rem;font-size:.9rem}
+  .counter{font-size:.66rem}
+
+  /* inner pages: article / governorate / landmark */
+  main{padding:.75rem}
+  article,.box{padding:.85rem .8rem;border-radius:.85rem}
+  h1{font-size:1.3rem;line-height:1.45;margin:.2rem 0}
+  h2{font-size:1.1rem;line-height:1.5}
+  body{overflow-wrap:break-word}
+  img,video,iframe,svg{max-width:100%;height:auto}
+  header{padding:.55rem .7rem;font-size:.92rem}
+  header a{white-space:nowrap}
+  footer{font-size:.8rem;padding:.8rem}
+  .cta{padding:.6rem .9rem}
+  .more li,.pl li{margin:.15rem 0}
+
+  /* services panel */
+  .svc-head{padding:.5rem .6rem}
+  .svc-head h2{font-size:1rem}
+  .svc-tabs{padding:.5rem .6rem;top:2.6rem}
+  .svc-tabs button{font-size:.85rem;padding:.35rem .7rem;min-height:2.2rem}
+  .svc-body{padding:0 .6rem}
+  .card{padding:.7rem}
+  .card .pic{height:135px}
+  .frow{flex-wrap:wrap}
+  .frow select{flex:1 1 45%}
+  .svcmap{height:52vh;min-height:260px}
+  .seg button{min-height:2.4rem}
+  .govlist button{min-height:2.1rem}
+}
+
+/* very narrow phones (folded screens, big display-size settings) */
+@media (max-width:360px){
+  #title,h1{font-size:.88rem}
+  .top button,.ghost,.svc-btn{font-size:.7rem;padding:.26rem .38rem}
+  .langbar .lab{display:none}
+  .msg{max-width:96%}
+  .chat{padding:.6rem .5rem}
+  .composer{padding:.4rem .45rem calc(.45rem + env(safe-area-inset-bottom))}
+  h1{font-size:1.22rem}
+  main{padding:.6rem}
+  article,.box{padding:.75rem .7rem}
+}
+
+/* phone held sideways: keep the chat usable */
+@media (max-height:480px) and (orientation:landscape){
+  .top{padding:.35rem .6rem}
+  .artbar{display:none}
+  .chat{padding:.5rem .8rem;gap:.5rem}
+  .msg.guide[data-welcome]::before{display:none}
+  #suggestions,.suggestions{display:none}
+  .composer{padding:.35rem .6rem calc(.4rem + env(safe-area-inset-bottom))}
+}
