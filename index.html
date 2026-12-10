@@ -195,7 +195,7 @@ h1,h2,h3,h4{color:#e7c877}
   </div>
   <div id="key-bar" class="keybar" hidden><span id="key-saved-text"></span><span><button type="button" id="key-change" class="x"></button> <button type="button" id="key-clear" class="x"></button></span></div>
 </section>
-<nav class="artbar" aria-label="articles"><a href="articles/">📖 مقالات سفر</a><a href="governorates/">🗺️ المحافظات</a><a href="qr.html">🖨️ بطاقة QR</a></nav>
+<nav class="artbar" aria-label="articles"><a href="articles/" data-k="navArticles"></a><a href="governorates/" data-k="navGovernorates"></a><a href="qr.html" data-k="navQr"></a></nav>
 <main id="chat" class="chat" aria-live="polite"></main>
 <div id="suggestions" class="suggestions"></div>
 <div id="toast" class="toast" role="alert" hidden></div>
@@ -396,7 +396,7 @@ keyTitle: 'Eigener Gemini-Schlüssel (optional)',
   const LS = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
 
   // ---------- i18n ----------
-  const L = () => window.LANGS[state.lang];
+  const NAV = { ar: ['📖 مقالات سفر', '🗺️ المحافظات', '🖨️ بطاقة QR'], en: ['📖 Travel articles', '🗺️ Governorates', '🖨️ QR card'], fr: ['📖 Articles de voyage', '🗺️ Gouvernorats', '🖨️ Carte QR'], de: ['📖 Reiseartikel', '🗺️ Gouvernorate', '🖨️ QR-Karte'] };   Object.keys(NAV).forEach(c => { const t = window.LANGS[c] && window.LANGS[c].t; if (!t) return; t.navArticles = NAV[c][0]; t.navGovernorates = NAV[c][1]; t.navQr = NAV[c][2]; });   const L = () => window.LANGS[state.lang];
   const tr = (k, vars) => { let s = L().t[k] || window.LANGS.en.t[k] || k; for (const v in (vars || {})) s = s.replace('{' + v + '}', vars[v]); return s; };
 
   // The site opens in Arabic for a new visitor; the language bar switches it
