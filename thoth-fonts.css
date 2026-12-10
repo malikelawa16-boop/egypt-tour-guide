@@ -9,7 +9,7 @@ footer a,.more a{color:#e9c97c}
 /* THOTH CHROME - shared header and reading width for all sub-pages */
 *{box-sizing:border-box}
 body{max-width:1040px;margin:0 auto;padding:0 1.1rem 2.5rem;line-height:1.85}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .75rem;background:#12100d;border:1px solid #3a2f1e;border-radius:14px;padding:.65rem 1rem;margin:1rem 0 1.3rem;font-size:.95rem;line-height:1.5}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .75rem;width:fit-content;margin-inline-end:auto;background:#12100d;border:1px solid #3a2f1e;border-radius:14px;padding:.65rem 1rem;margin:1rem 0 1.3rem;font-size:.95rem;line-height:1.5}
 header a{color:#e7c877;text-decoration:none;font-weight:700;white-space:nowrap}
 header a:hover{color:#fff}
 header a:first-child{font-size:1.05rem}
