@@ -962,7 +962,7 @@ PHOTOS
       lines.forEach((ln, i) => ctx.fillText(ln, hx, HEAD + PAD + i * LH + FS));
       ctx.fillStyle = '#c9a24a'; ctx.fillRect(0, H - FOOT, W, FOOT);
       ctx.fillStyle = '#231a09'; ctx.font = '700 30px ' + SHARE_FONT; ctx.textAlign = 'center';
-      ctx.fillText('Thoth Guide · جايد توت', W / 2, H - FOOT / 2 + 11);
+      ctx.fillText('Thoth Guide · جايد تحوت', W / 2, H - FOOT / 2 + 11);
       const blob = await new Promise(res => c.toBlob(res, 'image/png'));
       if (!blob) throw new Error('blob');
       const file = new File([blob], 'thoth-guide.png', { type: 'image/png' });
@@ -1561,7 +1561,7 @@ window.GOVGEO = {"nsinai":"M645.9,56 650.1,106.8 659.9,121 662.3,128.2 664.6,136
     const btn = e.target.querySelector('.send'), label = btn ? btn.textContent : '';
     if (btn) { btn.disabled = true; btn.textContent = lang() === 'ar' ? 'جاري الإرسال...' : 'Sending...'; }
     sending = true;
-    const body = { access_key: W3KEY, subject: 'طلب حجز جديد #' + ref + ': ' + what, from_name: 'موقع جايد توت', name: nm, message: lines.join('\n'), botcheck: '' };
+    const body = { access_key: W3KEY, subject: 'طلب حجز جديد #' + ref + ': ' + what, from_name: 'موقع جايد تحوت', name: nm, message: lines.join('\n'), botcheck: '' };
     if (g('f-email')) body.email = g('f-email');
     fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
       .then(r => r.json().then(j => ({ ok: r.ok && j.success, j })))
