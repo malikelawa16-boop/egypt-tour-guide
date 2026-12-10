@@ -126,3 +126,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .send{padding:0 .62rem;font-size:.84rem}
   .icon{width:2.35rem;height:2.35rem}
 }
+
+/* --- welcome card must fit the chat area on phones (FR/DE are the long ones) --- */
+@media (max-width:480px){
+  /* suggestions: one swipeable row instead of 3-4 stacked rows, so the chat keeps its height */
+
+  /* welcome card: shorter so the camera button always sits inside it */
+  .msg.guide[data-welcome]{padding:.7rem .7rem}
+  .msg.guide[data-welcome]::before{width:72px;height:72px;margin:.05rem auto .45rem}
+  .msg.guide[data-welcome] .body{font-size:.9rem;line-height:1.45}
+  .msg.guide[data-welcome] .who{font-size:.72rem;margin-bottom:.1rem}
+  .msg.guide[data-welcome] .speak{font-size:.78rem;padding:.16rem .6rem;margin-top:.35rem;min-height:1.9rem}
+}
