@@ -247,6 +247,7 @@ keyTitle: 'مفتاح جيميناي الخاص بيك (اختياري)',
     listen: 'استمع', stop: 'إيقاف', thinking: 'تحوت بيفكر...', you: 'أنت', guide: 'تحوت',
     langLab: 'اللغة', audioLoad: 'بجهز الصوت...', audioFail: 'مقدرتش أجيب الصوت دلوقتي. جرّب تاني.',
     language: 'اللغة', newChat: 'محادثة جديدة', photoAttached: 'صورة مرفقة',
+    photoAsk: "عرّفني على الأثر أو المكان اللي في الصورة: اسمه، فين، وأهم حكاية عنه في سطرين.",
     s1: 'احكيلي عن الأهرامات', s2: 'مين هو توت عنخ آمون؟', s3: 'إيه حكاية معبد الكرنك؟', s4: 'قلعة صلاح الدين',
     errNetwork: 'مفيش اتصال بالسيرفر. اتأكد من النت وجرّب تاني.',
     errRate: 'الطلبات كترت شوية. استنى دقيقة وجرّب تاني.',
@@ -285,6 +286,7 @@ keyTitle: 'Your own Gemini key (optional)',
     listen: 'Listen', stop: 'Stop', thinking: 'The guide is thinking...', you: 'You', guide: 'Thoth',
     langLab: 'Language', audioLoad: 'Preparing the audio...', audioFail: 'Could not get the audio right now. Try again.',
     language: 'Language', newChat: 'New chat', photoAttached: 'Photo attached',
+    photoAsk: "Identify the monument or place in this photo: its name, where it is, and the main story about it in two lines.",
     s1: 'Tell me about the pyramids', s2: 'Who was Tutankhamun?', s3: 'What is the story of Karnak Temple?', s4: 'The Citadel of Saladin',
     errNetwork: 'Cannot reach the server. Check your connection and try again.',
     errRate: 'Too many requests. Please wait a minute and try again.',
@@ -323,6 +325,7 @@ keyTitle: 'Votre propre clé Gemini (facultatif)',
     listen: 'Écouter', stop: 'Arrêter', thinking: 'Le guide réfléchit...', you: 'Vous', guide: 'Thoth',
     langLab: 'Langue', audioLoad: 'Préparation de l\'audio...', audioFail: 'Impossible d\'obtenir l\'audio. Réessayez.',
     language: 'Langue', newChat: 'Nouvelle discussion', photoAttached: 'Photo jointe',
+    photoAsk: "Identifie le monument ou le lieu sur cette photo : son nom, ou il se trouve et l'essentiel de son histoire en deux lignes.",
     s1: 'Parle-moi des pyramides', s2: 'Qui était Toutânkhamon ?', s3: 'L\'histoire du temple de Karnak', s4: 'La citadelle de Saladin',
     errNetwork: 'Impossible de joindre le serveur. Vérifiez votre connexion.',
     errRate: 'Trop de demandes. Patientez une minute et réessayez.',
@@ -361,6 +364,7 @@ keyTitle: 'Eigener Gemini-Schlüssel (optional)',
     listen: 'Anhören', stop: 'Stopp', thinking: 'Der Guide denkt nach...', you: 'Du', guide: 'Thoth',
     langLab: 'Sprache', audioLoad: 'Audio wird vorbereitet...', audioFail: 'Audio konnte nicht geladen werden. Versuch es erneut.',
     language: 'Sprache', newChat: 'Neuer Chat', photoAttached: 'Foto angehängt',
+    photoAsk: "Erkenne das Denkmal oder den Ort auf diesem Foto: Name, Ort und die wichtigste Geschichte dazu in zwei Zeilen.",
     s1: 'Erzähl mir von den Pyramiden', s2: 'Wer war Tutanchamun?', s3: 'Die Geschichte des Karnak-Tempels', s4: 'Die Zitadelle von Saladin',
     errNetwork: 'Server nicht erreichbar. Prüfe deine Verbindung.',
     errRate: 'Zu viele Anfragen. Warte eine Minute und versuche es erneut.',
@@ -711,7 +715,7 @@ keyTitle: 'Eigener Gemini-Schlüssel (optional)',
     $('suggestions').textContent = '';
     state.busy = true; sendBtn.disabled = true; addTyping();
     try {
-      const reply = await askGemini(text, img);
+      const reply = await askGemini(text || (img ? tr('photoAsk') : text), img);
       $('typing') && $('typing').remove();
       state.history.push({ role: 'user', text: text || tr('photoAttached') }, { role: 'model', text: reply });
       state.history = state.history.slice(-24);
