@@ -98,3 +98,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   #suggestions,.suggestions{display:none}
   .composer{padding:.35rem .6rem calc(.4rem + env(safe-area-inset-bottom))}
 }
+
+/* keep the character counter clear of the screen edge */
+@media (max-width:480px){
+  .counter,#counter{padding-inline:.55rem;line-height:1.3}
+}
