@@ -103,3 +103,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (max-width:480px){
   .counter,#counter{padding-inline:.55rem;line-height:1.3}
 }
+
+/* the language row's label can clip on narrow phones; the buttons speak for themselves */
+@media (max-width:480px){
+  .langbar .lab{display:none}
+}
